@@ -22,3 +22,5 @@ cockpit/web/node_modules/
 cockpit/web/dist/
 cockpit/flights/*.jsonl
 !cockpit/flights/curated/
+
+cockpit/.env

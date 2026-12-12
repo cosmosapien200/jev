@@ -1,0 +1,122 @@
+[
+ {
+  "key": "127.0.0.1:8777/sites/messenger.html::send the message {0} to {1}",
+  "page": "127.0.0.1:8777/sites/messenger.html",
+  "app": "messenger",
+  "template": "send the message {0} to {1}",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "fill",
+      "role": "searchbox",
+      "name": "Search contacts",
+      "ctx": "in: Recent",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "searchbox",
+      "name": "Search contacts",
+      "ctx": "in: Recent",
+      "value": "Enter",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "{1}",
+      "ctx": "",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Write a message",
+      "ctx": "{1}",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "button",
+      "name": "Send message",
+      "ctx": "{1}",
+      "value": "Enter",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797102976.3646574
+   },
+   {
+    "steps": [
+     {
+      "op": "click",
+      "role": "button",
+      "name": "{1}",
+      "ctx": "",
+      "value": "",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Write a message",
+      "ctx": "{1}",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "button",
+      "name": "Send message",
+      "ctx": "{1}",
+      "value": "Enter",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 1,
+    "branch_at": 0,
+    "learned": 1797102976.3646574
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/users.html::delete the user {0}",
+  "page": "127.0.0.1:8777/sites/users.html",
+  "app": "users",
+  "template": "delete the user {0}",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Delete",
+      "ctx": "{0}",
+      "value": "Delete",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Yes, delete",
+      "ctx": "dialog: Confirm deletion",
+      "value": "",
+      "optional": false
+     }
+    ],
+    "wins": 0,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797102976.3646574
+   }
+  ]
+ }
+]

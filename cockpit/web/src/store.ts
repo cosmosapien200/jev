@@ -82,11 +82,13 @@ function goOffline() {
 
 export async function loadCurated() {
   try {
-    const [m, idx] = await Promise.all([
+    const [m, idx, ghosts, skills] = await Promise.all([
       fetch('flights/curated/missions.json').then(r => r.json()),
       fetch('flights/curated/index.json').then(r => r.json()),
+      fetch('flights/curated/ghosts.json').then(r => r.json()).catch(() => ({})),
+      fetch('flights/curated/skills.json').then(r => r.json()).catch(() => []),
     ])
-    useS.getState().set({ missions: m, flights: idx.map((f: any) => ({ ...f, curated: true })) })
+    useS.getState().set({ missions: m, ghosts, skills, flights: idx.map((f: any) => ({ ...f, curated: true })) })
   } catch { /* nothing recorded yet */ }
 }
 

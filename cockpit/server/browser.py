@@ -10,6 +10,7 @@ cockpit, which only *watches*:
 from __future__ import annotations
 
 import asyncio
+import atexit
 import os
 import shutil
 import socket
@@ -58,7 +59,12 @@ SNIFF_JS = r"""
     send('click', el);
   }, {capture: true, passive: true});
   document.addEventListener('input', e => {
-    const el = e.target; if (!el || !('value' in el) || /checkbox|radio/i.test(el.type || '') || el.tagName === 'SELECT') return;
+    let el = e.target; if (!el) return;
+    if (el.isContentEditable) {
+      while (el.parentElement && el.parentElement.isContentEditable) el = el.parentElement;
+      send('fill', el, el.innerText.trim()); return;
+    }
+    if (!('value' in el) || /checkbox|radio/i.test(el.type || '') || el.tagName === 'SELECT') return;
     send('fill', el, el.value);
   }, {capture: true, passive: true});
   document.addEventListener('change', e => {
@@ -106,6 +112,7 @@ class BrowserHost:
             args.append("--headless=new")
         args.append("about:blank")
         self.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        atexit.register(self._kill)
         for _ in range(100):
             try:
                 async with httpx.AsyncClient(timeout=0.5) as c:
@@ -183,6 +190,10 @@ class BrowserHost:
             BUS.emit("frame", jpeg=shot["data"], w=self.w, h=self.h)
         except Exception:  # noqa: BLE001
             pass
+
+    def _kill(self):
+        if self.proc and self.proc.poll() is None:
+            self.proc.kill()
 
     async def stop(self):
         try:

@@ -42,7 +42,7 @@ export default function Instruments() {
   }
 
   const auto = landed.filter(l => l.route === 'autopilot' && l.status === 'done')
-  const saved = auto.reduce((a, l) => a + ((ghosts[l.meta?.mission]?.['direct_copilot']?.local_calls) ?? 2), 0)
+  const saved = auto.reduce((a, l) => { const g = ghosts[l.meta?.mission] || {}; return a + ((g['direct_copilot'] || g['direct_autopilot→copilot'])?.local_calls ?? 2) }, 0)
   const paths = skills.reduce((a: number, s: any) => a + s.paths.length, 0)
 
   return (
@@ -52,7 +52,7 @@ export default function Instruments() {
         <div className="label">This flight</div>
         <div className="text-[13px] leading-snug mt-0.5" style={{ color: headColor }}>{headline}</div>
       </div>
-      <Gauge label="Flight time" value={m ? fmtMs(m.wall_ms) : '–'} sub={m ? (m.route === 'autopilot' ? 'autopilot replay' : m.route || '') : ' '} color={m?.route === 'autopilot' ? 'var(--color-auto)' : '#fff'} />
+      <Gauge label="Flight time" value={m ? fmtMs(m.wall_ms) : '–'} sub={m ? (m.human_ms > 500 ? `incl. ${fmtMs(m.human_ms)} waiting for you` : m.route === 'autopilot' ? 'autopilot replay' : m.route || '') : ' '} color={m?.route === 'autopilot' ? 'var(--color-auto)' : '#fff'} />
       <Gauge label="Co-pilot calls" value={m ? m.local_calls : '–'} sub={m ? `${fmtNum((m.local_prompt_tokens || 0) + (m.local_output_tokens || 0))} local tokens · $0` : ' '} color="var(--color-copilot)" />
       <Gauge label="Frontier tokens" value={m ? fmtNum(m.frontier_tokens) : '–'} sub={m ? (m.frontier_usd ? `≈ $${m.frontier_usd.toFixed(4)}` : meta?.mode === 'direct' ? 'no frontier model' : '') : ' '} color="var(--color-captain)" />
       <Gauge label="Session · model calls avoided" value={saved} sub={`${auto.length} autopilot landing${auto.length === 1 ? '' : 's'} of ${landed.length}`} color="var(--color-auto)" big />

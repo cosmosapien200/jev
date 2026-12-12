@@ -151,12 +151,14 @@ class Cockpit:
     async def ask_human(self, text: str, held: list[str]) -> bool:
         loop = asyncio.get_running_loop()
         self.pending_confirm = loop.create_future()
+        t0 = time.perf_counter()
         BUS.emit("guard", text=text, held=held)
         try:
             ok = await asyncio.wait_for(self.pending_confirm, 180)
         except asyncio.TimeoutError:
             ok = False
         self.pending_confirm = None
+        self._human_ms += (time.perf_counter() - t0) * 1000
         BUS.emit("guard_decision", approved=ok)
         return ok
 
@@ -201,6 +203,7 @@ class Cockpit:
                 "captain": PROVIDERS[provider]["label"] if mode != "direct" else None, "tour_step": req.get("tour_step")}
         self.current = meta
         self._mcp_stats = {"calls": 0, "chars": 0}
+        self._human_ms = 0.0
         calls0, tok0 = self.local_calls, list(self.local_tokens)
         skills_before = self.skills.view()
         BUS.start_flight(meta)
@@ -224,7 +227,7 @@ class Cockpit:
             BUS.emit("skill_change", **c)
         BUS.emit("skills", skills=self.skills.view())
         metrics = {"status": result.get("status"), "route": result.get("route"), "reason": result.get("reason", ""),
-                   "wall_ms": round((time.perf_counter() - t0) * 1000), "local_calls": self.local_calls - calls0,
+                   "wall_ms": round((time.perf_counter() - t0) * 1000), "human_ms": round(self._human_ms), "local_calls": self.local_calls - calls0,
                    "local_prompt_tokens": self.local_tokens[0] - tok0[0], "local_output_tokens": self.local_tokens[1] - tok0[1],
                    "mcp_calls": self._mcp_stats["calls"], "mcp_chars": self._mcp_stats["chars"],
                    "frontier_calls": captain.calls if captain else 0,

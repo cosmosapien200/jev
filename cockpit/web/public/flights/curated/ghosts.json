@@ -1,0 +1,62 @@
+{
+ "msg_listed": {
+  "direct_copilot": {
+   "wall_ms": 3747,
+   "local_calls": 2,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1046
+  },
+  "direct_autopilot": {
+   "wall_ms": 867,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1150
+  }
+ },
+ "msg_search": {
+  "direct_copilot": {
+   "wall_ms": 7237,
+   "local_calls": 4,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1699
+  },
+  "direct_autopilot": {
+   "wall_ms": 1173,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1552
+  },
+  "direct_autopilot\u2192copilot": {
+   "wall_ms": 6933,
+   "local_calls": 4,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1699
+  }
+ },
+ "user_delete": {
+  "direct_copilot": {
+   "wall_ms": 20404,
+   "local_calls": 3,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 3,
+   "mcp_chars": 5185
+  }
+ }
+}

@@ -1,0 +1,200 @@
+[
+ {
+  "id": "20261213-004455-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"On my way\" to \"Bob Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 3747,
+  "local_calls": 2,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:44",
+  "tour_step": 0,
+  "mission": "msg_listed",
+  "values": [
+   "On my way",
+   "Bob Kumar"
+  ]
+ },
+ {
+  "id": "20261213-004505-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"See you at 5\" to \"Alice Chen\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 867,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:45",
+  "tour_step": 1,
+  "mission": "msg_listed",
+  "values": [
+   "See you at 5",
+   "Alice Chen"
+  ]
+ },
+ {
+  "id": "20261213-004512-message-someone-not-in-the-list",
+  "mode": "direct",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Report attached\" to \"Priya Nair\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot\u2192copilot",
+  "ms": 6933,
+  "local_calls": 4,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:45",
+  "tour_step": 2,
+  "mission": "msg_search",
+  "values": [
+   "Report attached",
+   "Priya Nair"
+  ]
+ },
+ {
+  "id": "20261213-004525-message-someone-not-in-the-list",
+  "mode": "direct",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Lunch at 1?\" to \"Mona Park\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 1173,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:45",
+  "tour_step": 3,
+  "mission": "msg_search",
+  "values": [
+   "Lunch at 1?",
+   "Mona Park"
+  ]
+ },
+ {
+  "id": "20261213-004532-delete-a-user-guarded",
+  "mode": "direct",
+  "title": "Delete a user (guarded)",
+  "task": "Delete the user \"Carol Diaz\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 20404,
+  "local_calls": 3,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:45",
+  "tour_step": 4,
+  "mission": "user_delete",
+  "values": [
+   "Carol Diaz"
+  ]
+ },
+ {
+  "id": "20261213-004056-delete-a-user-guarded",
+  "mode": "direct",
+  "title": "Delete a user (guarded)",
+  "task": "Delete the user \"Carol Diaz\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 12736,
+  "local_calls": 3,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:41",
+  "tour_step": null,
+  "mission": "user_delete",
+  "values": [
+   "Carol Diaz"
+  ]
+ },
+ {
+  "id": "20261213-004037-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"On my way\" to \"Bob Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 1826,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:40",
+  "tour_step": null,
+  "mission": "msg_listed",
+  "values": [
+   "On my way",
+   "Bob Kumar"
+  ]
+ },
+ {
+  "id": "20261213-003218-message-someone-not-in-the-list",
+  "mode": "direct",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Lunch at 1?\" to \"Mona Park\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 1128,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:32",
+  "tour_step": null,
+  "mission": "msg_search",
+  "values": [
+   "Lunch at 1?",
+   "Mona Park"
+  ]
+ },
+ {
+  "id": "20261213-003204-message-someone-not-in-the-list",
+  "mode": "direct",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Report attached\" to \"Priya Nair\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 7237,
+  "local_calls": 4,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:32",
+  "tour_step": null,
+  "mission": "msg_search",
+  "values": [
+   "Report attached",
+   "Priya Nair"
+  ]
+ },
+ {
+  "id": "20261213-003141-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"On my way\" to \"Bob Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 4151,
+  "local_calls": 2,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:31",
+  "tour_step": null,
+  "mission": "msg_listed",
+  "values": [
+   "On my way",
+   "Bob Kumar"
+  ]
+ }
+]

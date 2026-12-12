@@ -44,7 +44,11 @@ async def lifespan(app):
     global CP, BROWSER
     STATE.mkdir(parents=True, exist_ok=True)
     BROWSER = BrowserHost()
-    await BROWSER.start()
+    try:
+        await BROWSER.start()
+    except Exception:
+        await BROWSER.stop()
+        raise
     CP = Cockpit(JEV_ROOT, STATE, BROWSER, SITE_BASE, f"http://127.0.0.1:{PORT}/llm")
     async def first_page():  # the server must be listening before the browser can load from it
         await asyncio.sleep(0.5)

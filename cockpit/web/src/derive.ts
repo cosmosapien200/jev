@@ -119,6 +119,19 @@ export function derive(events: Ev[], now?: number): FlightView {
       }
       case 'llm_start': {
         close('autopilot', t)
+        // the co-pilot only gets called when the remembered path did not finish: show the break now
+        const ap = v.autopilot
+        if (ap && ap.failedAt == null && !v.plans.length) {
+          const k = ap.steps.findIndex(s => s.state !== 'ok')
+          if (k >= 0) {
+            ap.failedAt = k
+            ap.steps = ap.steps.map((s, i) => i === k ? { ...s, state: 'failed', error: 'not found on this page' } : i > k ? { ...s, state: 'notrun' } : s)
+            open('copilot', t, 'call #1')
+            v.plans.push({ seq: e.seq, t, pending: true, actions: [], steps: [] })
+            say('⚠️', `Autopilot path broke at step ${k + 1} (“${ap.steps[k].name}” is not on this page). The co-pilot takes over with the history.`, 'autopilot')
+            break
+          }
+        }
         open('copilot', t, `call #${v.plans.length + 1}`)
         v.plans.push({ seq: e.seq, t, pending: true, actions: [], steps: [] })
         say('🧠', `Co-pilot thinking… (call #${v.plans.length})`, 'copilot')

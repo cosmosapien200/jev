@@ -1,0 +1,64 @@
+{
+ "tiles": [
+  {
+   "value": "33/33",
+   "label": "chores done by the 4B co-pilot",
+   "color": "#22d3ee",
+   "sub": "11 chores \u00d7 3 runs, ground-truth checked; a one-action-per-call loop: 30/33"
+  },
+  {
+   "value": "\u221263%",
+   "label": "prompt tokens per chore vs one-action loop",
+   "color": "#22d3ee",
+   "sub": "1490 vs 3987; 2.3 vs 4.5 model calls"
+  },
+  {
+   "value": "0.84 s",
+   "label": "median chore on autopilot",
+   "color": "#fbbf24",
+   "sub": "33/33 replayed with new values; 0.4 model calls per chore"
+  },
+  {
+   "value": "36/36",
+   "label": "big-model semantic batches (jev_act)",
+   "color": "#a78bfa",
+   "sub": "median 0.8 s; local model only repairs wrong labels"
+  },
+  {
+   "value": "55.9%",
+   "label": "MiniWoB++ (public benchmark), actionable tasks",
+   "color": "#f472b6",
+   "sub": "390 episodes; up from 32.7% before observer v2"
+  }
+ ],
+ "table": {
+  "title": "frontier model alone vs + JEV MCP, public websites",
+  "cols": [
+   "model",
+   "alone \u2713",
+   "+JEV \u2713",
+   "tok alone",
+   "tok +JEV",
+   "\u0394 tokens"
+  ],
+  "rows": [
+   [
+    "gemma-4-31b-it",
+    "7/7",
+    "7/7",
+    "11103",
+    "7123",
+    "-36%"
+   ],
+   [
+    "openai/gpt-oss-120b",
+    "7/7",
+    "7/7",
+    "8526",
+    "7741",
+    "-9%"
+   ]
+  ],
+  "note": "results/agent_compare: the same model, prompt, task and browser; only the MCP server differs. The local model was off in these runs (direct path only), so these savings come from reports and batching alone."
+ }
+}

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from .executor import RISKY, BatchResult, Executor, canonicalize, check_expect
 from .observer import Snapshot, approx_tokens, diff, render
 from .planner import plan
-from .skills import SkillCache, template
+from .skills import fingerprint, SkillCache, template
 
 
 @dataclass
@@ -215,6 +215,7 @@ class Engine:
         self.mode = mode
         self.compress = compress
         self.max_elements = max_elements
+        self.trace_snapshots = False  # also keep the full (unfiltered) snapshot per step, for training data
 
     # ------------------------------------------------------------------ delegated task
     async def run_task(self, task: str, expect: dict | None = None, max_steps: int = 8,
@@ -231,29 +232,48 @@ class Engine:
         # path that fails partway has changed the page: keep what it did (the model continues
         # from there, and the saved skill must include those steps).
         replayed: list[str] = []
+        # the screen this task starts on: paths are only replayed on a matching screen, and a
+        # path learned now is stored with it
+        screen = fingerprint(await self.ex.observe(), task) if self.skills else None
         if use_cache and self.skills:
-            variants = [_mark_optional(v) for v in self.skills.lookup_all(start_url, task)]
-            for vi, cached in enumerate(variants):
-                br = await self.ex.run(cached, stop_on_page_change=False)
+            cands = [(i, _mark_optional(v)) for i, v in self.skills.candidates(start_url, task, screen)]
+            failed: list[int] = []
+            for n, (vi, cached) in enumerate(cands):
+                tag = f"[cache {n + 1}/{len(cands)}]"
+                try:
+                    br = await self.ex.run(cached, stop_on_page_change=False)
+                except Exception as ex:  # noqa: BLE001  a broken replay must never fail the task
+                    failed.append(vi)
+                    rep.actions.append(f"{tag} replay crashed ({type(ex).__name__}: {str(ex)[:120]})")
+                    rep.trace.append({"step": 0, "kind": "cache replay", "variant": n + 1,
+                                      "executed": [rep.actions[-1]]})
+                    break  # unknown how far it got: let the model take over from the page as it is
                 lines = [_fmt_step(s) for s in br.steps]
-                rep.actions += [f"[cache {vi + 1}/{len(variants)}] " + l for l in lines]
-                rep.trace.append({"step": 0, "kind": "cache replay", "variant": vi + 1,
-                                  "executed": [f"[path {vi + 1}/{len(variants)}] " + l for l in lines]})
+                rep.actions += [f"{tag} " + l for l in lines]
+                rep.trace.append({"step": 0, "kind": "cache replay", "variant": n + 1,
+                                  "executed": [f"[path {n + 1}/{len(cands)}] " + l for l in lines]})
                 ok, why = await check_expect(self.page, expect) if expect else (br.ok and not br.stopped_reason, "")
                 if br.ok and not br.stopped_reason and ok:
-                    rep.status, rep.reason, rep.used_cache = "done", f"replayed cached skill (path {vi + 1})", True
-                    self.skills.promote(start_url, task, vi)
+                    rep.status, rep.reason, rep.used_cache = "done", f"replayed cached skill (path {n + 1})", True
+                    self.skills.record(start_url, task, won=vi, failed=failed)
                     return self._finish(rep, t0, n_calls0)
+                failed.append(vi)
                 did = [s for s in br.steps if s.ok and s.op != "skipped"]
-                rep.actions.append(f"[cache {vi + 1}/{len(variants)}] replay failed ({br.stopped_reason or why}) "
+                rep.actions.append(f"{tag} replay failed ({br.stopped_reason or why}) "
                                    f"after {len(did)} of {len(cached)} steps")
                 if did:
                     done_steps = [{"op": s.op or s.action["op"], "value": s.action.get("value", ""), "key": s.key}
                                   for s in did]
                     replayed = [_fmt_step(s) for s in did]
                     break
-            if variants:
-                rep.actions.append("[cache] falling back to the planner")
+            if cands:
+                self.skills.record(start_url, task, failed=failed)
+                rep.actions.append("[cache] falling back to the planner" if self.llm
+                                   else "[cache] no model to fall back to")
+            if not self.llm:
+                rep.status, rep.reason = "fail", ("cached path failed and no model is configured" if cands
+                                                  else "no cached path for this page and no model is configured")
+                return self._finish(rep, t0, n_calls0)
 
         history: list[str] = (["(already done, by replaying a remembered path:)"] + replayed) if replayed else []
         note = ""
@@ -277,6 +297,9 @@ class Engine:
                 rep.trace.append({"step": step + 1, "kind": "plan", "user_prompt": call.user, "raw_output": call.raw,
                                   "llm_ms": round(call.ms), "prompt_tokens": call.prompt_tokens,
                                   "cached_prompt_tokens": call.cached_tokens, "output_tokens": call.output_tokens})
+                if self.trace_snapshots:
+                    rep.trace[-1]["snapshot"] = {"url": snap.url, "title": snap.title, "texts": snap.texts,
+                                                 "elements": snap.elements}
                 note = ""
                 acts = [a for a in out["actions"] if a.get("op")]
                 for a in acts:
@@ -373,7 +396,7 @@ class Engine:
             # Never cache a run that left task values unused: it may be "done" but wrong.
             for steps in (clean_trajectory(done_steps), dedupe_consecutive(done_steps)):
                 if not missing_values(task, steps, [], empty):
-                    self.skills.store(start_url, task, steps)
+                    self.skills.store(start_url, task, steps, screen)
                     break
         return self._finish(rep, t0, n_calls0)
 

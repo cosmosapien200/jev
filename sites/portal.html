@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Portal</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; } nav button { margin-right: .5rem; }
+section { margin-top: 1rem; padding: 1rem; border: 1px solid #ccc; max-width: 30rem; }
+</style></head>
+<body>
+<!-- Two screens with the same task words but different controls:
+     Orders: searchbox "Search orders" + button "Go" (or "Search" with ?rename=1)
+     Customers: textbox "Customer name" + checkbox "Include archived" + button "Look up"
+     The screen comes from the hash route (#/orders, #/customers). With ?mode=spa the nav buttons switch
+     the screen WITHOUT changing the URL (one URL, two screens). Results go to localStorage jev_state. -->
+<nav><button id="nav-o">Orders</button><button id="nav-c">Customers</button></nav>
+<section id="orders" hidden>
+  <h2>Orders</h2>
+  <input type="search" aria-label="Search orders" id="oq">
+  <button id="ogo">Go</button>
+</section>
+<section id="customers" hidden>
+  <h2>Customers</h2>
+  <label>Customer name <input type="text" id="cq"></label>
+  <label><input type="checkbox" id="carch"> Include archived</label>
+  <button id="cgo">Look up</button>
+</section>
+<p id="out" role="status"></p>
+<script>
+const qs = new URLSearchParams(location.search);
+const spa = qs.get("mode") === "spa";
+if (qs.get("rename") === "1") document.getElementById("ogo").textContent = "Search";
+function show(v) {
+  document.getElementById("orders").hidden = v !== "orders";
+  document.getElementById("customers").hidden = v !== "customers";
+}
+function route() { show(location.hash === "#/customers" ? "customers" : "orders"); }
+window.addEventListener("hashchange", route); route();
+for (const [id, v] of [["nav-o", "orders"], ["nav-c", "customers"]])
+  document.getElementById(id).onclick = () => spa ? show(v) : (location.hash = "#/" + v);
+function record(view, q, extra) {
+  const st = JSON.parse(localStorage.getItem("jev_state") || "{}");
+  (st.searched = st.searched || []).push(Object.assign({ view, q }, extra));
+  localStorage.setItem("jev_state", JSON.stringify(st));
+  document.getElementById("out").textContent = `Searched ${view} for ${q}`;
+}
+document.getElementById("ogo").onclick = () => record("orders", document.getElementById("oq").value);
+document.getElementById("cgo").onclick = () =>
+  record("customers", document.getElementById("cq").value, { archived: document.getElementById("carch").checked });
+</script>
+</body></html>

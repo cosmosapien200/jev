@@ -45,7 +45,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 cd jev
 uv sync
 uv run playwright install chromium
-uv run pytest -q              # 33 tests, about 20 s, no model needed
+uv run pytest -q              # 44 tests, about 30 s, no model needed
 ```
 
 ### 3. Build llama.cpp (for the local model)
@@ -95,7 +95,21 @@ uv run python -m bench.run --configs macro -v
 cd sites && python3 -m http.server 8765        # open http://127.0.0.1:8765/chat.html
 ```
 
-### 6. Use it from Claude Code (MCP)
+### 6. Optional: the MiniWoB++ benchmark
+
+[MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus) is a public set of about 125 small web tasks.
+Clone it next to this repo (or point `MINIWOB_DIR` at its `miniwob/html` folder):
+
+```bash
+git clone --depth 1 https://github.com/Farama-Foundation/miniwob-plusplus.git ../miniwob-plusplus
+uv run python -m bench.miniwob --preset qwen3.5-4b --seeds 3        # all tasks, ~1-2 hours
+uv run python -m bench.miniwob --tasks click-button,enter-text --seeds 1 -v
+```
+
+Results and full logs go to `results/miniwob/<model>/` (see `SUMMARY.md` there). An interrupted run resumes
+where it stopped; `--fresh` starts over.
+
+### 7. Use it from Claude Code (MCP)
 
 ```bash
 uv run python -m jev.serve_model qwen3.5-4b          # keep this running (port 8190)

@@ -14,7 +14,7 @@ from jev.executor import Executor
 from jev.observer import observe
 
 SITES = Path(__file__).resolve().parent.parent / "sites"
-PORT = 8766
+PORT = int(__import__("os").environ.get("JEV_TEST_PORT", "8766"))
 BASE = f"http://127.0.0.1:{PORT}"
 
 

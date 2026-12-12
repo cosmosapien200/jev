@@ -399,4 +399,6 @@ async def check_expect(page, expect: dict | None) -> tuple[bool, str]:
         return False, f'text "{t}" still on page'
     if (u := expect.get("url")) and u not in page.url:
         return False, f'url does not contain "{u}" ({page.url})'
+    if (js := expect.get("js")) and not await page.evaluate(f"() => !!({js})"):
+        return False, f"page condition not met: {js}"
     return True, "expectation met"

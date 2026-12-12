@@ -57,7 +57,7 @@ Short version: `./scripts/setup.sh`
 ```bash
 cd jev
 uv sync && uv run playwright install chromium
-uv run pytest -q                                          # 33 tests: unit + browser + MCP e2e (no model needed)
+uv run pytest -q                                          # 44 tests: unit + browser + MCP e2e (no model needed)
 
 # deterministic direct path, no model needed except for repairs
 uv run python -m bench.run --configs macro -v
@@ -67,6 +67,9 @@ uv run python -m jev.serve_model --list
 uv run python -m bench.run --preset qwen3.5-4b --configs step_full,batch,cache --reps 3 --trace results/traces/qwen3.5-4b -v
 ./bench/sweep.sh ministral3-3b qwen3.5-4b gemma4-e4b qwen3.5-9b qwen4-35b-a3b
 uv run python -m bench.report results/sweep/*.json
+
+# public benchmark: MiniWoB++ (needs a clone, see INSTALL.md step 6); full logs in results/miniwob/
+uv run python -m bench.miniwob --preset qwen3.5-4b --seeds 3
 ```
 
 Look at the test site yourself: `cd sites && python3 -m http.server 8765`, then open http://127.0.0.1:8765/chat.html

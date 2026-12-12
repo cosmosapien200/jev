@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>JEV, step by step</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1d2430; }
+h1 { font-size: 24pt; margin: 0 0 4pt; color: #0d1b2a; }
+h2 { font-size: 15pt; margin: 22pt 0 6pt; color: #0d1b2a; border-bottom: 2px solid #d8dee8; padding-bottom: 3pt; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; color: #1b3a5c; break-after: avoid; }
+p { margin: 4pt 0 7pt; }
+.sub { color: #5a6475; font-size: 11pt; margin-bottom: 14pt; }
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 8.8pt; background: #f1f4f8; padding: 0 2pt; border-radius: 2pt; }
+pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; line-height: 1.38; background: #f5f7fa; border: 1px solid #e1e6ee; border-left: 3px solid #4a78b0; padding: 7pt 9pt; white-space: pre-wrap; break-inside: avoid; margin: 5pt 0 9pt; }
+pre.out { border-left-color: #3f9b62; }
+pre.warn { border-left-color: #c9822b; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+th, td { border: 1px solid #dfe4ec; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eef2f7; }
+.box { border: 1px solid #dfe4ec; border-radius: 4pt; padding: 7pt 10pt; margin: 8pt 0; background: #fbfcfe; break-inside: avoid; }
+.key { border-left: 4px solid #4a78b0; }
+.good { border-left: 4px solid #3f9b62; }
+.bad { border-left: 4px solid #c9822b; }
+.step { display: flex; gap: 9pt; margin: 9pt 0; break-inside: avoid; }
+.num { flex: 0 0 22pt; height: 22pt; border-radius: 11pt; background: #1b3a5c; color: white; font-weight: 700; text-align: center; line-height: 22pt; font-size: 10pt; }
+.step > div:last-child { flex: 1; }
+.flow { display: flex; align-items: stretch; gap: 0; margin: 10pt 0 12pt; break-inside: avoid; }
+.flow div.n { flex: 1; border: 1px solid #c9d3e0; background: #f3f6fa; border-radius: 4pt; padding: 6pt; font-size: 8.8pt; text-align: center; }
+.flow div.n b { display: block; color: #1b3a5c; font-size: 9.5pt; }
+.flow div.a { flex: 0 0 14pt; text-align: center; align-self: center; color: #7a8696; font-size: 12pt; }
+.small { font-size: 9pt; color: #5a6475; }
+.pb { break-before: page; }
+ul { margin: 3pt 0 7pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
+</style></head><body>
+
+<h1>JEV, step by step</h1>
+<div class="sub">What happens, in order, when a big AI model asks JEV to do something on a web page.<br>
+Every step names the file that does it, so you can read the code alongside. Real numbers come from the
+Qwen3.5-4B runs in <code>results/</code>.</div>
+
+<div class="box key">
+<b>The idea in one paragraph.</b> A big model (Claude, GPT, …) is smart but slow and expensive per call.
+Driving a browser the usual way costs it one call per click, and each call re-reads the whole page.
+JEV takes the clicking off its hands: the big model sends <i>one</i> request ("send this message to Priya"),
+and JEV does the rest with code plus a small model (Qwen3.5-4B, about 1.3 s per call) running on the local
+GPU. Code does everything that can be decided without judgement; the small model is asked only what code
+cannot decide; a memory replays tasks it has done before with no model at all.
+</div>
+
+<div class="flow">
+<div class="n"><b>Big model</b>one MCP call<br><code>jev_task</code></div><div class="a">→</div>
+<div class="n"><b>Memory</b>seen this task?<br>replay, 0 calls</div><div class="a">→</div>
+<div class="n"><b>Look</b>read page as<br>short text</div><div class="a">→</div>
+<div class="n"><b>Plan</b>small model writes<br>a batch of actions</div><div class="a">→</div>
+<div class="n"><b>Check</b>code audits<br>the plan</div><div class="a">→</div>
+<div class="n"><b>Act</b>Playwright runs<br>the batch</div><div class="a">→</div>
+<div class="n"><b>Verify</b>did it work?<br>loop or return</div>
+</div>
+
+<p>The rest of this document follows one real task through those boxes:</p>
+<pre>jev_task('Send the message "Report attached" to "Priya Nair"', expect={"text": "You: Report attached"})</pre>
+<p>The site is <code>sites/messenger.html</code>. It lists only 4 recent contacts; Priya Nair is not one of them,
+so she has to be found with the search box. This is the case that needs the most steps.</p>
+
+<h2>Step 0. The big model makes one call</h2>
+<p><b>File:</b> <code>jev/mcp_server.py</code>. JEV is an MCP server, so any MCP client (Claude Code, Claude Desktop, …)
+sees five tools:</p>
+<table>
+<tr><th>tool</th><th>what the big model uses it for</th></tr>
+<tr><td><code>jev_open(url)</code></td><td>open a page</td></tr>
+<tr><td><code>jev_task(goal, expect)</code></td><td>"do this goal" in plain words. <b>The path this document follows.</b></td></tr>
+<tr><td><code>jev_act(actions, expect)</code></td><td>"do exactly these steps", e.g. <code>click 'button "Send" near "Bob"'</code>, when the big model already knows the page</td></tr>
+<tr><td><code>jev_observe(focus)</code></td><td>get the short text view of the page (only when the big model needs to look)</td></tr>
+<tr><td><code>jev_confirm()</code></td><td>approve an irreversible action that JEV paused on (delete, pay, …)</td></tr>
+</table>
+<p><code>expect</code> is optional: a text that must appear, a text that must not appear, or a URL fragment.
+It lets JEV check success with code instead of trusting a model.</p>
+
+<h2>Step 1. Check the memory (skill cache)</h2>
+<p><b>File:</b> <code>jev/skills.py</code>, called from <code>Engine.run_task</code> in <code>jev/engine.py</code>.</p>
+<div class="step"><div class="num">1</div><div>
+<b>Turn the task into a template.</b> Every quoted value becomes a slot:<br>
+<code>Send the message "Report attached" to "Priya Nair"</code> → <code>send the message {0} to {1}</code>.
+The key is the page (host, path and hash route such as <code>#/settings</code>) plus this template, so "send X to Y" on the messenger
+is one memory, whatever X and Y are, and the same words on another page are a different memory. Each path also remembers the
+title and headings of the screen it was learned on, and is only replayed on a matching screen (one URL can show several screens).
+</div></div>
+<div class="step"><div class="num">2</div><div>
+<b>Look it up.</b> Each key holds up to 3 remembered paths ("variants"), most recently successful first. For example:
+path 1 = <i>click the contact, type, send</i> (when the contact is listed);
+path 2 = <i>search, click the contact, type, send</i> (when not).
+The slots are filled with today's values.
+</div></div>
+<div class="step"><div class="num">3</div><div>
+<b>Replay without a model.</b> Each remembered step names an element by role and exact name, e.g. <code>button "Priya Nair"</code>,
+never by a guess. If a step can't find its element, the replay stops (it never falls back to a look-alike such as "Dan Wu" for "Omar Wu").
+A plain click inside a popup (like "Got it" on a one-time tip) is optional and skipped when the popup isn't there.
+</div></div>
+<div class="step"><div class="num">4</div><div>
+<b>Outcome.</b> Success → return "done" with <b>0 model calls</b> (about 0.8 s). A path that failed before changing anything → try the next path.
+A path that failed partway, whose result isn't seen on the page, or that crashed → keep the steps it did, tell the model
+"(already done, by replaying a remembered path: …)", and continue at Step 2. Failing paths move to the back and are deleted after 2 failures in a row.
+First time ever → go to Step 2.
+</div></div>
+
+<h2>Step 2. Look at the page</h2>
+<p><b>Files:</b> <code>jev/snapshot.js</code> (runs inside the page), <code>jev/observer.py</code>.</p>
+<p>JEV never takes screenshots. One JavaScript call (5–20 ms) walks the page and returns only what a person could interact with:</p>
+<ul>
+<li><b>Role</b> (button, link, textbox, checkbox, dropdown, …) and <b>name</b> (the label a person would read).</li>
+<li><b>Context</b>, which tells identical elements apart: <code>&lt;row: Carol Diaz | carol@acme.io&gt;</code> for the Delete button in Carol's row; <code>&lt;dialog: Delete Carol?&gt;</code> inside a popup.</li>
+<li><b>State</b>: checked, disabled, current value, the options of a dropdown.</li>
+<li><b>A stable id</b> (<code>e1</code>, <code>e2</code>, …) written onto the element itself, so the same element keeps its id across looks.</li>
+</ul>
+<p>Hidden things are dropped: invisible elements, and anything covered by a popup (the rows behind a modal disappear while it is open).
+Then <code>observer.render</code> turns it into one line per element and keeps only the 60 most relevant to the task. For our page:</p>
+<pre>PAGE "Messenger" http://127.0.0.1:8765/messenger.html
+# Recent
+[e1] link "Profile"
+[e2] link "Logout"
+[e3] searchbox "Search contacts" (type=search) &lt;in: Recent&gt;
+[e4] button "Alice Chen"
+[e5] button "Bob Kumar"
+[e6] button "Carol Diaz"
+[e7] button "Dan Wu"</pre>
+<p class="small">Why this matters: on the 300-link news page the short form is about 2,100 tokens; the full page as JSON is 37,844 tokens,
+which didn't even fit the model's 32K context.</p>
+
+<h2>Step 3. Add hints that code can work out</h2>
+<p><b>File:</b> <code>jev/engine.py</code> (<code>search_hint</code>, plan audit notes).</p>
+<p>Before asking the model, code checks things it can decide on its own. Here: the task names "Priya Nair", that name appears
+nowhere on the page, and the page has a search box. So code adds a note:</p>
+<pre class="warn">NOTE: not on this page: "Priya Nair". If one of them is something to find (a person, item, record), do not pick a
+different one: type it into [e3] searchbox "Search contacts" first and wait for the results.</pre>
+<p>Without this note the 4B model clicked a visible contact with a similar name. With it, it searches.</p>
+
+<h2 class="pb">Step 4. Ask the small model for a plan</h2>
+<p><b>Files:</b> <code>jev/planner.py</code> (prompt + grammar), <code>jev/llm.py</code> (the call), model served by
+<code>llama-server</code> (llama.cpp) on the GPU, started by <code>jev/serve_model.py</code>.</p>
+
+<h3>4a. The system prompt (fixed, the same for every call)</h3>
+<p>It lives in <code>jev/planner.py</code> as <code>SYSTEM_BATCH</code> (line 17). A generated copy is in
+<code>results/traces/qwen3.5-4b/SYSTEM_PROMPT.md</code>. Full text:</p>
+<pre>You operate a web page by emitting JSON actions. Page elements are listed as:
+[id] role "name" (state) &lt;context&gt;
+Ops: click(id) | fill(id,value) set text | press(id or "",value=key like Enter) |
+select(id,value=option text) works for any dropdown/combobox | check(id) | uncheck(id) | hover(id) |
+scroll(id or "",value=up|down)
+Rules:
+- Emit EVERY action you can already do with the elements listed, in order, in one plan.
+- If an action opens a menu/dialog/tab, loads a new page, or reveals elements you still need, make it the LAST
+  action and set status "continue". You will then see the updated page.
+- status "done" = after these actions the task is complete. status "fail" = task impossible on this page.
+- Use &lt;context&gt; to choose between elements with the same name (e.g. the right table row).
+- Only use listed ids. Do not repeat actions from history that succeeded.
+- Every value given in the task (names, quantities, options, text) must be entered or chosen; skip none.
+- If something the task names (a person, item, record) is not listed, never act on a different one instead:
+  use a search or filter box to find it.
+- success_text: a short text you expect to appear on the page when the task is complete, or "".</pre>
+<p class="small">The one-action-per-call variant (<code>SYSTEM_STEP</code>, used only for repairs and the comparison runs) swaps the first rule for "Emit exactly ONE action (the next one)".</p>
+
+<h3>4b. The user message (changes every call)</h3>
+<pre>TASK: Send the message "Report attached" to "Priya Nair"
+
+HISTORY:
+(none)
+NOTE: not on this page: "Priya Nair". ... type it into [e3] searchbox "Search contacts" first ...
+
+PAGE:
+(the page text from Step 2)
+
+JSON plan:</pre>
+
+<h3>4c. The grammar: the model cannot write invalid output</h3>
+<p>For each call, <code>plan_schema</code> builds a JSON schema <i>for this exact page</i>, and llama.cpp turns it into a grammar that
+restricts which tokens the model is allowed to produce:</p>
+<ul>
+<li><code>id</code> must be one of the ids on the page, so the model can't invent an element.</li>
+<li><code>fill</code> may only target text boxes, <code>select</code> only dropdowns, <code>check</code> only checkboxes/radios.</li>
+<li><code>navigate</code>, <code>wait</code> and <code>type</code> are not offered at all: small models invent URLs, add pointless sleeps, and append text to filled boxes.</li>
+</ul>
+<p>Settings: temperature 0, thinking off, and prompt caching on. The system prompt and the start of the message are the same every call,
+so llama.cpp reuses them (315 of ~500 prompt tokens were cached in this run).</p>
+
+<h3>4d. What came back (step 1 of this run: 1.19 s, 94 output tokens)</h3>
+<pre class="out">{"actions": [{"op": "fill",  "id": "e3", "value": "Priya Nair"},
+             {"op": "press", "id": "e3", "value": "Enter"}],
+ "status": "continue", "success_text": ""}</pre>
+<p><code>status: "continue"</code> means "after these actions the page will change and I need to look again".</p>
+
+<h2>Step 5. Audit the plan before running it</h2>
+<p><b>File:</b> <code>jev/engine.py</code> (<code>missing_values</code> and the audit in <code>run_task</code>).</p>
+<p>Code checks the plan <i>before</i> anything is clicked. It finds the first "commit" click (send, save, submit, pay, book, …) and checks
+that every quoted value from the task is actually typed or chosen somewhere before it. If something is missing, it runs only the
+steps before the commit, looks again, and asks the model to add the missing value. A form is never submitted half-filled.
+Here there is no commit button in the plan yet, so it passes straight through.</p>
+
+<h2>Step 6. Run the batch</h2>
+<p><b>Files:</b> <code>jev/executor.py</code>, <code>jev/resolver.py</code>. For every action in the batch:</p>
+<div class="step"><div class="num">1</div><div><b>Find the element.</b> By id, after checking that the page hasn't navigated
+since the id was handed out (if it has, stop and look again instead of clicking whatever now has that id).
+If the element was re-drawn on the same page, find it again by role, name and context.</div></div>
+<div class="step"><div class="num">2</div><div><b>Fix obvious slips.</b> <code>click</code> with a value on a text box becomes <code>fill</code>;
+<code>fill</code> on a dropdown becomes <code>select</code>; "click a checkbox" with value "checked" becomes <code>check</code>
+(so repeating it can't untick the box).</div></div>
+<div class="step"><div class="num">3</div><div><b>Safety guard.</b> Clicking something named delete, pay, purchase, transfer, … pauses the run and returns
+<code>needs_confirmation</code>. The big model (or the user) approves it with <code>jev_confirm</code>, which runs exactly the remaining steps.</div></div>
+<div class="step"><div class="num">4</div><div><b>Do it</b> through Playwright. Custom dropdowns are handled in one action (open, wait for options, pick).</div></div>
+<div class="step"><div class="num">5</div><div><b>Wait for the page to settle, without fixed sleeps:</b> wait for a navigation if one started,
+then until the page stops changing for 60 ms, then while a "Loading…"/spinner is visible (up to 4 s).</div></div>
+<p>The batch stops at the first error. Every step is recorded (op, element, value, ok or error, time).</p>
+<pre>fill e3 (searchbox "Search contacts") "Priya Nair": ok
+press e3 (searchbox "Search contacts") "Enter": ok</pre>
+
+<h2 class="pb">Step 7. Look again, verify, and loop</h2>
+<p><b>File:</b> <code>jev/engine.py</code> (<code>run_task</code> loop, up to 8 rounds).</p>
+<p>After the batch, JEV takes one new look (Step 2), used both to check progress and for the next plan:</p>
+<ul>
+<li>If the model said <code>done</code>, or <code>expect</code> was given, check it with code (is "You: Report attached" on the page?). If it holds, finish.</li>
+<li>If the model said done but the check fails, the next prompt says so.</li>
+<li>If the actions changed nothing visible, the history says "those actions had NO visible effect; do not repeat them".</li>
+<li>If an action failed, the history says "choose a different element or approach".</li>
+</ul>
+<p>The rest of the real run:</p>
+<table>
+<tr><th>round</th><th>model planned</th><th>what happened</th></tr>
+<tr><td>2 (0.94 s)</td><td>click e4 "Alice Chen"</td><td><b>Blocked.</b> The search results hadn't loaded yet, so the model still saw the old list and picked a wrong contact. By the time
+the click ran, the list had been replaced, the old element was gone, and the click failed with "element e4 no longer present". Nothing was sent.</td></tr>
+<tr><td>3 (0.97 s)</td><td>click e8 "Priya Nair"</td><td>The page now shows the search result. Click: ok. The chat pane opens.</td></tr>
+<tr><td>4 (1.21 s)</td><td>fill e9 "Report attached", press Enter, status <code>done</code></td><td>Audit: both values used. Run: ok. Check: "You: Report attached" is on the page → <b>done</b>.</td></tr>
+</table>
+<div class="box bad"><b>Weak spot this run shows.</b> Round 2 was saved by the stale-element check, not by design. The page's search waits 300 ms
+before updating, and the engine's "settle" (60 ms quiet) finished before that. A fix: after typing into a search box, wait until
+the results actually change. Listed in the to-do at the end.</div>
+<p>Total: 4 model calls, 5.1 s. The site's own record confirms one message, to Priya Nair, with the right text.</p>
+
+<h2>Step 8. Learn the path</h2>
+<p><b>File:</b> <code>jev/skills.py</code> (<code>store</code>), with cleaning in <code>jev/engine.py</code> (<code>clean_trajectory</code>).</p>
+<p>On success, the steps that worked are cleaned and saved as a new path for <code>send the message {0} to {1}</code>:</p>
+<ul>
+<li>failed attempts and repeats are dropped (the wrong "Alice Chen" click is not saved);</li>
+<li>a value first typed into the wrong field is dropped;</li>
+<li>values are turned back into slots: <code>fill searchbox "Search contacts" = {1}</code>, <code>click button {1}</code>, <code>fill textbox "Write a message" = {0}</code>, <code>press Enter</code>;</li>
+<li>a run that left a task value unused is never saved, since it may be "done" but wrong.</li>
+</ul>
+<p>Next time, <code>Send "Lunch?" to "Omar Wu"</code> replays this path in Step 1: <b>0 model calls, under 1 s</b>.</p>
+
+<h2>Step 9. Return to the big model</h2>
+<p>The big model gets one short report: status (<code>done</code>, <code>failed</code>, <code>needs_confirmation</code>), the reason, the steps taken,
+what changed on the page, and how many local model calls were used. It never saw the page, the ids, or the four rounds.</p>
+
+<h2 class="pb">The other path: <code>jev_act</code> (big model gives the exact steps)</h2>
+<p>When the big model already knows the page, it can skip the small model entirely:</p>
+<pre>jev_act([click 'button "Bob Kumar"', fill 'textbox "Write a message"' = "hi", click 'button "Send message"'],
+        expect={"text": "You: hi"})</pre>
+<ol>
+<li>Each target is matched to an element by score (<code>jev/resolver.py</code>): exact name +10, starts-with +7, same role +3, "near" text found in the context +5, …
+The best match must score at least 5 and beat the second by 1.5, otherwise JEV reports "ambiguous" with the candidates instead of guessing.</li>
+<li>If one step can't be matched (e.g. a button renamed), the small model is asked to repair just that step (one call), and the batch continues.</li>
+<li>The guard and <code>expect</code> work as above. A short "what changed" diff is returned.</li>
+</ol>
+<p>Measured: 36/36 tasks passed, median 0.8 s, almost no model calls.</p>
+
+<h2>Where the time goes (Qwen3.5-4B, RTX 3060)</h2>
+<table>
+<tr><th>part</th><th>typical cost</th></tr>
+<tr><td>look at the page (snapshot)</td><td>5–20 ms</td></tr>
+<tr><td>one small-model call</td><td>about 1.36 s (≈500 prompt tokens, ≈100 output tokens at ≈76 tokens/s)</td></tr>
+<tr><td>run actions + settle</td><td>tens to hundreds of ms per batch</td></tr>
+<tr><td>whole task, first time</td><td>4.3 s average, 2.3 model calls</td></tr>
+<tr><td>whole task, remembered</td><td>about 0.8 s, 0 model calls</td></tr>
+</table>
+<p>About 72% of the time is the model writing JSON. Writing shorter JSON (or a fine-tuned smaller model) is the main lever for speed.</p>
+
+<h2>Results so far</h2>
+<table>
+<tr><th>setup (11 tasks × 3 runs)</th><th>passed</th><th>big-model cost (all 11 tasks)</th></tr>
+<tr><td>Usual agent loop (one model call per click, full page each time)</td><td>30/33 (news page overflowed)</td><td>≈50 calls, 16.4K tokens</td></tr>
+<tr><td>JEV, <code>jev_task</code> (small model plans)</td><td>33/33</td><td>≈10 calls, 1.3–2.7K tokens</td></tr>
+<tr><td>JEV, remembered (skill cache)</td><td>33/33</td><td>0 small-model calls</td></tr>
+<tr><td>JEV, <code>jev_act</code> (big model gives steps)</td><td>36/36</td><td>median 0.8 s per task</td></tr>
+</table>
+
+<h2>Design rules behind all of it</h2>
+<ol>
+<li><b>Code first, model last.</b> Finding elements, waiting, verifying and catching forgotten values are done by code. The model only decides what code can't.</li>
+<li><b>Make wrong output impossible</b> rather than catching it later: the per-page grammar, ids tied to one page, and no risky ops offered.</li>
+<li><b>Never act on a guess.</b> Ambiguous targets are reported, not picked; a replay needs the exact name.</li>
+<li><b>Check before the irreversible step.</b> The plan audit and the guard both sit before the commit click.</li>
+<li><b>One call for the big model.</b> Its turns are the expensive part; everything else happens inside that call.</li>
+</ol>
+
+<h2>Known weak spots (to-do)</h2>
+<ul>
+<li>Debounced search results can arrive after the page "settles" (round 2 above). Fix: wait for the result list to change after typing in a search box.</li>
+<li>The "message sent" check only looks for the text, not the recipient. It should also check who it went to.</li>
+<li>The model writes about 100 tokens of JSON per call; a shorter format would cut time directly.</li>
+</ul>
+
+<p class="small" style="margin-top:18pt">Generated from <code>docs/explainer.html</code> by <code>scripts/build_pdf.py</code>.
+The example run is <code>results/traces/qwen3.5-4b/messenger_search__batch__rep0.md</code>.</p>
+</body></html>

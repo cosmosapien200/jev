@@ -191,13 +191,22 @@ The batch stops at the first error, at a page change (for id-based actions), or 
 
 ### Step 6. The skill cache: `jev/skills.py`
 
-- **Key** = site path + task template. Quoted values in the task become slots:
-  `Send "hi" to "Bob Kumar"` → `send {0} to {1}`.
+- **Key** = page + task template. The page is host + normalised path + hash route (`/app/#/users` and
+  `/app/#/settings` are different pages; `/` and `/index.html` are the same; the query string is ignored).
+  Quoted values in the task become slots: `Send "hi" to "Bob Kumar"` → `send {0} to {1}`.
+- **Screen check.** One URL can show different screens (a single-page app, tabs). Each path also stores
+  the title and headings of the screen it was learned on, and is only replayed on a screen that matches
+  (same title, at least half the headings shared; a popup adding a heading still matches). The same words
+  on another screen go to the model, which learns a separate path for that screen.
 - **Stored steps** keep each element's semantic key (role, name, context) and value, with slots substituted.
   A context that mentions a parameter is reduced to that parameter (`row: {0} | dan@acme.io` → `{0}`), so the
   old row's details don't leak into the replay.
 - **Several paths per task** (up to 3), most recently successful first. Example: "click the contact" (when
   listed) and "search, then click the contact" (when not).
+- **Failures always fall back to the model.** A replay that can't find a step, whose result the expectation
+  check doesn't see, or that crashes, hands over to the local model (keeping any steps it did). The failed
+  path moves behind the others; after 2 failures in a row it is deleted; a success resets the count. With
+  no model configured the task fails cleanly instead. A corrupt cache file is ignored, and writes are atomic.
 - **Lookup** fills the slots with the new values: `Send "yo" to "Ann Lee"` replays with
   `("button", "Ann Lee", "")` and value `"yo"`.
 - **Replay never guesses**: a remembered step must find an element with exactly the remembered name (only the
@@ -303,7 +312,7 @@ when it doesn't know the page well enough to write semantic targets.
 | `bench/tasks.py` | The test cases: start page, task text, expectation, ground-truth check, and the semantic batch a big model would send. **This is the only hand-written part of the benchmark.** |
 | `bench/run.py` | Runs the configurations, checks ground truth, writes results JSON and (with `--trace`) one generated markdown log per run plus `INDEX.md` and `trace.jsonl`. |
 | `bench/report.py` | Turns results JSON into the tables in `RESULTS.md`. |
-| `tests/` | 33 tests: resolver, skills, audit, normalisation, typed grammar (unit); stale ids, occlusion, loading waits, custom dropdowns, idempotent checks, the guard (browser); the full MCP protocol (end to end); remembered paths on the messenger site with a scripted stand-in model (`test_skill_paths.py`). |
+| `tests/` | 44 tests: resolver, skills, audit, normalisation, typed grammar (unit); stale ids, occlusion, loading waits, custom dropdowns, idempotent checks, the guard (browser); the full MCP protocol (end to end); remembered paths on the messenger site with a scripted stand-in model (`test_skill_paths.py`); which page a path belongs to and every replay-failure fallback on `sites/portal.html` (`test_skill_cache.py`). |
 
 ## Design rules that run through all of it
 

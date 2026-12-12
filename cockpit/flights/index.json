@@ -1,0 +1,58 @@
+[
+ {
+  "id": "20261213-003218-message-someone-not-in-the-list",
+  "mode": "direct",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Lunch at 1?\" to \"Mona Park\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 1128,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:32"
+ },
+ {
+  "id": "20261213-003204-message-someone-not-in-the-list",
+  "mode": "direct",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Report attached\" to \"Priya Nair\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 7237,
+  "local_calls": 4,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:32"
+ },
+ {
+  "id": "20261213-003155-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"See you at 5\" to \"Alice Chen\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 772,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:31"
+ },
+ {
+  "id": "20261213-003141-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"On my way\" to \"Bob Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 4151,
+  "local_calls": 2,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:31"
+ }
+]

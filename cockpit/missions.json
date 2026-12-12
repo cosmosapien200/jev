@@ -1,0 +1,92 @@
+{
+  "apps": [
+    {"id": "messenger", "name": "Messenger", "icon": "💬", "page": "messenger.html",
+     "blurb": "40 contacts, only 4 listed as recent. Everyone else must be found with search.",
+     "missions": [
+       {"id": "msg_listed", "title": "Message a recent contact", "tpl": "Send the message \"{0}\" to \"{1}\"",
+        "values": ["On my way", "Bob Kumar"], "expect": {"text": "You: {0}"},
+        "suggest": [[], ["Alice Chen", "Bob Kumar", "Carol Diaz", "Dan Wu", "Priya Nair", "Mona Park", "Tara Silva"]],
+        "hint": "Recent contacts: Alice Chen, Bob Kumar, Carol Diaz, Dan Wu. Anyone else is hidden behind search."},
+       {"id": "msg_search", "title": "Message someone not in the list", "tpl": "Send the message \"{0}\" to \"{1}\"",
+        "values": ["Report attached", "Priya Nair"], "expect": {"text": "You: {0}"},
+        "suggest": [[], ["Priya Nair", "Mona Park", "Tara Silva", "Nico Berg", "Hugo Kumar"]],
+        "hint": "Same template as the recent-contact mission: a remembered path that clicks the contact will fail here."}
+     ]},
+    {"id": "users", "name": "Users admin", "icon": "👥", "page": "users.html",
+     "blurb": "A user table with per-row actions and a confirmation dialog.",
+     "missions": [
+       {"id": "user_role", "title": "Change a user's role", "tpl": "Change the role of \"{0}\" to \"{1}\"",
+        "values": ["Dan Wu", "Admin"], "expect": {"text": "Role updated"},
+        "suggest": [["Alice Chen", "Bob Kumar", "Carol Diaz", "Dan Wu", "Eve Moss", "Frank Ode"], ["Admin", "Editor", "Viewer"]]},
+       {"id": "user_delete", "title": "Delete a user (guarded)", "tpl": "Delete the user \"{0}\"",
+        "values": ["Carol Diaz"], "expect": {"text": "{0} deleted"}, "guard": true,
+        "suggest": [["Alice Chen", "Bob Kumar", "Carol Diaz", "Dan Wu", "Eve Moss", "Frank Ode"]],
+        "hint": "Deleting is irreversible: JEV's guard holds the click until a human approves."}
+     ]},
+    {"id": "chat", "name": "Team chat", "icon": "🗨️", "page": "chat.html",
+     "blurb": "A simple chat with four conversations.",
+     "missions": [
+       {"id": "chat_send", "title": "Send a chat message", "tpl": "Send the message \"{0}\" to \"{1}\"",
+        "values": ["Running 10 minutes late", "Bob Kumar"], "expect": {"text": "You: {0}"},
+        "suggest": [[], ["Alice Chen", "Bob Kumar", "Carol Diaz", "Dan Wu"]]}
+     ]},
+    {"id": "signup", "name": "Sign-up form", "icon": "📝", "page": "signup.html",
+     "blurb": "Text fields, two dropdowns, a plan radio group and checkboxes.",
+     "missions": [
+       {"id": "signup_form", "title": "Create an account",
+        "tpl": "Create an account for first name \"{0}\", last name \"{1}\", email \"{2}\", country \"{3}\", team size \"{4}\", on the Pro plan, and do not subscribe to product news",
+        "values": ["Priya", "Sharma", "priya@example.com", "India", "11-50"], "expect": {"text": "Account created"},
+        "suggest": [[], [], [], ["India", "Japan", "Germany", "United States"], ["1-10", "11-50", "51-200"]]}
+     ]},
+    {"id": "shop", "name": "Shop", "icon": "🛒", "page": "shop/index.html",
+     "blurb": "Three pages: search, product, cart. Custom dropdowns.",
+     "missions": [
+       {"id": "shop_buy", "title": "Search and add to cart",
+        "tpl": "Search for \"{0}\", open the product, and add \"{1}\" of them in color \"{2}\" to the cart",
+        "values": ["earbuds", "2", "White"], "expect": {"text": "Added"},
+        "suggest": [["earbuds"], ["1", "2", "3"], ["White", "Black"]]}
+     ]},
+    {"id": "settings", "name": "Settings", "icon": "⚙️", "page": "settings.html",
+     "blurb": "Tabs, toggle switches and a digest-day dropdown.",
+     "missions": [
+       {"id": "settings_tabs", "title": "Change notification settings",
+        "tpl": "Turn off email notifications, turn on push notifications, set the digest day to \"{0}\", then save",
+        "values": ["Friday"], "expect": {"text": "Settings saved"},
+        "suggest": [["Monday", "Wednesday", "Friday"]]}
+     ]},
+    {"id": "flights", "name": "Flights", "icon": "✈️", "page": "flights.html",
+     "blurb": "Typeahead comboboxes, a number field and a filter.",
+     "missions": [
+       {"id": "flights_search", "title": "Search for a flight",
+        "tpl": "Search flights from \"{0}\" to \"{1}\" for \"{2}\" passengers, nonstop only",
+        "values": ["Bengaluru", "Tokyo", "2"], "expect": {"text": "Flight"},
+        "suggest": [["Bengaluru"], ["Tokyo"], ["1", "2", "3"]]}
+     ]},
+    {"id": "wizard", "name": "Expense wizard", "icon": "🧾", "page": "wizard.html",
+     "blurb": "A three-step form wizard with a certification checkbox.",
+     "missions": [
+       {"id": "wizard_claim", "title": "File an expense claim",
+        "tpl": "File an expense claim of \"{0}\" for \"{1}\" with description \"{2}\" and project code \"{3}\", certify it and submit",
+        "values": ["1850", "Meals", "Team lunch with client", "PRJ-204"], "expect": {"text": "Claim submitted"},
+        "suggest": [[], ["Meals", "Travel"], [], []]}
+     ]},
+    {"id": "news", "name": "Noisy news", "icon": "📰", "page": "news.html",
+     "blurb": "A cluttered page with ads, cookie banners and many links.",
+     "missions": [
+       {"id": "news_open", "title": "Open an article", "tpl": "Open the article about \"{0}\"",
+        "values": ["quantum batteries"], "expect": {"url": "#qb"}, "suggest": [["quantum batteries"]]}
+     ]}
+  ],
+  "tour": [
+    {"mission": "msg_listed", "values": ["On my way", "Bob Kumar"], "guard": false, "rubric": "Technical execution",
+     "title": "1 · Learn", "say": "The captain delegates one chore with a single MCP call. The 4B co-pilot plans the clicks, JEV verifies the result, and saves the path as a skill."},
+    {"mission": "msg_listed", "values": ["See you at 5", "Alice Chen"], "guard": false, "rubric": "Practical utility",
+     "title": "2 · Autopilot", "say": "Same kind of chore, new values. JEV recognises the template and replays the skill: the whole plan is known up front, and no model is called."},
+    {"mission": "msg_search", "values": ["Report attached", "Priya Nair"], "guard": false, "rubric": "Innovation",
+     "title": "3 · Autopilot fails, co-pilot branches", "say": "Priya is not in the recent list, so the remembered path breaks at step 1. JEV hands the history to the co-pilot, which searches instead, and the new path is saved as a branch of the same skill."},
+    {"mission": "msg_search", "values": ["Lunch at 1?", "Mona Park"], "guard": false, "rubric": "Innovation",
+     "title": "4 · The branch replays", "say": "Another hidden contact. The branch learned a moment ago now replays with zero inference."},
+    {"mission": "user_delete", "values": ["Carol Diaz"], "guard": true, "rubric": "Human + AI trust",
+     "title": "5 · Human in the loop", "say": "Deleting a user is irreversible. JEV's guard holds that one click and asks you. Approve it to finish the mission."}
+  ]
+}

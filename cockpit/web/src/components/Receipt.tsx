@@ -82,8 +82,8 @@ export default function Receipt() {
 
   return (
     <Panel title={<>🧾 Action receipt</>} lens="Technical execution: every MCP call, model prompt and executed step is shown as evidence"
-      right={meta && <span className={`text-[10.5px] font-bold rounded-full px-2 py-0.5 ${v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'bg-emerald-400/15 text-emerald-300' : 'bg-rose-400/15 text-rose-300') : 'bg-white/5 text-dim'}`}>
-        {v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'LANDED ✓' : 'NOT DONE') : v.phase === 'guard' ? 'HELD' : 'IN FLIGHT'}</span>}
+      right={meta && <span className={`text-[10.5px] font-bold rounded-full px-2 py-0.5 ${v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'bg-emerald-400/15 text-emerald-300' : v.metrics?.status === 'unverified' ? 'bg-amber-400/15 text-amber-300' : 'bg-rose-400/15 text-rose-300') : 'bg-white/5 text-dim'}`}>
+        {v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'LANDED ✓' : v.metrics?.status === 'unverified' ? 'RAN · NOT VERIFIED' : v.metrics?.status === 'denied' ? 'DENIED BY YOU' : 'NOT DONE') : v.phase === 'guard' ? 'HELD' : 'IN FLIGHT'}</span>}
       bodyClass="overflow-y-auto scroll-thin px-3 pb-3">
       {!meta ? <Legend /> : (
         <div className="space-y-2.5">

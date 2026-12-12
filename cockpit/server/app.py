@@ -122,9 +122,12 @@ async def api_run(req: Request):
     if CP.lock.locked():
         raise HTTPException(409, "a mission is already flying")
     if body.get("mode") in ("captain", "baseline"):
-        p = PROVIDERS.get(body.get("provider", "groq"))
-        if not p or (p["env"] and not os.environ.get(p["env"])):
-            raise HTTPException(400, f"the captain needs {p['env'] if p else 'a provider'} on the cockpit server")
+        key = body.get("provider", "groq")
+        if key not in PROVIDERS:
+            raise HTTPException(400, f"unknown captain {key!r}")
+        st = provider_status(key)
+        if not st["ready"]:
+            raise HTTPException(400, f"{st['label']}: {st['note']}. Pick another captain, or fly JEV direct.")
 
     async def go():
         try:

@@ -39,6 +39,20 @@ PROVIDERS = {
 # provider -> (epoch seconds when its daily quota is expected back, short reason). Filled when a provider answers
 # "daily quota used up", read by /api/health so the UI can steer judges to a captain that still works.
 QUOTA_OUT: dict[str, tuple[float, str]] = {}
+_QUOTA_FILE = Path(__file__).resolve().parent.parent / "state" / "quota.json"
+try:  # survive cockpit restarts
+    QUOTA_OUT.update({k: tuple(v) for k, v in json.loads(_QUOTA_FILE.read_text()).items() if v[0] > time.time()})
+except (OSError, ValueError):
+    pass
+
+
+def mark_quota_out(key: str, seconds: float) -> None:
+    QUOTA_OUT[key] = (time.time() + seconds, "daily quota")
+    try:
+        _QUOTA_FILE.parent.mkdir(parents=True, exist_ok=True)
+        _QUOTA_FILE.write_text(json.dumps(QUOTA_OUT))
+    except OSError:
+        pass
 
 
 def _retry_seconds(text: str) -> float:
@@ -62,6 +76,12 @@ def provider_status(key: str) -> dict:
             "note": ("no key" if not has_key else f"daily quota used up, back in ~{max(1, round((out[0] - time.time()) / 60))} min" if out else "")}
 
 
+def guard_category(head: str) -> str:
+    """'payment: ask the user' (from 'STATUS: needs_confirmation (payment: ask the user)') -> 'payment'."""
+    m = re.match(r"\s*([a-z][a-z _-]{1,30}):", head or "", re.I)
+    return m.group(1).strip().lower() if m else ""
+
+
 async def probe_quotas(keys=("groq", "groq20")) -> None:
     """One 1-token request per provider, so a spent daily quota is known before a judge's first flight.
     Gemini Flash is not probed: its free tier allows only 20 requests a day."""
@@ -77,7 +97,7 @@ async def probe_quotas(keys=("groq", "groq20")) -> None:
             except httpx.HTTPError:
                 continue
             if r.status_code == 429 and "per day" in r.text.lower():
-                QUOTA_OUT[k] = (time.time() + _retry_seconds(r.text), "daily quota")
+                mark_quota_out(k, _retry_seconds(r.text))
 
 
 CAPTAIN_SYSTEM = """You are a browser agent. You control a real web browser through the tools you are given.
@@ -139,7 +159,7 @@ class Captain:
                 self.last_error = f"{r.status_code}: {detail}"
                 low = (detail + r.text[:2000]).lower()
                 if r.status_code == 429 and ("per day" in low or "perday" in low or "tokens per day" in low):
-                    QUOTA_OUT[self.provider] = (time.time() + _retry_seconds(r.text), "daily quota")
+                    mark_quota_out(self.provider, _retry_seconds(r.text))
                     raise RuntimeError(f"{self.p['label']} has used up its free daily quota. "
                                        "Pick another captain in the top bar, or fly JEV direct (no frontier model needed).")
                 BUS.emit("captain_wait", why=f"provider answered {r.status_code}", detail=detail, seconds=wait)
@@ -217,11 +237,11 @@ class Cockpit:
         return text
 
     # ------------------------------------------------------------------ guard
-    async def ask_human(self, text: str, held: list[str]) -> bool:
+    async def ask_human(self, text: str, held: list[str], category: str = "") -> bool:
         loop = asyncio.get_running_loop()
         self.pending_confirm = loop.create_future()
         t0 = time.perf_counter()
-        BUS.emit("guard", text=text, held=held)
+        BUS.emit("guard", text=text, held=held, category=category)
         try:
             ok = await asyncio.wait_for(self.pending_confirm, 180)
         except asyncio.TimeoutError:
@@ -321,7 +341,7 @@ class Cockpit:
         BUS.emit("receipt", **rep)
         if rep["status"] == "needs_confirmation":
             held = [s.get("name", "") for s in rep["steps"] if s.get("kind") == "step" and not s.get("ok")][-1:]
-            if await self.ask_human(rep["reason"], held):
+            if await self.ask_human(rep["reason"], held, guard_category(rep.get("head", ""))):
                 text = await self.mcp_call("jev", "jev_confirm", {}, by="human")
                 rep = parse_task_report(text)
                 BUS.emit("receipt", **rep, after_confirm=True)
@@ -375,7 +395,7 @@ class Cockpit:
                     BUS.emit("receipt", **rep)
                     last_rep = rep
                     if rep["status"] == "needs_confirmation":
-                        if await self.ask_human(rep["reason"], []):
+                        if await self.ask_human(rep["reason"], [], guard_category(rep.get("head", ""))):
                             text += "\n\nCOCKPIT: the human APPROVED the held step. Call jev_confirm now."
                         else:
                             text += "\n\nCOCKPIT: the human DENIED the held step. Do not run it; reply FINAL."

@@ -18,7 +18,7 @@ export function GuardModal() {
               <div className="size-11 rounded-2xl grid place-items-center bg-rose-400/20 text-rose-300"><ShieldAlert size={22} /></div>
               <div>
                 <div className="text-[16px] font-bold text-white">Approval needed</div>
-                <div className="text-[12px] text-rose-200/80">JEV's guard held an irreversible click</div>
+                <div className="text-[12px] text-rose-200/80">JEV's guard held an irreversible click{g!.category ? <> · <span className="uppercase tracking-wide font-bold text-rose-200">{g!.category}</span></> : null}</div>
               </div>
             </div>
             <div className="rounded-xl bg-black/30 border border-rose-300/20 p-3 text-[13px] text-rose-50 leading-snug mb-2">{g!.text || 'An irreversible action is waiting.'}</div>

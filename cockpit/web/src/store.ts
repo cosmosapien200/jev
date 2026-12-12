@@ -180,7 +180,7 @@ export async function runMission(body: any) {
     S.set({ view: 'live', replay: null })
     await api('api/run', { mode: S.mode, provider: S.provider, ...body })
     return true
-  } catch (e: any) { S.toast(e.message, 'error'); return false }
+  } catch (e: any) { S.toast(e.message, 'error'); refreshHealth(); return false }
 }
 
 // ---------------------------------------------------------------------------- replay

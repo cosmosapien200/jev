@@ -35,7 +35,7 @@ export type FlightView = {
   captainFinal?: string
   captainWait?: string
   verify: { ok: boolean; why: string; expect?: any } | null
-  guard: { text: string; held: string[]; decided?: boolean; approved?: boolean } | null
+  guard: { text: string; held: string[]; category?: string; decided?: boolean; approved?: boolean } | null
   skillChanges: SkillChange[]
   metrics: any | null
   error: string | null
@@ -199,7 +199,7 @@ export function derive(events: Ev[], now?: number): FlightView {
         break
       }
       case 'guard':
-        v.guard = { text: e.text, held: e.held || [] }; v.phase = 'guard'
+        v.guard = { text: e.text, held: e.held || [], category: e.category || '' }; v.phase = 'guard'
         open('guard', t, 'waiting for human')
         say('🛡', 'Held: an irreversible click needs a human. Approve or deny.', 'guard')
         break

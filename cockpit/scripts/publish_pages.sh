@@ -35,7 +35,9 @@ gh repo view "$OWNER/$NAME" >/dev/null 2>&1 || gh repo create "$OWNER/$NAME" --p
 TMP="$(mktemp -d)"
 cp -r "$DIST"/. "$TMP"/
 touch "$TMP/.nojekyll"                                    # serve files as-is
-(cd "$TMP" && git init -q -b gh-pages && git add -A && git commit -qm "Flight Deck replay site $(date -u +%FT%TZ)" \
+# commit as the GitHub no-reply identity, so no personal email address ends up in a public repo
+(cd "$TMP" && git init -q -b gh-pages && git add -A \
+  && git -c user.name="$OWNER" -c user.email="$OWNER@users.noreply.github.com" commit -qm "Flight Deck replay site $(date -u +%FT%TZ)" \
   && git push -qf "https://github.com/$OWNER/$NAME.git" gh-pages)
 rm -rf "$TMP"
 

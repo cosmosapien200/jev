@@ -102,3 +102,4 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   not run); (2) retry the gpt-oss-120b no-JEV arm when Groq's daily window frees (`state/quota.json` shows when);
   (3) whether to show the 44/77 tile to judges or only the clean subsets.
 - Nothing in `jev/` was modified. Everything is on branch `demo` of the jev-demo clone.
+- **05:12 · Published (owner approved):** https://cosmosapien200.github.io/jev-flight-deck/ (public repo cosmosapien200/jev-flight-deck, gh-pages; 44 recordings, replay only). Secret scan passed; the commit uses the GitHub no-reply address. Checked the live site: a deep link plays to the end. Note: two settings recordings show the test page's default display name "lokesh" (from jev/sites/settings.html).

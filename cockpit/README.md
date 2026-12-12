@@ -91,6 +91,7 @@ cd cockpit/web && bun run build      # dist/ is a static site: any static host w
 To publish it on GitHub Pages: `cockpit/scripts/publish_pages.sh [repo-name]`. The jev repo is private (Pages there
 needs a paid plan), so the script pushes only `dist/` to a separate **public** repo (default `jev-flight-deck`) and
 turns Pages on. It refuses to publish if anything key-shaped or any value from `jev/.env` is in the build.
+Live now: **https://cosmosapien200.github.io/jev-flight-deck/** (replay only; re-run the script to update it).
 
 ## Layout
 

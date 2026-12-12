@@ -63,10 +63,10 @@ export function pickProvider(health: any) {
   const pv = health?.providers || {}
   const S = useS.getState()
   if (!pv[S.provider]?.ready) {
-    const first = ['groq', 'gemini', 'groq20', 'gemma', 'local'].find(k => pv[k]?.ready)
+    const first = ['groq', 'groq20', 'gemini', 'gemma', 'local'].find(k => pv[k]?.ready)
     if (first && first !== S.provider) {
       S.set({ provider: first })
-      if (S.provider && pv[S.provider]) S.toast(`Captain switched to ${pv[first].label}: ${pv[S.provider].label} ${pv[S.provider].note || 'is unavailable'}`, 'idle')
+      if (S.mode !== 'direct' && S.provider && pv[S.provider]) S.toast(`Captain switched to ${pv[first].label}: ${pv[S.provider].label} ${pv[S.provider].note || 'is unavailable'}`, 'idle')
     }
   }
 }

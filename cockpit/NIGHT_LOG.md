@@ -31,12 +31,24 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   ~N min" and the UI switches to the next working captain with a toast. One 1-token probe per Groq model at startup
   catches a fully spent quota. (A periodic realistic probe would itself cost ~144K tokens/day, so I didn't add one.)
   Note: gpt-oss-120b already works again (rolling 24 h window); a 1.4K-token test call passed at ~01:50.
-- **~02:00 · Agent A's report-format changes.** A announced `STATUS: unverified` and `needs_confirmation (category: …)`.
+- **~01:55 · Agent A's report-format changes.** A announced `STATUS: unverified` and `needs_confirmation (category: …)`.
   The cockpit already parses both. It now uses them: the approval card shows the guard category (e.g. PAYMENT), and
   the receipt badge reads "RAN · NOT VERIFIED" (amber) or "DENIED BY YOU" instead of a generic "NOT DONE". I told A in
   AgentConnect which report lines the cockpit depends on.
-- **~02:05 · gpt-oss-120b comparison: not yet.** Its rolling daily window had only ~5K tokens free; the run without
+- **~01:55 · gpt-oss-120b comparison: not yet.** Its rolling daily window had only ~5K tokens free; the run without
   JEV used them and the rest failed in under a second with the new quota message (working as intended). I moved those
   four failed flights to `flights/old/`. Will retry around 05:00–06:00 when more of the window has freed.
-- **~02:10 · Spent quotas now block runs up front.** `/api/run` refuses a captain marked out of quota (with "back in
+- **~01:55 · Spent quotas now block runs up front.** `/api/run` refuses a captain marked out of quota (with "back in
   ~N min"), and the marks survive cockpit restarts (`state/quota.json`).
+- **~02:05 · Free prompt, tested like a judge would.** "Open the most recent article about "solar"" looped for 25 s
+  and ended "NOT DONE · step budget exhausted" (honest, but a bad first impression). I flew 14 candidate prompts across
+  all 9 apps: 9 passed; the 5 failures had no finish line (the presets pass a success check, free prompts didn't) or
+  asked for something the test page can't do (news "save"/"search" have no visible effect). Changes:
+  - each app now has 1–2 **"Try one" suggestions**, every one flown successfully tonight (`missions.json` → `try`);
+  - the free-prompt box has an optional **success check** ("page shows …" / "URL contains …"), sent as JEV's `expect`;
+  - the placeholder example matches the selected app.
+  Nice side effect: "Open the article "Global space merger #58"" replays on autopilot (0.46 s, 0 model calls) from the
+  skill learned on "…#141" a second earlier.
+- **~02:10 · Bug: shop missions said "🧠 new" though shop skills existed.** JEV keys skills by path with `index.html`
+  dropped (`…/sites/shop`); the cockpit compared against `shop/index.html`. Normalised; Shop now shows "⚡ 2 paths".
+- Re-exported the offline copy (`curate.py`) so it carries the suggestions.

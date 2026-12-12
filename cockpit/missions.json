@@ -55,6 +55,20 @@
      ],
      "hint": "Same template as the recent-contact mission: a remembered path that clicks the contact will fail here."
     }
+   ],
+   "try": [
+    {
+     "task": "Send the message \"Ship it\" to \"Dan Wu\"",
+     "expect": {
+      "text": "You: Ship it"
+     }
+    },
+    {
+     "task": "Send the message \"Running late\" to \"Tara Ito\"",
+     "expect": {
+      "text": "You: Running late"
+     }
+    }
    ]
   },
   {
@@ -114,6 +128,20 @@
      ],
      "hint": "Deleting is irreversible: JEV's guard holds the click until a human approves."
     }
+   ],
+   "try": [
+    {
+     "task": "Change the role of \"Bob Kumar\" to \"Admin\"",
+     "expect": {
+      "text": "Role updated"
+     }
+    },
+    {
+     "task": "Change the role of \"Alice Chen\" to \"Viewer\"",
+     "expect": {
+      "text": "Role updated"
+     }
+    }
    ]
   },
   {
@@ -143,6 +171,14 @@
        "Dan Wu"
       ]
      ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Send the message \"Standup in 5\" to \"Carol Diaz\"",
+     "expect": {
+      "text": "You: Standup in 5"
+     }
     }
    ]
   },
@@ -186,6 +222,14 @@
       ]
      ]
     }
+   ],
+   "try": [
+    {
+     "task": "Create an account for \"Lin\" \"Wei\" with email \"lin@example.com\" in \"Germany\", team size \"2-10\"",
+     "expect": {
+      "text": "Account created"
+     }
+    }
    ]
   },
   {
@@ -226,6 +270,20 @@
       ]
      ]
     }
+   ],
+   "try": [
+    {
+     "task": "Search for \"mouse\", open the product, and add it to the cart",
+     "expect": {
+      "text": "Added"
+     }
+    },
+    {
+     "task": "Search for \"keyboard\", open the product, pick colour \"Blue\" and add it to the cart",
+     "expect": {
+      "text": "Added"
+     }
+    }
    ]
   },
   {
@@ -252,6 +310,20 @@
        "Sunday"
       ]
      ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Change the display name to \"Ada Lovelace\" and save",
+     "expect": {
+      "text": "Settings saved"
+     }
+    },
+    {
+     "task": "Turn off \"Push notifications\" and save",
+     "expect": {
+      "text": "Settings saved"
+     }
     }
    ]
   },
@@ -293,6 +365,14 @@
       ]
      ]
     }
+   ],
+   "try": [
+    {
+     "task": "Search flights from \"Delhi\" to \"Singapore\" for \"2\" passengers",
+     "expect": {
+      "text": "Flight SF"
+     }
+    }
    ]
   },
   {
@@ -327,6 +407,14 @@
       []
      ]
     }
+   ],
+   "try": [
+    {
+     "task": "File an expense claim of \"99\" for \"Software\", description \"IDE licence\", project \"PRJ-1\"",
+     "expect": {
+      "text": "Claim submitted"
+     }
+    }
    ]
   },
   {
@@ -351,6 +439,20 @@
        "quantum batteries"
       ]
      ]
+    }
+   ],
+   "try": [
+    {
+     "task": "Open the article \"Massive energy merger #141\"",
+     "expect": {
+      "url": "#a141"
+     }
+    },
+    {
+     "task": "Open the article \"Global space merger #58\"",
+     "expect": {
+      "url": "#a58"
+     }
     }
    ]
   }

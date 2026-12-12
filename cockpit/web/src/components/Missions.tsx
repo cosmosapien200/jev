@@ -10,13 +10,17 @@ export function skillTemplate(tpl: string) {
 
 export function knownPaths(skills: any[], app: any, tpl: string) {
   const want = skillTemplate(tpl)
-  const s = skills.find(k => k.template === want && k.page.endsWith('/' + app.page))
+  // JEV keys skills by host:port/path with a trailing index.html dropped (".../sites/shop"), so compare that way
+  const norm = (u: string) => u.replace(/\/index\.html$/, '').replace(/\/$/, '')
+  const s = skills.find(k => k.template === want && norm(k.page).endsWith('/' + norm(app.page)))
   return s ? s.paths.length : 0
 }
 
 export default function Missions() {
   const { missions, app, mission, values, set, skills, busy, conn, guardOn, mode, flights } = useS()
   const [free, setFree] = useState('')
+  const [check, setCheck] = useState('')
+  const [checkKind, setCheckKind] = useState<'text' | 'url'>('text')
   const [tab, setTab] = useState<'presets' | 'free'>('presets')
   if (!missions) return <Panel title="Missions"><div className="p-4 text-dim text-sm">Loading…</div></Panel>
   const A = missions.apps.find((a: any) => a.id === app) || missions.apps[0]
@@ -106,11 +110,30 @@ export default function Missions() {
       ) : (
         <div className="rounded-2xl border border-cyan-300/20 bg-gradient-to-b from-cyan-400/[0.06] to-transparent p-3 space-y-2">
           <div className="label">Ask anything on {A.icon} {A.name}</div>
-          <textarea value={free} onChange={e => setFree(e.target.value)} rows={5}
-            placeholder={'e.g. Send the message "Ship it" to "Dan Wu"\nTip: put values in "quotes" so JEV can learn them as a reusable skill.'}
+          <textarea value={free} onChange={e => setFree(e.target.value)} rows={4}
+            placeholder={`e.g. ${A.try?.[0]?.task || 'Send the message "Ship it" to "Dan Wu"'}\nTip: put values in "quotes" so JEV can learn them as a reusable skill.`}
             className="w-full rounded-xl bg-black/30 border border-white/10 p-2.5 text-[13px] outline-none focus:border-cyan-300/50 resize-none" />
-          <div className="text-[11px] text-dim">The live 4B co-pilot plans this from scratch. Free prompts are not pre-tested, so results can vary.</div>
-          <Btn kind="primary" className="w-full py-2" disabled={busy || offline || !free.trim()} onClick={() => runMission({ task: free.trim(), app: A.id })}>
+          <div className="space-y-1 text-[11.5px]">
+            <div className="flex items-center gap-1.5">
+              <span className="text-emerald-300/90 whitespace-nowrap">✓ Success check</span><span className="text-dim">(optional)</span>
+              <select value={checkKind} onChange={e => setCheckKind(e.target.value as any)} className="ml-auto rounded-md bg-black/30 border border-white/10 px-1 py-0.5 outline-none">
+                <option value="text">page shows</option><option value="url">URL contains</option>
+              </select>
+            </div>
+            <input value={check} onChange={e => setCheck(e.target.value)} placeholder={checkKind === 'text' ? 'e.g. Added' : 'e.g. #a141'}
+              className="w-full rounded-md bg-black/30 border border-white/10 px-2 py-1 outline-none focus:border-emerald-300/50" />
+          </div>
+          {!!A.try?.length && (
+            <div className="space-y-1">
+              <div className="text-[10.5px] text-dim">Try one (each was tested on the live stack):</div>
+              {A.try.map((t: any) => (
+                <button key={t.task} onClick={() => { setFree(t.task); const k = t.expect?.url ? 'url' : 'text'; setCheckKind(k); setCheck(t.expect?.[k] || '') }}
+                  className="block w-full text-left rounded-lg border border-white/5 bg-white/[0.03] hover:bg-white/[0.07] px-2 py-1 text-[11.5px] text-white/85 leading-snug">{t.task}</button>
+              ))}
+            </div>
+          )}
+          <div className="text-[10.5px] text-dim leading-snug">The live 4B co-pilot plans this from scratch. A success check tells JEV when it is done; without one it stops when the model says so.</div>
+          <Btn kind="primary" className="w-full py-2" disabled={busy || offline || !free.trim()} onClick={() => runMission({ task: free.trim(), app: A.id, ...(check.trim() ? { expect: { [checkKind]: check.trim() } } : {}) })}>
             <Sparkles size={14} /> {busy ? 'Flying…' : 'Fly it'}
           </Btn>
         </div>

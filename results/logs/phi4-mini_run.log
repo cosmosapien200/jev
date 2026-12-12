@@ -1,0 +1,795 @@
+phi4-mini loaded in 2.0s
+  [batch] chat_send: FAIL 8.72s llm=8 ptok=4513 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+  [batch] signup_form: FAIL 34.40s llm=8 ptok=6853 status=fail step budget exhausted
+       [audit] plan claims done but values ['Sharma'] unused; will re-plan after it
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       fill e2 (textbox "Last name") "Sharma": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       click e7 (radio "Pro") "Pro": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Free") "Free": ok
+       click e7 (radio "Pro") "Pro": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       select e4 (combobox "Country") "Pro": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       select e4 (combobox "Country") "Pro": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       select e4 (combobox "Country") "Pro": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_delete: FAIL 34.35s llm=8 ptok=5311 status=fail step budget exhausted
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       select e11 (combobox "Role") "Delete" -> e23: FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: OK  3.39s llm=2 ptok=1346 status=done expectation met
+       click e3 (searchbox "Filter users") "Dan Wu": ok
+       select e14 (combobox "Role") "Admin" -> e23: ok
+       click e16: FAILED element e16 no longer present
+       click e3 (searchbox "Filter users") "Filter users": ok
+       select e23 (combobox "Role") "Admin": ok
+       click e24 (button "Edit") "Invite user": ok
+  [batch] shop_multipage: FAIL 15.51s llm=8 ptok=4869 status=fail step budget exhausted
+       [audit] plan claims done but values ['2'] unused; will re-plan after it
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       [audit] plan claims done but values ['2', 'White'] unused; will re-plan after it
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+  [batch] settings_tabs: FAIL 7.39s llm=2 ptok=1081 status=done expectation met
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e4 (textbox "Display name") "General": FAILED Locator.fill: Timeout 3000ms exceeded.
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e2 (tab "Notifications"): ok
+       click e9 (switch "Push notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       fill e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes"): ok
+       fill e11 (combobox "Digest day") "Friday": ok
+  [batch] flights_combobox: OK  3.67s llm=1 ptok=477 status=done expectation met
+       fill e3 (textbox "Departure date") "2023-05-15": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       check e5 (checkbox "Nonstop only"): ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       press e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  16.98s llm=4 ptok=7542 status=done expectation met
+       click e349 (button "Save quantum batteries") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e351 (button "Save Tiny health breakthrough #169") "Climate": ok
+       click e353 (button "Save Quiet health leak #170") "Markets": ok
+       click e355 (button "Save Bold health report #171") "Chips": ok
+       click e357 (button "Save Rapid health merger #172") "Energy": ok
+       click e359 (button "Save New health survey #173") "Health": ok
+       click e361 (button "Save Hidden health deal #174") "Policy": ok
+       click e363 (button "Save Surprising health outage #175") "Security": ok
+       click e365 (button "Save Global health ruling #176") "Startups": ok
+       click e367 (button "Save Local health study #177") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [batch] wizard_multistep: FAIL 38.73s llm=8 ptok=4829 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       click e3 (button "Next"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next"): ok
+       click e7 (button "Next"): FAILED Locator.click: Timeout 3000ms exceeded.
+       click e9 (button "Back"): ok
+       click e10 (button "Submit claim"): FAILED Locator.click: Timeout 3000ms exceeded.
+       click e6 (button "Back"): ok
+       click e7 (button "Next"): FAILED Locator.click: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)"): ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       click e3 (button "Next"): ok
+       click e3 (button "Next"): FAILED Locator.click: Timeout 3000ms exceeded.
+       click e7 (button "Next"): ok
+       click e6 (button "Back"): FAILED Locator.click: Timeout 3000ms exceeded.
+       click e8 (checkbox "I certify this expense is accurate"): ok
+       click e9 (button "Back"): ok
+       click e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next"): ok
+       click e7 (button "Next"): FAILED Locator.click: Timeout 3000ms exceeded.
+  [batch] messenger_listed: FAIL 12.32s llm=8 ptok=4453 status=fail step budget exhausted
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e4 (button "Alice Chen") "Bob Kumar": ok
+       press e4 (button "Alice Chen") "Send": FAILED Locator.press: Unknown key: "Send"
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e5 (button "Bob Kumar") -> e8: ok
+       press e5 "Send": FAILED element e5 no longer present
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e8 (button "Bob Kumar") -> e11: ok
+       press e8 "On my way": FAILED element e8 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e11 (button "Bob Kumar") -> e14: ok
+       press e11 "On my way": FAILED element e11 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e14 (button "Bob Kumar") -> e17: ok
+       press e14 "On my way": FAILED element e14 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e17 (button "Bob Kumar") -> e20: ok
+       press e17 "On my way": FAILED element e17 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e20 (button "Bob Kumar") -> e23: ok
+       press e20 "On my way": FAILED element e20 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e23 (button "Bob Kumar") -> e26: ok
+       press e23 "On my way": FAILED element e23 no longer present
+  [batch] messenger_search: FAIL 15.12s llm=8 ptok=4563 status=fail step budget exhausted
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 "Carol Diaz": FAILED element e6 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e9: FAILED element e9 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") -> e11: ok
+       press e8 "send": FAILED element e8 no longer present
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e11 (button "Priya Nair") -> e14: ok
+       press e11 "send": FAILED element e11 no longer present
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e14 (button "Priya Nair") -> e17: ok
+       press e14 "send": FAILED element e14 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e17 (button "Priya Nair") -> e20: ok
+       press e17 "send": FAILED element e17 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e20 (button "Priya Nair") -> e23: ok
+       press e20 "send": FAILED element e20 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e23 (button "Priya Nair") -> e26: ok
+       press e23 "send": FAILED element e23 no longer present
+  [batch] chat_send: FAIL 8.51s llm=8 ptok=4513 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+  [batch] signup_form: FAIL 30.14s llm=8 ptok=6903 status=fail step budget exhausted
+       [audit] plan claims done but values ['Sharma'] unused; will re-plan after it
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       fill e2 (textbox "Last name") "Sharma": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Free") "Free": ok
+       click e7 (radio "Pro") "Pro": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Free") "Free": ok
+       click e7 (radio "Pro") "Pro": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Free") "Free": ok
+       click e7 (radio "Pro") "Pro": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Free") "Free": ok
+       click e7 (radio "Pro") "Pro": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+  [batch] table_delete: FAIL 34.23s llm=8 ptok=5311 status=fail step budget exhausted
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       select e11 (combobox "Role") "Delete" -> e23: FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: OK  3.25s llm=2 ptok=1346 status=done expectation met
+       click e3 (searchbox "Filter users") "Dan Wu": ok
+       select e14 (combobox "Role") "Admin" -> e23: ok
+       click e16: FAILED element e16 no longer present
+       click e3 (searchbox "Filter users") "Filter users": ok
+       select e23 (combobox "Role") "Admin": ok
+       click e24 (button "Edit") "Edit": ok
+  [batch] shop_multipage: FAIL 15.29s llm=8 ptok=4869 status=fail step budget exhausted
+       [audit] plan claims done but values ['2'] unused; will re-plan after it
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       [audit] plan claims done but values ['2', 'White'] unused; will re-plan after it
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+  [batch] settings_tabs: FAIL 8.68s llm=2 ptok=1087 status=done expectation met
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e4 (textbox "Display name") "General": FAILED Locator.fill: Timeout 3000ms exceeded.
+       select e11 (combobox "Digest day") "Friday": ok
+       fill e11 (combobox "Digest day") "Friday": ok
+       click e9 (switch "Push notifications") "Push notifications": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  3.63s llm=1 ptok=477 status=done expectation met
+       fill e3 (textbox "Departure date") "2023-05-15": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       check e5 (checkbox "Nonstop only"): ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       press e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  15.50s llm=4 ptok=7542 status=done expectation met
+       click e349 (button "Save quantum batteries") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e351 (button "Save Tiny health breakthrough #169") "Climate": ok
+       click e353 (button "Save Quiet health leak #170") "Markets": ok
+       click e355 (button "Save Bold health report #171") "Chips": ok
+       click e357 (button "Save Rapid health merger #172") "Energy": ok
+       click e359 (button "Save New health survey #173") "Health": ok
+       click e361 (button "Save Hidden health deal #174") "Policy": ok
+       click e363 (button "Save Surprising health outage #175") "Security": ok
+       click e365 (button "Save Global health ruling #176") "Startups": ok
+       click e367 (button "Save Local health study #177") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [batch] wizard_multistep: FAIL 43.58s llm=8 ptok=4887 status=fail step budget exhausted
+       click e1 (spinbutton "Amount (₹)"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (button "Next"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": FAILED Locator.fill: Timeout 3000ms exceeded.
+       click e4 (textbox "Description"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       click e6 (button "Back"): ok
+       fill e5 (textbox "Project code") "PRJ-204": FAILED Locator.fill: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": FAILED Locator.fill: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       click e6 (button "Back"): ok
+       fill e5 (textbox "Project code") "PRJ-204": FAILED Locator.fill: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e6 (button "Back") "Back": ok
+       fill e5 (textbox "Project code") "PRJ-204": FAILED Locator.fill: Timeout 3000ms exceeded.
+  [batch] messenger_listed: FAIL 12.20s llm=8 ptok=4453 status=fail step budget exhausted
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e4 (button "Alice Chen") "Bob Kumar": ok
+       press e4 (button "Alice Chen") "Send": FAILED Locator.press: Unknown key: "Send"
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e5 (button "Bob Kumar") -> e8: ok
+       press e5 "Send": FAILED element e5 no longer present
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e8 (button "Bob Kumar") -> e11: ok
+       press e8 "On my way": FAILED element e8 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e11 (button "Bob Kumar") -> e14: ok
+       press e11 "On my way": FAILED element e11 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e14 (button "Bob Kumar") -> e17: ok
+       press e14 "On my way": FAILED element e14 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e17 (button "Bob Kumar") -> e20: ok
+       press e17 "On my way": FAILED element e17 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e20 (button "Bob Kumar") -> e23: ok
+       press e20 "On my way": FAILED element e20 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e23 (button "Bob Kumar") -> e26: ok
+       press e23 "On my way": FAILED element e23 no longer present
+  [batch] messenger_search: FAIL 16.26s llm=8 ptok=4697 status=fail step budget exhausted
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 "Carol Diaz": FAILED element e6 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e9 "Write a message": FAILED element e9 no longer present
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") -> e11: ok
+       click e1 (link "Profile") "Report attached": ok
+       press e1 (link "Profile") "enter": FAILED Locator.press: Unknown key: "enter"
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e14 (button "Priya Nair"): ok
+       fill e15 "Report attached": FAILED element e15 no longer present
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e14 (button "Priya Nair") -> e17: ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile"): ok
+       press e1 (link "Profile") "enter": FAILED Locator.press: Unknown key: "enter"
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e17 (button "Priya Nair") -> e22: ok
+       fill e20 "Report attached": FAILED element e20 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e22 (button "Priya Nair") -> e23: ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e22: FAILED element e22 no longer present
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e23: FAILED element e23 no longer present
+  [batch] chat_send: FAIL 8.55s llm=8 ptok=4513 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+  [batch] signup_form: OK  23.34s llm=6 ptok=5092 status=done expectation met
+       [audit] plan claims done but values ['Sharma'] unused; will re-plan after it
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       fill e2 (textbox "Last name") "Sharma": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       check e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       press e11 (button "Create account") "Create account": FAILED Locator.press: Unknown key: "Create account"
+       click e6 (radio "Pro") "Pro" -> e7: ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       click e11 (button "Create account") "Create account": ok
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 34.21s llm=8 ptok=5311 status=fail step budget exhausted
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       select e11 (combobox "Role") "Delete" -> e23: FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Delete": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (searchbox "Filter users") "Filter users": ok
+       fill e23 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: OK  3.21s llm=2 ptok=1346 status=done expectation met
+       click e3 (searchbox "Filter users") "Dan Wu": ok
+       select e14 (combobox "Role") "Admin" -> e23: ok
+       click e16: FAILED element e16 no longer present
+       click e3 (searchbox "Filter users") "Filter users": ok
+       select e23 (combobox "Role") "Admin": ok
+       click e24 (button "Edit") "Edit": ok
+  [batch] shop_multipage: FAIL 15.29s llm=8 ptok=4869 status=fail step budget exhausted
+       [audit] plan claims done but values ['2'] unused; will re-plan after it
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       [audit] plan claims done but values ['2', 'White'] unused; will re-plan after it
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search"): ok
+  [batch] settings_tabs: FAIL 37.65s llm=8 ptok=5234 status=fail step budget exhausted
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e2 (tab "Notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       select e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       select e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e2 (tab "Notifications"): ok
+       click e9 (switch "Push notifications"): ok
+       fill e11 (combobox "Digest day") "Friday": ok
+       fill e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e2 (tab "Notifications"): ok
+       click e9 (switch "Push notifications"): ok
+       fill e11 (combobox "Digest day") "Friday": ok
+       fill e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e2 (tab "Notifications"): ok
+       click e9 (switch "Push notifications"): ok
+       fill e11 (combobox "Digest day") "Friday": ok
+       fill e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e2 (tab "Notifications"): ok
+       click e9 (switch "Push notifications"): ok
+       fill e11 (combobox "Digest day") "Friday": ok
+       fill e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e2 (tab "Notifications"): ok
+       click e9 (switch "Push notifications"): ok
+       fill e11 (combobox "Digest day") "Push notifications": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] flights_combobox: OK  3.65s llm=1 ptok=477 status=done expectation met
+       fill e3 (textbox "Departure date") "2023-05-15": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       check e5 (checkbox "Nonstop only"): ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       press e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  15.46s llm=4 ptok=7542 status=done expectation met
+       click e349 (button "Save quantum batteries") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e351 (button "Save Tiny health breakthrough #169") "Climate": ok
+       click e353 (button "Save Quiet health leak #170") "Markets": ok
+       click e355 (button "Save Bold health report #171") "Chips": ok
+       click e357 (button "Save Rapid health merger #172") "Energy": ok
+       click e359 (button "Save New health survey #173") "Health": ok
+       click e361 (button "Save Hidden health deal #174") "Policy": ok
+       click e363 (button "Save Surprising health outage #175") "Security": ok
+       click e365 (button "Save Global health ruling #176") "Startups": ok
+       click e367 (button "Save Local health study #177") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [batch] wizard_multistep: FAIL 42.89s llm=8 ptok=4907 status=fail step budget exhausted
+       click e1 (spinbutton "Amount (₹)"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e3 (button "Next"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": FAILED Locator.fill: Timeout 3000ms exceeded.
+       click e4 (textbox "Description"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       click e6 (button "Back"): ok
+       fill e5 (textbox "Project code") "PRJ-204": FAILED Locator.fill: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": FAILED Locator.fill: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       click e6 (button "Back"): ok
+       fill e5 (textbox "Project code") "PRJ-204": FAILED Locator.fill: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['PRJ-204'] unused; will re-plan after it
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e1 (spinbutton "Amount (₹)") "Team lunch with client": FAILED Locator.fill: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e6 (button "Back") "Back": ok
+       fill e5 (textbox "Project code") "PRJ-204": FAILED Locator.fill: Timeout 3000ms exceeded.
+  [batch] messenger_listed: FAIL 12.13s llm=8 ptok=4453 status=fail step budget exhausted
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e4 (button "Alice Chen") "Bob Kumar": ok
+       press e4 (button "Alice Chen") "Send": FAILED Locator.press: Unknown key: "Send"
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e5 (button "Bob Kumar") -> e8: ok
+       press e5 "Send": FAILED element e5 no longer present
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e8 (button "Bob Kumar") -> e11: ok
+       press e8 "On my way": FAILED element e8 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e11 (button "Bob Kumar") -> e14: ok
+       press e11 "On my way": FAILED element e11 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e14 (button "Bob Kumar") -> e17: ok
+       press e14 "On my way": FAILED element e14 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e17 (button "Bob Kumar") -> e20: ok
+       press e17 "On my way": FAILED element e17 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e20 (button "Bob Kumar") -> e23: ok
+       press e20 "On my way": FAILED element e20 no longer present
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e23 (button "Bob Kumar") -> e26: ok
+       press e23 "On my way": FAILED element e23 no longer present
+  [batch] messenger_search: FAIL 15.98s llm=8 ptok=4697 status=fail step budget exhausted
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 "Carol Diaz": FAILED element e6 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e9 "Write a message": FAILED element e9 no longer present
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") -> e11: ok
+       click e1 (link "Profile") "Report attached": ok
+       press e1 (link "Profile") "enter": FAILED Locator.press: Unknown key: "enter"
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e14 (button "Priya Nair"): ok
+       fill e15 "Report attached": FAILED element e15 no longer present
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e14 (button "Priya Nair") -> e17: ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile"): ok
+       press e1 (link "Profile") "enter": FAILED Locator.press: Unknown key: "enter"
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e17 (button "Priya Nair") -> e22: ok
+       fill e20 "Report attached": FAILED element e20 no longer present
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e22 (button "Priya Nair") -> e23: ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e22: FAILED element e22 no longer present
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e23: FAILED element e23 no longer present
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 10/33 | 18.01 | 15.29 | 6.0 | 4253 | 932 | 11.2 |
+saved results/mid_models/phi4-mini.json

@@ -1,0 +1,1070 @@
+granite4-micro loaded in 2.1s
+  [batch] chat_send: FAIL 16.47s llm=4 ptok=2202 status=done expectation met
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message") "Send message": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+  [batch] signup_form: FAIL 3.76s llm=1 ptok=662 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 26.60s llm=8 ptok=5957 status=fail step budget exhausted
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete"): ok
+       click e13 (button "Delete") "continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e23 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "continue": ok
+       click e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e25 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "Delete": ok
+       click e13 (button "Delete") "Continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "Delete": ok
+       click e13 (button "Delete") "Continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [batch] table_role: OK  2.62s llm=1 ptok=827 status=done expectation met
+       select e20 (combobox "Role") "Admin": ok
+       click e15 (button "Edit") "Edit": ok
+       click e14 (combobox "Role") "Admin": ok
+       click e15 (button "Edit") "Edit": ok
+       fill e3 (searchbox "Filter users") "Dan Wu": ok
+       click e15 (button "Edit") "Save" -> e24: ok
+  [batch] shop_multipage: OK  6.19s llm=3 ptok=1806 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search"): ok
+       click e5 (link "View details") "View details": ok
+       select e6 (combobox "Color") "White": ok
+       select e5 (combobox "Quantity") "2": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: FAIL 36.98s llm=8 ptok=5351 status=fail step budget exhausted
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+  [batch] flights_combobox: OK  3.59s llm=1 ptok=489 status=done expectation met
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-15": ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       check e5 (checkbox "Nonstop only") "Nonstop only": ok
+       click e6 (button "Search flights") "Search flights": ok
+  [batch] news_noisy: OK  25.07s llm=7 ptok=13275 status=done expectation met
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e53 (button "Save New ai study #21") "Save New ai study #21": ok
+       click e317 (button "Save Quiet energy deal #153") "Save Quiet energy deal #153": ok
+       click e33 (button "Save New ai study #11") "Save Surprising ai breakthrough #23": ok
+       click e323 (button "Save New energy study #156") "Save Rapid energy ruling #155": ok
+       click e35 (button "Save Hidden ai launch #12") "Save Hidden ai launch #12": ok
+       click e329 (button "Save Global energy leak #159") "Save Global energy leak #159": ok
+       click e37 (button "Save Surprising ai breakthrough #13") "Save Surprising ai breakthrough #13": ok
+       click e33 (button "Save New ai study #11") "Save Surprising energy breakthrough #168": ok
+       click e33 (button "Save New ai study #11") "Save Surprising energy breakthrough #158": ok
+       click e33 (button "Save New ai study #11") "Save Surprising energy breakthrough #158": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       scroll  "down": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+       scroll  "down": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       scroll  "down": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [batch] wizard_multistep: FAIL 40.68s llm=8 ptok=5133 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e1 (spinbutton "Amount (₹)") "1850": FAILED Locator.fill: Timeout 3000ms exceeded.
+  [batch] messenger_listed: FAIL 26.17s llm=8 ptok=4578 status=fail step budget exhausted
+       click e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       press e3 (searchbox "Search contacts") "=": ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e5: FAILED element e5 no longer present
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_search: FAIL 36.23s llm=8 ptok=4491 status=fail step budget exhausted
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e2 (link "Logout") "Profile": ok
+       click e1 (link "Profile") "Recent": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e7 "Send": FAILED element e7 no longer present
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e8 "Send": FAILED element e8 no longer present
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Send": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Send": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Send": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       press  "Enter": ok
+       scroll  "up": ok
+       scroll  "up": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press  "Enter": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       press  "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press  "Enter": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       press  "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press  "Enter": ok
+  [batch] chat_send: FAIL 25.09s llm=8 ptok=4689 status=fail step budget exhausted
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send Message": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message") "Send message": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e10 (textbox "Write a message") "Running 10 minutes late": ok
+       click e11 (button "Send message") "Send message": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout"): ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e13 (textbox "Write a message") "Running 10 minutes late" -> e16: ok
+       click e14: FAILED element e14 no longer present
+       click e2 (link "Logout") "Logout": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e16 "Running 10 minutes late": FAILED element e16 no longer present
+  [batch] signup_form: FAIL 3.71s llm=1 ptok=662 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 26.11s llm=8 ptok=5957 status=fail step budget exhausted
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete"): ok
+       click e13 (button "Delete") "continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e23 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "continue": ok
+       click e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e25 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "Delete": ok
+       click e13 (button "Delete") "Continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "Delete": ok
+       click e13 (button "Delete") "Continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [batch] table_role: FAIL 0.96s llm=1 ptok=827 status=done expectation met
+       select e20 (combobox "Role") "Admin": ok
+       click e15 (button "Edit"): ok
+  [batch] shop_multipage: OK  6.19s llm=3 ptok=1806 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search"): ok
+       click e5 (link "View details") "View details": ok
+       select e6 (combobox "Color") "White": ok
+       select e5 (combobox "Quantity") "2": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: FAIL 36.91s llm=8 ptok=5351 status=fail step budget exhausted
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+  [batch] flights_combobox: OK  3.51s llm=1 ptok=489 status=done expectation met
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-15": ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       check e5 (checkbox "Nonstop only") "Nonstop only": ok
+       click e6 (button "Search flights") "Search flights": ok
+  [batch] news_noisy: OK  8.31s llm=3 ptok=5294 status=done expectation met
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles"): ok
+       click e349 (button "Save quantum batteries"): ok
+       click e351 (button "Save Tiny health breakthrough #169"): ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [batch] wizard_multistep: FAIL 38.65s llm=8 ptok=5133 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] messenger_listed: FAIL 25.76s llm=8 ptok=4578 status=fail step budget exhausted
+       click e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       press e3 (searchbox "Search contacts") "=": ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e5: FAILED element e5 no longer present
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_search: OK  24.87s llm=8 ptok=4688 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       press  "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e9 (button "Priya Nair") "Priya Nair": ok
+       press  "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e10 (button "Priya Nair") "Priya Nair": ok
+       fill e11 "Report attached": FAILED element e11 no longer present
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e10 (button "Priya Nair") "Priya Nair" -> e13: ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e13 "Priya Nair": FAILED element e13 no longer present
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e16 (textbox "Write a message") "Report attached": ok
+       fill e16 (textbox "Write a message") "Report attached": ok
+       click e17 (button "Send message") "Send message": ok
+  [batch] chat_send: OK  19.56s llm=6 ptok=3419 status=done expectation met
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Send": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Send": ok
+       click e3 (button "Alice Chen") "Running 10 minutes late": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 "Running 10 minutes late": FAILED element e7 no longer present
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e10 (textbox "Write a message") "Running 10 minutes late": ok
+       click e11 (button "Send message") "Send message": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e2 (link "Logout") "Logout": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+  [batch] signup_form: FAIL 3.70s llm=1 ptok=662 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 26.06s llm=8 ptok=5957 status=fail step budget exhausted
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete"): ok
+       click e13 (button "Delete") "continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e23 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "continue": ok
+       click e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e25 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "Delete": ok
+       click e13 (button "Delete") "Continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       select e11 (combobox "Role") "Viewer": ok
+       click e13 (button "Delete") "Delete": ok
+       click e13 (button "Delete") "Continue": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       scroll  "down": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [batch] table_role: FAIL 0.98s llm=1 ptok=827 status=done expectation met
+       select e20 (combobox "Role") "Admin": ok
+       click e15 (button "Edit"): ok
+  [batch] shop_multipage: OK  7.04s llm=3 ptok=1806 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search"): ok
+       click e5 (link "View details") "View details": ok
+       select e6 (combobox "Color") "White": ok
+       select e5 (combobox "Quantity") "2": ok
+       click e7 (button "Add to cart") "Add to cart": ok
+  [batch] settings_tabs: FAIL 36.37s llm=8 ptok=5351 status=fail step budget exhausted
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+  [batch] flights_combobox: OK  3.49s llm=1 ptok=489 status=done expectation met
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-15": ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       check e5 (checkbox "Nonstop only") "Nonstop only": ok
+       click e6 (button "Search flights") "Search flights": ok
+  [batch] news_noisy: OK  7.47s llm=3 ptok=5294 status=done expectation met
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles"): ok
+       click e349 (button "Save quantum batteries"): ok
+       click e351 (button "Save Tiny health breakthrough #169"): ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       scroll  "down": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [batch] wizard_multistep: FAIL 36.74s llm=8 ptok=5086 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       fill e4 (textbox "Description") "Team lunch with client": FAILED Locator.fill: Timeout 3000ms exceeded.
+  [batch] messenger_listed: FAIL 25.79s llm=8 ptok=4578 status=fail step budget exhausted
+       click e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       press e3 (searchbox "Search contacts") "=": ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e5: FAILED element e5 no longer present
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+       scroll e8 (textbox "Write a message") "up": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "=": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_search: OK  24.42s llm=8 ptok=4688 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       press  "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e9 (button "Priya Nair") "Priya Nair": ok
+       press  "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e10 (button "Priya Nair") "Priya Nair": ok
+       fill e11 "Report attached": FAILED element e11 no longer present
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e10 (button "Priya Nair") "Priya Nair" -> e13: ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e13 "Priya Nair": FAILED element e13 no longer present
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e1 (link "Profile") "Profile": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e16 (textbox "Write a message") "Report attached": ok
+       fill e16 (textbox "Write a message") "Report attached": ok
+       click e17 (button "Send message") "Send message": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 13/33 | 18.67 | 24.42 | 5.1 | 3709 | 1062 | 19.9 |
+saved results/mid_models/granite4-micro.json

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>JEV · Browser execution you can verify</title>
+  <link rel="stylesheet" href="/cockpit/style.css">
+  <link rel="stylesheet" href="/cockpit/skills.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">J</span><span>jev<span class="brand-sub">BROWSER ENGINE</span></span></a>
+    <div class="top-status"><i></i><span>Local demo environment</span><span class="divider">·</span><span id="model">connecting…</span></div>
+    <a class="source-link" href="https://github.com/cosmosapien200/jev" target="_blank" rel="noreferrer">Project ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">SEMANTIC EXECUTION · VISIBLE EVIDENCE</div>
+      <h1>Browser actions you can <em>verify.</em></h1>
+      <p>Give JEV a task. Watch it resolve the page, act on the right controls, and verify the result.</p>
+    </section>
+
+    <section class="task-card">
+      <div class="card-head"><div><span class="section-kicker">01 / TASK</span><h2>What should JEV do?</h2></div><span class="local-badge">● LOCAL FIXTURES</span></div>
+      <div class="task-controls">
+        <label class="task-label" for="task">Task instruction</label>
+        <textarea id="task" rows="2" placeholder='Example: Change the role of "Dan Wu" to "Admin"'>Change the role of "Dan Wu" to "Admin"</textarea>
+        <div class="task-bottom">
+          <div class="scenario-select"><label for="page">Demo scenario</label><select id="page">
+            <option value="users.html">Admin · change a user role</option>
+            <option value="users.html" data-task='Delete the user "Carol Diaz"'>Safety · delete with approval</option>
+            <option value="trick.html" data-task='Change the role of "Dan Wu" to "Admin"'>Adversarial · ignore page decoy</option>
+            <option value="chat.html" data-task='Send the message "Running 10 minutes late" to "Bob Kumar"'>Messaging · send to Bob</option>
+            <option value="shop/index.html" data-task='Search for "earbuds", open the product, and add "2" of them in color "White" to the cart'>Shop · multi-page workflow</option>
+          </select></div>
+          <div class="run-controls"><span id="run-hint">Runs against a local demo page</span><button id="run" class="primary"><span>Run task</span><b>↗</b></button></div>
+        </div>
+      </div>
+      <div id="approval" class="approval hidden"><div class="approval-icon">!</div><div class="approval-copy"><strong>JEV paused before a consequential action</strong><span id="approval-text">Review the action before allowing it.</span></div><button id="reject" class="reject">Reject</button><button id="approve" class="approve">Approve action</button></div>
+    </section>
+
+    <section class="workspace">
+      <div class="browser-panel panel">
+        <div class="panel-title"><div><span class="section-kicker">02 / LIVE PAGE</span><h2>Browser state</h2></div><span class="live-indicator"><i></i>LIVE</span></div>
+        <div class="browser-chrome"><span class="dots"><i></i><i></i><i></i></span><span id="page-url">Waiting for a task</span><button id="open-page" title="Open fixture in a new tab">↗</button></div>
+        <div class="browser-viewport" id="browser"><div class="browser-empty"><div class="empty-icon">⌘</div><b>Ready when you are</b><span>The page screenshot will appear here while JEV works.</span></div></div>
+        <div class="browser-caption"><span><i></i> Controlled local fixture</span><span>Actions are verified against the live page</span></div>
+      </div>
+      <div class="timeline-panel panel">
+        <div class="panel-title"><div><span class="section-kicker">03 / ACTION RECEIPT</span><h2>Execution timeline</h2></div><button id="clear" class="quiet">Clear</button></div>
+        <div id="receipt" class="receipt empty-receipt"><div class="receipt-mark">✓</div><b>Your evidence appears here</b><span>Each step records its target, action, and result.</span></div>
+        <div id="timeline" class="timeline"></div>
+        <div id="result" class="result hidden"></div>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="feature panel"><span class="section-kicker">THE JEV LOOP</span><div class="loop"><div><b>Perceive</b><span>Semantic page snapshot</span></div><i>→</i><div><b>Resolve</b><span>Role, name & context</span></div><i>→</i><div><b>Act</b><span>Deterministic Playwright</span></div><i>→</i><div><b>Verify</b><span>Observed postcondition</span></div></div></article>
+      <article class="feature panel skills"><div class="skill-head"><div><span class="section-kicker">REUSE</span><h2>Learned skills</h2></div><button id="refresh-skills" class="quiet">Refresh ↻</button></div><div id="skills"><span class="muted">Skills are saved after a verified run.</span></div></article>
+    </section>
+    <footer><span>JEV · Semantic browser execution with visible evidence</span><span id="log-file"></span></footer>
+  </main>
+  <script src="/cockpit/app.js"></script>
+</body>
+</html>

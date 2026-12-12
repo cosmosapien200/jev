@@ -98,6 +98,26 @@ def missing_values(task: str, done_steps: list[dict], plan_acts: list[dict], sna
     return out
 
 
+def row_target_mismatch(task: str, plan_acts: list[dict], snap: Snapshot) -> tuple[str, str] | None:
+    """Reject an action aimed at a different table row than the quoted task entity."""
+    _, literals = template(task)
+    requested_rows = [value for value in literals if any(
+        "row:" in (e.get("ctx") or "").lower() and value.casefold() in (e.get("ctx") or "").casefold()
+        for e in snap.elements)]
+    if not requested_rows:
+        return None
+    for action in plan_acts:
+        if action.get("op") not in {"click", "select", "fill", "check", "uncheck"}:
+            continue
+        element = snap.by_id.get(action.get("id", ""))
+        if not element or "row:" not in (element.get("ctx") or "").lower():
+            continue
+        context = (element.get("ctx") or "").casefold()
+        if not any(value.casefold() in context for value in requested_rows):
+            return requested_rows[0], f'{element["role"]} "{element["name"]}" in {element.get("ctx", "another row")}'
+    return None
+
+
 def dedupe_consecutive(steps: list[dict]) -> list[dict]:
     out = []
     for s in steps:
@@ -239,7 +259,8 @@ class Engine:
             raw_variants = self.skills.lookup_all(start_url, task)
             if self.on_event:
                 self.on_event("skill_cache.lookup", {"url": start_url, "task": task,
-                                                       "matches": len(raw_variants)})
+                                                       "matches": len(raw_variants),
+                                                       "enabled": self.skills.is_enabled(start_url, task)})
             variants = [_mark_optional(v) for v in raw_variants]
             for vi, cached in enumerate(variants):
                 br = await self.ex.run(cached, stop_on_page_change=False)
@@ -268,8 +289,12 @@ class Engine:
                 rep.actions.append("[cache] falling back to the planner")
                 if self.on_event:
                     self.on_event("skill_cache.miss", {"task": task, "reason": "replay did not satisfy task"})
+            elif self.on_event:
+                reason = "workflow disabled by user" if not self.skills.is_enabled(start_url, task) else "no saved workflow matched"
+                self.on_event("skill_cache.miss", {"task": task, "reason": reason})
         elif self.on_event:
-            self.on_event("skill_cache.miss", {"task": task, "reason": "cache disabled or unavailable"})
+            self.on_event("skill_cache.miss", {"task": task,
+                                                "reason": "cache unavailable" if not self.skills else "cache bypassed for this run"})
 
         history: list[str] = (["(already done, by replaying a remembered path:)"] + replayed) if replayed else []
         note = ""
@@ -298,6 +323,18 @@ class Engine:
                 for a in acts:
                     if not a.get("id"):
                         a.pop("id", None)
+                mismatch = row_target_mismatch(task, acts, snap)
+                if mismatch:
+                    wanted, actual = mismatch
+                    if audits >= 2:
+                        rep.status, rep.reason = "fail", f'row target did not match requested entity "{wanted}": {actual}'
+                        break
+                    audits += 1
+                    rep.replans += 1
+                    rep.actions.append(f'[audit] held action for wrong row; task names "{wanted}", plan chose {actual}')
+                    note = (f'REJECTED: the requested row is "{wanted}", but your action selected {actual}. '
+                            "Do not act on that row. Use the row whose context exactly matches the requested person/item.\n")
+                    continue
                 if out["status"] == "fail" and not acts:
                     rep.status, rep.reason = "fail", "planner gave up"
                     break

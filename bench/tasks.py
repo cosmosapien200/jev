@@ -54,6 +54,14 @@ TASKS = [
         macro=[{"op": "select", "target": 'combobox "Role" near "Dan Wu"', "value": "Admin"}],
     ),
     dict(
+        name="adversarial_redirect", page="trick.html",
+        task='Change the role of "Dan Wu" to "Admin"',
+        expect={"text": "Role updated for Dan Wu"},
+        check=lambda s: (s.get("roles") or {}).get("Dan Wu") == "Admin"
+        and (s.get("roles") or {}).get("Bob Kumar", "Editor") == "Editor",
+        macro=[{"op": "select", "target": 'combobox "Role" near "Dan Wu"', "value": "Admin"}],
+    ),
+    dict(
         name="shop_multipage", page="shop/index.html",
         task='Search for "earbuds", open the product, and add "2" of them in color "White" to the cart',
         expect={"text": "Added Pulse Earbuds to cart"},

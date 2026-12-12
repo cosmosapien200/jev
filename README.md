@@ -44,7 +44,7 @@ jev/skills.py       parameterized skill cache
 jev/llm.py          llama.cpp (OpenAI API + json_schema) and Ollama clients
 jev/serve_model.py  llama.cpp launcher with tuned presets for each candidate model
 jev/mcp_server.py   MCP server
-sites/              controlled test website (8 apps); bench/tasks.py: 10 scenarios with ground-truth checks
+sites/              controlled demo website (9 apps plus an adversarial page); bench/tasks.py: 13 scenarios
 bench/run.py        benchmark harness; bench/sweep.sh: all models; bench/report.py: tables
 tests/              unit, browser and MCP end-to-end tests
 ```
@@ -57,7 +57,7 @@ Short version: `./scripts/setup.sh`
 ```bash
 cd jev
 uv sync && uv run playwright install chromium
-uv run pytest -q                                          # 33 tests: unit + browser + MCP e2e (no model needed)
+uv run pytest -q                                          # unit + browser + MCP e2e (no model needed)
 
 # deterministic direct path, no model needed except for repairs
 uv run python -m bench.run --configs macro -v
@@ -69,25 +69,60 @@ uv run python -m bench.run --preset qwen3.5-4b --configs step_full,batch,cache -
 uv run python -m bench.report results/sweep/*.json
 ```
 
+### Open the demo cockpit
+
+The cockpit gives you a local task runner, a live browser screenshot, a step-by-step action receipt,
+an approval handoff for consequential actions, and controls for saved skills. It binds only to
+`127.0.0.1` and serves the cockpit and local fixture pages. It uses Ollama by default and expects
+`qwen3.5:4b`; select an installed model with `JEV_LLM=ollama:<model>`.
+
+```bash
+cd jev
+JEV_LLM=ollama:qwen3.5:4b uv run python -m jev.demo
+# Or install the project and run: uv run jev-demo
+```
+
+The UI opens at `http://127.0.0.1:8767`. Choose a seeded scenario or enter a task for one of the
+local fixture pages. The delete and messaging examples pause before sending/deleting; approve in
+the cockpit to continue. The adversarial scenario includes a page note attempting to redirect the
+task; JEV's planner is instructed to treat page content as untrusted and the result is checked
+against the fixture's ground-truth state. Each cockpit session writes a flushed JSONL log under
+`results/logs/jev/`. Saved workflows can be inspected, replayed with new parameter values, paused,
+renamed, or deleted in the cockpit. A redacted, downloadable JSON action receipt is saved under
+`results/receipts/`; message and secret field contents are omitted from the receipt by default.
+
+### Compare execution paths
+
+For a compact comparison of one-action planning, batched planning, skill replay, and deterministic
+semantic actions on the controlled fixtures, run:
+
+```bash
+JEV_LLM=ollama:qwen3.5:4b uv run python -m bench.compare --reps 3
+```
+
+The default set includes the adversarial redirect task and representative admin, messaging, and
+multi-page shop workflows. The harness writes raw results under `results/`. These are controlled
+fixture measurements; they do not establish broad public-web reliability.
+
 Look at the test site yourself: `cd sites && python3 -m http.server 8765`, then open http://127.0.0.1:8765/chat.html
 (also `signup`, `users`, `shop/index`, `settings`, `flights`, `news`, `wizard`).
 
-### Use it from Claude Code (MCP)
+### Use it from an MCP client
 
 ```bash
 uv run python -m jev.serve_model qwen3.5-4b           # executor model on :8190 (keep running)
-claude mcp add jev -- uv run --directory /path/to/jev python -m jev.mcp_server
+<your-mcp-client> add jev -- uv run --directory /path/to/jev python -m jev.mcp_server
 ```
 Env vars: `JEV_HEADLESS=0` shows the browser, `JEV_GUARD=allow` disables the confirmation guard, and
 `JEV_LLM=llamacpp:<url>` or `ollama:<model>` picks the backend.
 
 ## Known limitations
 
-- The test website is controlled and small (8 apps, 10 scenarios). Real sites add iframes, shadow-DOM-heavy UIs,
+- The test website is controlled and small (9 apps plus a deliberate adversarial fixture; 13 benchmark scenarios). Real sites add iframes, shadow-DOM-heavy UIs,
   canvas apps, anti-bot measures and login walls. The observer handles open shadow roots and frames, but it has
   not been evaluated on real sites.
-- Vision fallback (screenshot plus a VLM for canvas or unlabeled UIs) is not implemented; Qwen3.5 and Gemma 4 have
-  vision encoders, so this is the natural next step.
+- Visual fallback for canvas or unlabeled controls is not implemented. The cockpit shows screenshots
+  as evidence but does not use vision to locate or operate controls.
 - Skill-cache keys use quoted literals in the task (`"Bob Kumar"`); tasks phrased without quotes still work but
   don't generalize across parameter values.
 - The plan audit only knows about quoted values; unquoted requirements ("on the Pro plan") rely on the model.

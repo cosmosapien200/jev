@@ -91,3 +91,14 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   open, like a user who has the site in front of them. Verified with gpt-oss-20b (2.9 s, done). The 17K figure above
   includes that detour, so it is not used in the scorecard.
 - **04:38 · Phones and small screens:** below 1100 px the cockpit stacks into one scrolling column (browser, replay bar, receipt, missions, strip, instruments) instead of squeezing three columns. Checked at 375×812 on the offline copy.
+
+## State at 04:39 (for the morning)
+- Live cockpit: http://127.0.0.1:8777 (restart: `cockpit/run.sh`). Offline copy: `cockpit/web/dist` (42 flights, 8.2 MB).
+- Guided flight (press **g**): 6 steps, all ran live after a hangar reset (learn, autopilot, branch, branch replay,
+  guard, Mailpost by ground truth).
+- Measured tonight: 44/77 demo-app chores by the 4B alone (ground truth); gpt-oss-20b captain vs no-JEV on 3 chores
+  (shop: −66% frontier tokens).
+- **Decisions for you:** (1) publish the offline copy (`cockpit/scripts/publish_pages.sh`, creates a *public* repo;
+  not run); (2) retry the gpt-oss-120b no-JEV arm when Groq's daily window frees (`state/quota.json` shows when);
+  (3) whether to show the 44/77 tile to judges or only the clean subsets.
+- Nothing in `jev/` was modified. Everything is on branch `demo` of the jev-demo clone.

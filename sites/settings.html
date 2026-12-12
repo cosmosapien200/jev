@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset=utf-8><title>Settings</title><link rel=stylesheet href=style.css><script src=common.js></script></head><body>
+<header><b>Workspace</b></header><main><h1>Settings</h1>
+<div role=tablist aria-label="Settings sections"><button role=tab aria-selected=true data-p=general>General</button><button role=tab aria-selected=false data-p=notif>Notifications</button><button role=tab aria-selected=false data-p=privacy>Privacy</button></div>
+<div class=card>
+<section id=general><div class=row><label for=dn>Display name</label><input id=dn value="lokesh"></div><div class=row><label for=tz>Time zone</label><select id=tz><option>UTC</option><option>Asia/Kolkata</option><option>Europe/Berlin</option><option>America/New_York</option></select></div></section>
+<section id=notif class=hidden>
+ <div class=row><span id=l1>Email notifications</span><button role=switch aria-checked=true aria-labelledby=l1 class=sw></button></div>
+ <div class=row><span id=l2>Push notifications</span><button role=switch aria-checked=false aria-labelledby=l2 class=sw></button></div>
+ <div class=row><span id=l3>Weekly digest</span><button role=switch aria-checked=true aria-labelledby=l3 class=sw></button></div>
+ <div class=row><label for=fq>Digest day</label><select id=fq><option>Monday</option><option>Friday</option><option>Sunday</option></select></div></section>
+<section id=privacy class=hidden><div class=row><label><input type=checkbox id=pub checked> Public profile</label></div><div class=row><label><input type=checkbox id=an> Share usage analytics</label></div></section>
+<div class=row><button class=primary id=save>Save changes</button><button>Discard</button></div></div></main>
+<style>.sw{width:44px;height:24px}.sw[aria-checked=true]{background:#2563eb}</style>
+<script>
+document.querySelectorAll('[role=tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',s.id!==t.dataset.p));});
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true'));
+document.getElementById('save').onclick=()=>{const sw=[...document.querySelectorAll('.sw')].map(s=>s.getAttribute('aria-checked')==='true');
+ S.set('settings',{name:document.getElementById('dn').value,tz:document.getElementById('tz').value,email:sw[0],push:sw[1],digest:sw[2],day:document.getElementById('fq').value,public:document.getElementById('pub').checked,analytics:document.getElementById('an').checked});toast('Settings saved');};
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset=utf-8><title>SkyFare · Book flights</title><link rel=stylesheet href=style.css><script src=common.js></script></head><body>
+<header><b>SkyFare</b></header><main><div class=card><h1>Find flights</h1>
+<div class=row><label id=froml>From</label><div class=combo data-f=from><button role=combobox aria-labelledby=froml aria-expanded=false class=cb>Choose airport</button></div></div>
+<div class=row><label id=tol>To</label><div class=combo data-f=to><button role=combobox aria-labelledby=tol aria-expanded=false class=cb>Choose airport</button></div></div>
+<div class=row><label for=dt>Departure date</label><input id=dt type=date></div>
+<div class=row><label for=pax>Passengers</label><input id=pax type=number min=1 max=9 value=1></div>
+<div class=row><label><input type=checkbox id=ns> Nonstop only</label></div>
+<button class=primary id=go>Search flights</button></div><div id=res></div></main>
+<script>
+const AIR=['Bengaluru (BLR)','Delhi (DEL)','Mumbai (BOM)','Chennai (MAA)','Frankfurt (FRA)','Singapore (SIN)','Tokyo Haneda (HND)'];const sel={};
+document.querySelectorAll('.combo').forEach(c=>{const b=c.querySelector('button');b.onclick=()=>{
+ const open=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('[role=listbox]').forEach(x=>x.remove());document.querySelectorAll('.cb').forEach(x=>x.setAttribute('aria-expanded','false'));
+ if(open)return;b.setAttribute('aria-expanded','true');const lb=document.createElement('div');lb.setAttribute('role','listbox');lb.setAttribute('aria-label',c.dataset.f==='from'?'Origin airports':'Destination airports');lb.className='card';lb.textContent='Loading…';c.appendChild(lb);
+ setTimeout(()=>{lb.textContent='';AIR.forEach(a=>{const o=document.createElement('div');o.setAttribute('role','option');o.tabIndex=0;o.textContent=a;o.style.cursor='pointer';o.onclick=()=>{sel[c.dataset.f]=a;b.textContent=a;lb.remove();b.setAttribute('aria-expanded','false');};lb.appendChild(o);});},400);};});
+document.getElementById('go').onclick=()=>{const q={from:sel.from,to:sel.to,date:document.getElementById('dt').value,pax:+document.getElementById('pax').value,nonstop:document.getElementById('ns').checked};
+ if(!q.from||!q.to){toast('Choose both airports');return;}S.set('flight_search',q);
+ document.getElementById('res').innerHTML=`<h2>${q.from} → ${q.to}</h2>`+['06:10','11:45','19:30'].map((t,i)=>`<article class=card><h3>Flight SF${100+i} · ${t}</h3><p>₹${4200+i*900}</p><button>Select</button></article>`).join('');};
+</script></body></html>

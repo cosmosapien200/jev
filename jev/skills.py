@@ -1,0 +1,85 @@
+"""Skill cache: remember successful action sequences, replay them with zero inference.
+
+A skill is keyed by (site path, task template). Quoted literals in the task become
+slots, so `Send "hi" to "Bob"` and `Send "yo" to "Ann"` share one skill. Each step
+stores the *semantic key* of its element (role, name, context) with slot placeholders,
+so replay works even though element ids differ between page loads.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlparse
+
+_Q = re.compile(r'"([^"]+)"|“([^”]+)”')
+
+
+def template(task: str) -> tuple[str, list[str]]:
+    vals = []
+
+    def sub(m):
+        vals.append(m.group(1) or m.group(2))
+        return "{%d}" % (len(vals) - 1)
+    return _Q.sub(sub, task).strip().lower(), vals
+
+
+def _slotify(s: str, vals: list[str]) -> str:
+    for i, v in sorted(enumerate(vals), key=lambda x: -len(x[1])):
+        if v and v in s:
+            s = s.replace(v, "{%d}" % i)
+    return s
+
+
+def _fill(s: str, vals: list[str]) -> str:
+    for i, v in enumerate(vals):
+        s = s.replace("{%d}" % i, v)
+    return s
+
+
+def site_key(url: str) -> str:
+    u = urlparse(url)
+    return f"{u.netloc}{u.path}"
+
+
+class SkillCache:
+    def __init__(self, path: str | Path | None = None):
+        self.path = Path(path) if path else None
+        self.skills: dict[str, dict] = {}
+        if self.path and self.path.exists():
+            self.skills = json.loads(self.path.read_text())
+
+    def _k(self, url, task):
+        tpl, _ = template(task)
+        return f"{site_key(url)}::{tpl}"
+
+    def lookup(self, url: str, task: str) -> list[dict] | None:
+        sk = self.skills.get(self._k(url, task))
+        if not sk:
+            return None
+        _, vals = template(task)
+        steps = []
+        for s in sk["steps"]:
+            st = {"op": s["op"], "value": _fill(s.get("value", ""), vals)}
+            if s.get("key"):
+                role, name, ctx = s["key"]
+                st["key"] = (role, _fill(name, vals), _fill(ctx, vals))
+            steps.append(st)
+        return steps
+
+    def store(self, url: str, task: str, steps: list[dict]):
+        _, vals = template(task)
+        rec = []
+        for s in steps:
+            r = {"op": s["op"], "value": _slotify(str(s.get("value", "")), vals)}
+            if s.get("key"):
+                role, name, ctx = s["key"]
+                c = _slotify(ctx or "", vals)
+                slots = re.findall(r"\{\d+\}", c)
+                # context that mentions a parameter (e.g. "row: {0} | dan@acme.io") must not
+                # carry the rest of the old row along: keep just the parameter
+                r["key"] = [role, _slotify(name, vals), " ".join(slots) if slots else c]
+            rec.append(r)
+        self.skills[self._k(url, task)] = {"steps": rec}
+        if self.path:
+            self.path.write_text(json.dumps(self.skills, indent=1))

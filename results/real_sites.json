@@ -1,0 +1,20 @@
+[
+ {
+  "scenario": "wikipedia_search",
+  "status": "done",
+  "seconds": 1.27,
+  "actions": 2,
+  "elements_on_start_page": 264,
+  "compact_obs_tokens": 2449,
+  "reason": "expectation met | diff: url_changed=True +1866 -218 ~0"
+ },
+ {
+  "scenario": "todomvc_add_complete_filter",
+  "status": "done",
+  "seconds": 0.93,
+  "actions": 8,
+  "elements_on_start_page": 4,
+  "compact_obs_tokens": 46,
+  "reason": "expectation met | diff: url_changed=True +6 -0 ~0"
+ }
+]

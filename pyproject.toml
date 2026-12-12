@@ -1,0 +1,36 @@
+[project]
+name = "jev"
+version = "0.1.0"
+description = "JEV: lightweight browser execution engine for AI agents"
+readme = "README.md"
+authors = [
+    { name = "cosmosapien200", email = "plokeshwaran@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.3.0",
+    "playwright>=1.66.0",
+]
+
+[project.scripts]
+jev-mcp = "jev.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]

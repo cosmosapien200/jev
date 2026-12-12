@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset=utf-8><title>Product</title><link rel=stylesheet href=../style.css><script src=../common.js></script><script src=data.js></script></head><body>
+<main id=m></main><script>hdr();
+const p=PRODUCTS.find(x=>x.id==new URLSearchParams(location.search).get('id'));document.title=p.name;
+document.getElementById('m').innerHTML=`<div class=card><h1>${p.name}</h1><p>$${p.price} · ${p.cat}</p>
+<div class=row><label for=qty>Quantity</label><select id=qty>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></div>
+<div class=row><label for=color>Color</label><select id=color><option>Black</option><option>White</option><option>Blue</option></select></div>
+<button class=primary id=add>Add to cart</button> <button>Add to wishlist</button></div>
+<h2>Customers also bought</h2>${PRODUCTS.filter(x=>x.id!=p.id).slice(0,3).map(x=>`<article class=card><h3>${x.name}</h3><button>Add to cart</button></article>`).join('')}`;
+document.getElementById('add').onclick=()=>{S.push('cart',{id:p.id,name:p.name,qty:+document.getElementById('qty').value,color:document.getElementById('color').value});
+ document.querySelector('[aria-label=Cart]').textContent=`Cart (${cartCount()})`;toast(`Added ${p.name} to cart`);};
+</script></body></html>

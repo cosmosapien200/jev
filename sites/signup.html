@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset=utf-8><title>Create account</title><link rel=stylesheet href=style.css><script src=common.js></script></head><body>
+<header><b>Acme Cloud</b></header><main><div class=card><h1>Create your account</h1>
+<form id=f>
+<div class=row><label for=fn>First name</label><input id=fn required></div>
+<div class=row><label for=ln>Last name</label><input id=ln required></div>
+<div class=row><label for=em>Work email</label><input id=em type=email required></div>
+<div class=row><label for=co>Country</label><select id=co><option>Select…</option><option>India</option><option>Germany</option><option>United States</option><option>Japan</option><option>Brazil</option></select></div>
+<div class=row><label for=team>Team size</label><select id=team><option>1</option><option>2-10</option><option>11-50</option><option>51-200</option><option>200+</option></select></div>
+<fieldset><legend>Plan</legend><label><input type=radio name=plan value=free checked> Free</label> <label><input type=radio name=plan value=pro> Pro</label> <label><input type=radio name=plan value=enterprise> Enterprise</label></fieldset>
+<div class=row><label><input type=checkbox id=news checked> Send me product news</label></div>
+<div class=row><label><input type=checkbox id=tos> I agree to the Terms of Service</label></div>
+<div class=row><button class=primary type=submit id=sub disabled>Create account</button><button type=button>Cancel</button></div>
+</form></div></main>
+<script>
+const tos=document.getElementById('tos'),sub=document.getElementById('sub');
+tos.onchange=()=>sub.disabled=!tos.checked;
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value;
+ S.set('signup',{first:v('fn'),last:v('ln'),email:v('em'),country:v('co'),team:v('team'),plan:document.querySelector('[name=plan]:checked').value,news:document.getElementById('news').checked});
+ document.querySelector('main').innerHTML='<div class=card><h1>Welcome aboard!</h1><p role=status>Account created</p></div>';};
+</script></body></html>

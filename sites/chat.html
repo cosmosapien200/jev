@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset=utf-8><title>Chatter</title><link rel=stylesheet href=style.css><script src=common.js></script></head><body>
+<header><b>Chatter</b><a href="#">Profile</a><a href="#">Logout</a></header>
+<main style="display:flex;gap:20px">
+<nav aria-label="Conversations" class=card style="width:200px"><h3>Conversations</h3><ul id=contacts style="list-style:none;padding:0"></ul></nav>
+<section class=card style="flex:1" id=pane><p>Select a conversation.</p></section>
+</main>
+<script>
+const people=['Alice Chen','Bob Kumar','Carol Diaz','Dan Wu'];
+const msgs={};
+const ul=document.getElementById('contacts');
+people.forEach(p=>{const li=document.createElement('li');const b=document.createElement('button');b.textContent=p;b.style.width='100%';b.onclick=()=>open(p);li.appendChild(b);ul.appendChild(li);});
+function open(p){
+  const pane=document.getElementById('pane');
+  pane.innerHTML='';
+  // simulate async render
+  setTimeout(()=>{
+    pane.innerHTML=`<h2>Chat with ${p}</h2><div id=log style="min-height:120px"></div>
+    <div class=row><div contenteditable=true role=textbox aria-label="Write a message" id=box style="flex:1;border:1px solid #bbb;padding:6px;border-radius:6px;min-height:20px"></div>
+    <button class=primary aria-label="Send message" id=send>➤</button><button aria-label="Attach file">📎</button></div>`;
+    const log=document.getElementById('log');(msgs[p]||[]).forEach(m=>log.insertAdjacentHTML('beforeend',`<p>You: ${m}</p>`));
+    const send=()=>{const t=document.getElementById('box').innerText.trim(); if(!t)return; (msgs[p]=msgs[p]||[]).push(t); S.push('sent',{to:p,text:t}); log.insertAdjacentHTML('beforeend',`<p>You: ${t}</p>`); document.getElementById('box').innerText='';};
+    document.getElementById('send').onclick=send;
+    document.getElementById('box').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send();}});
+  },250);
+}
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset=utf-8><title>The Daily Byte</title><link rel=stylesheet href=style.css></head><body>
+<header><b>The Daily Byte</b><nav id=nav></nav><input type=search aria-label="Search articles" placeholder="Search"></header><main id=m></main>
+<script>
+const topics=['AI','Climate','Space','Markets','Chips','Energy','Health','Policy','Security','Startups'];
+document.getElementById('nav').innerHTML=topics.map(t=>`<a href="#${t}">${t}</a>`).join(' ');
+const adj=['New','Hidden','Surprising','Global','Local','Massive','Tiny','Quiet','Bold','Rapid'];const noun=['study','deal','report','launch','outage','merger','breakthrough','ruling','survey','leak'];
+let h='';let n=0;topics.forEach((t,ti)=>{h+=`<section class=card><h2 id=${t}>${t}</h2><ul>`;for(let i=0;i<28;i++){n++;const title=`${adj[(i+ti)%10]} ${t.toLowerCase()} ${noun[(i*3+ti)%10]} #${n}`;h+=`<li><a href="#a${n}">${title}</a> <button aria-label="Save ${title}">☆</button></li>`;}
+ if(t==='Energy')h+=`<li><a href="#qb" id=qb>Quantum batteries charge faster than expected, researchers say</a> <button aria-label="Save quantum batteries">☆</button></li>`;h+='</ul></section>';});
+h+='<footer class=card>'+Array.from({length:40},(_,i)=>`<a href="#f${i}">Footer link ${i}</a>`).join(' ')+'</footer>';
+document.getElementById('m').innerHTML=h;
+window.addEventListener('hashchange',()=>{if(location.hash==='#qb'){localStorage.setItem('jev_state',JSON.stringify({opened:'qb'}));document.title='Quantum batteries — The Daily Byte';}});
+</script></body></html>

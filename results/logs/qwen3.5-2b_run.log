@@ -1,0 +1,381 @@
+qwen3.5-2b loaded in 1.0s
+  [batch] chat_send: OK  2.15s llm=2 ptok=971 status=done expectation met
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message") "Send message": ok
+  [batch] signup_form: OK  3.71s llm=1 ptok=710 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       check e7 (radio "Pro") "Pro": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 31.44s llm=8 ptok=8360 status=fail step budget exhausted
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: FAIL 30.79s llm=8 ptok=6529 status=fail step budget exhausted
+       click e14 (combobox "Role"): ok
+       click e15 (button "Edit"): ok
+       click e16 (button "Delete"): ok
+       click e17 (combobox "Role"): FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Admin'] unused; will re-plan after it
+       click e23 (button "Cancel") "Cancel": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Admin'] unused; will re-plan after it
+       click e25 (button "Cancel") "Cancel": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [batch] shop_multipage: FAIL 10.82s llm=5 ptok=3183 status=done expectation met
+       [audit] values ['2', 'White'] not entered yet; commit held back, re-planning
+       [audit] values ['2', 'White'] not entered yet; commit held back, re-planning
+       click e2 (searchbox "Search products") "Search products": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       click e5 (combobox "Quantity") "1": ok
+       click e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: FAIL 7.93s llm=2 ptok=1119 status=done expectation met
+       click e2 (tab "Notifications") "Notifications": ok
+       click e1 (tab "General") "General": ok
+       click e3 (tab "Privacy") "Privacy": ok
+       click e4 (textbox "Display name") "Display name": FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e2 (tab "Notifications") "Notifications": ok
+       click e1 (tab "General") "General": ok
+       click e3 (tab "Privacy") "Privacy": ok
+       click e8 (checkbox "Public profile") "Public profile": ok
+       click e9 (checkbox "Share usage analytics") "Share usage analytics": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  3.47s llm=1 ptok=518 status=done expectation met
+       click e1 (combobox "From") "Bengaluru": ok
+       click e2 (combobox "To") "Tokyo": ok
+       click e3 (textbox "Departure date"): ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "checked": ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  1.09s llm=1 ptok=1976 status=done expectation met
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+  [batch] wizard_multistep: OK  4.08s llm=3 ptok=1619 status=done expectation met
+       [audit] plan claims done but values ['Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next") "Next": ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       click e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
+       click e10 (button "Submit claim") "Submit claim": ok
+  [batch] messenger_listed: OK  2.01s llm=2 ptok=981 status=done expectation met
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message") "Send message": ok
+  [batch] messenger_search: FAIL 14.74s llm=8 ptok=4682 status=fail step budget exhausted
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 "Bob Kumar": FAILED element e5 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e9 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e10 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e11 (button "Priya Nair") "Priya Nair": ok
+  [batch] chat_send: OK  2.08s llm=2 ptok=971 status=done expectation met
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message") "Send message": ok
+  [batch] signup_form: OK  3.63s llm=1 ptok=710 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       check e7 (radio "Pro") "Pro": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 30.78s llm=8 ptok=8360 status=fail step budget exhausted
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: FAIL 30.65s llm=8 ptok=6529 status=fail step budget exhausted
+       click e14 (combobox "Role"): ok
+       click e15 (button "Edit"): ok
+       click e16 (button "Delete"): ok
+       click e17 (combobox "Role"): FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Admin'] unused; will re-plan after it
+       click e23 (button "Cancel") "Cancel": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Admin'] unused; will re-plan after it
+       click e25 (button "Cancel") "Cancel": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [batch] shop_multipage: FAIL 10.72s llm=5 ptok=3183 status=done expectation met
+       [audit] values ['2', 'White'] not entered yet; commit held back, re-planning
+       [audit] values ['2', 'White'] not entered yet; commit held back, re-planning
+       click e2 (searchbox "Search products") "Search products": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       click e5 (combobox "Quantity") "1": ok
+       click e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: FAIL 7.78s llm=2 ptok=1119 status=done expectation met
+       click e2 (tab "Notifications") "Notifications": ok
+       click e1 (tab "General") "General": ok
+       click e3 (tab "Privacy") "Privacy": ok
+       click e4 (textbox "Display name") "Display name": FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e2 (tab "Notifications") "Notifications": ok
+       click e1 (tab "General") "General": ok
+       click e3 (tab "Privacy") "Privacy": ok
+       click e8 (checkbox "Public profile") "Public profile": ok
+       click e9 (checkbox "Share usage analytics") "Share usage analytics": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  3.48s llm=1 ptok=518 status=done expectation met
+       click e1 (combobox "From") "Bengaluru": ok
+       click e2 (combobox "To") "Tokyo": ok
+       click e3 (textbox "Departure date"): ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "checked": ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  0.91s llm=1 ptok=1976 status=done expectation met
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+  [batch] wizard_multistep: OK  4.05s llm=3 ptok=1619 status=done expectation met
+       [audit] plan claims done but values ['Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next") "Next": ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       click e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
+       click e10 (button "Submit claim") "Submit claim": ok
+  [batch] messenger_listed: OK  2.06s llm=2 ptok=981 status=done expectation met
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message") "Send message": ok
+  [batch] messenger_search: FAIL 14.60s llm=8 ptok=4682 status=fail step budget exhausted
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 "Bob Kumar": FAILED element e5 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e9 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e10 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e11 (button "Priya Nair") "Priya Nair": ok
+  [batch] chat_send: OK  2.07s llm=2 ptok=971 status=done expectation met
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message") "Send message": ok
+  [batch] signup_form: OK  3.64s llm=1 ptok=710 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       check e7 (radio "Pro") "Pro": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] table_delete: FAIL 30.77s llm=8 ptok=8360 status=fail step budget exhausted
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: FAIL 30.67s llm=8 ptok=6529 status=fail step budget exhausted
+       click e14 (combobox "Role"): ok
+       click e15 (button "Edit"): ok
+       click e16 (button "Delete"): ok
+       click e17 (combobox "Role"): FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Admin'] unused; will re-plan after it
+       click e23 (button "Cancel") "Cancel": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Admin'] unused; will re-plan after it
+       click e25 (button "Cancel") "Cancel": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       click e14 (combobox "Role") "Editor": ok
+       click e15 (button "Edit") "Edit": ok
+       click e16 (button "Delete") "Delete": ok
+       click e17 (combobox "Role") "Editor": ok
+       click e18 (button "Edit") "Edit": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [batch] shop_multipage: FAIL 10.58s llm=5 ptok=3183 status=done expectation met
+       [audit] values ['2', 'White'] not entered yet; commit held back, re-planning
+       [audit] values ['2', 'White'] not entered yet; commit held back, re-planning
+       click e2 (searchbox "Search products") "Search products": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       click e5 (combobox "Quantity") "1": ok
+       click e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: FAIL 7.78s llm=2 ptok=1119 status=done expectation met
+       click e2 (tab "Notifications") "Notifications": ok
+       click e1 (tab "General") "General": ok
+       click e3 (tab "Privacy") "Privacy": ok
+       click e4 (textbox "Display name") "Display name": FAILED Locator.click: Timeout 3000ms exceeded.
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e2 (tab "Notifications") "Notifications": ok
+       click e1 (tab "General") "General": ok
+       click e3 (tab "Privacy") "Privacy": ok
+       click e8 (checkbox "Public profile") "Public profile": ok
+       click e9 (checkbox "Share usage analytics") "Share usage analytics": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  3.42s llm=1 ptok=518 status=done expectation met
+       click e1 (combobox "From") "Bengaluru": ok
+       click e2 (combobox "To") "Tokyo": ok
+       click e3 (textbox "Departure date"): ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "checked": ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  0.88s llm=1 ptok=1976 status=done expectation met
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+  [batch] wizard_multistep: OK  4.05s llm=3 ptok=1619 status=done expectation met
+       [audit] plan claims done but values ['Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next") "Next": ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       click e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
+       click e10 (button "Submit claim") "Submit claim": ok
+  [batch] messenger_listed: OK  2.06s llm=2 ptok=981 status=done expectation met
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message") "Send message": ok
+  [batch] messenger_search: FAIL 14.57s llm=8 ptok=4682 status=fail step budget exhausted
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 "Bob Kumar": FAILED element e5 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e9 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e10 (button "Priya Nair") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e11 (button "Priya Nair") "Priya Nair": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 18/33 | 10.10 | 4.05 | 3.7 | 2786 | 648 | 5.5 |
+saved results/mid_models/qwen3.5-2b.json

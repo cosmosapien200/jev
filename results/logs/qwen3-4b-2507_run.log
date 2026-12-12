@@ -1,0 +1,330 @@
+qwen3-4b-2507 loaded in 1.0s
+  [batch] chat_send: OK  3.80s llm=3 ptok=1492 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       scroll  "down": ok
+       click e4 (button "Bob Kumar"): ok
+       click e4 (button "Bob Kumar"): ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late" -> e10: ok
+       click e8: FAILED element e8 no longer present
+       click e11 (button "Send message"): ok
+  [batch] signup_form: OK  5.47s llm=2 ptok=1541 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       check e7 (radio "Pro") "Pro": ok
+       uncheck e6 (radio "Free") "Free": ok
+       uncheck e8 (radio "Enterprise") "Enterprise": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account"): ok
+  [batch] table_delete: OK  1.72s llm=2 ptok=1241 status=done expectation met
+       click e13 (button "Delete"): ok
+       click e24 (button "Yes, delete"): ok
+  [batch] table_role: OK  1.28s llm=1 ptok=844 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e14 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: OK  8.08s llm=3 ptok=1814 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press  "Enter": ok
+       click e5 (link "View details"): ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: OK  6.95s llm=2 ptok=1145 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       uncheck e8 (switch "Email notifications"): ok
+       check e9 (switch "Push notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes"): ok
+  [batch] flights_combobox: OK  5.25s llm=3 ptok=1708 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-15": ok
+       press e4 (spinbutton "Passengers") "Enter": ok
+       check e5 (checkbox "Nonstop only") "true": ok
+       [audit] values ['2'] not entered yet; commit held back, re-planning
+       press e4 (spinbutton "Passengers") "2": ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  3.68s llm=2 ptok=3956 status=done expectation met
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press  "Enter": ok
+       click e349 (button "Save quantum batteries") "Quantum batteries charge faster than expected, researchers say": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say"): ok
+  [batch] wizard_multistep: FAIL 38.14s llm=8 ptok=5195 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] messenger_listed: OK  4.46s llm=3 ptok=1560 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       press  "Enter": ok
+       click e5 (button "Bob Kumar"): ok
+       click e5 (button "Bob Kumar") -> e8: ok
+       click e5: FAILED element e5 no longer present
+       fill e9 (textbox "Write a message") "On my way" -> e11: ok
+       click e10: FAILED element e10 no longer present
+       click e12 (button "Send message"): ok
+  [batch] messenger_search: OK  4.78s llm=3 ptok=1511 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       scroll  "down": ok
+       click e4 (button "Alice Chen"): ok
+       click e5: FAILED element e5 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       scroll  "down": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+  [batch] chat_send: OK  3.82s llm=3 ptok=1492 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       scroll  "down": ok
+       click e4 (button "Bob Kumar"): ok
+       click e4 (button "Bob Kumar"): ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late" -> e10: ok
+       click e8: FAILED element e8 no longer present
+       click e11 (button "Send message"): ok
+  [batch] signup_form: OK  5.25s llm=2 ptok=1541 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       check e7 (radio "Pro") "Pro": ok
+       uncheck e6 (radio "Free") "Free": ok
+       uncheck e8 (radio "Enterprise") "Enterprise": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account"): ok
+  [batch] table_delete: OK  1.56s llm=2 ptok=1241 status=done expectation met
+       click e13 (button "Delete"): ok
+       click e24 (button "Yes, delete"): ok
+  [batch] table_role: OK  1.17s llm=1 ptok=844 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e14 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: OK  7.27s llm=3 ptok=1814 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press  "Enter": ok
+       click e5 (link "View details"): ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: OK  6.82s llm=2 ptok=1145 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       uncheck e8 (switch "Email notifications"): ok
+       check e9 (switch "Push notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes"): ok
+  [batch] flights_combobox: OK  5.27s llm=3 ptok=1708 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-15": ok
+       press e4 (spinbutton "Passengers") "Enter": ok
+       check e5 (checkbox "Nonstop only") "true": ok
+       [audit] values ['2'] not entered yet; commit held back, re-planning
+       press e4 (spinbutton "Passengers") "2": ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  2.77s llm=2 ptok=3956 status=done expectation met
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press  "Enter": ok
+       click e349 (button "Save quantum batteries") "Quantum batteries charge faster than expected, researchers say": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say"): ok
+  [batch] wizard_multistep: FAIL 38.15s llm=8 ptok=5195 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] messenger_listed: OK  4.42s llm=3 ptok=1560 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       press  "Enter": ok
+       click e5 (button "Bob Kumar"): ok
+       click e5 (button "Bob Kumar") -> e8: ok
+       click e5: FAILED element e5 no longer present
+       fill e9 (textbox "Write a message") "On my way" -> e11: ok
+       click e10: FAILED element e10 no longer present
+       click e12 (button "Send message"): ok
+  [batch] messenger_search: OK  4.93s llm=3 ptok=1515 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       scroll  "down": ok
+       click e4 (button "Alice Chen"): ok
+       click e5: FAILED element e5 no longer present
+       click e8 (button "Priya Nair"): ok
+       scroll  "down": ok
+       click e1 (link "Profile"): ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+  [batch] chat_send: OK  3.80s llm=3 ptok=1492 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       scroll  "down": ok
+       click e4 (button "Bob Kumar"): ok
+       click e4 (button "Bob Kumar"): ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late" -> e10: ok
+       click e8: FAILED element e8 no longer present
+       click e11 (button "Send message"): ok
+  [batch] signup_form: OK  5.24s llm=2 ptok=1541 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       check e7 (radio "Pro") "Pro": ok
+       uncheck e6 (radio "Free") "Free": ok
+       uncheck e8 (radio "Enterprise") "Enterprise": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account"): ok
+  [batch] table_delete: OK  1.61s llm=2 ptok=1241 status=done expectation met
+       click e13 (button "Delete"): ok
+       click e24 (button "Yes, delete"): ok
+       scroll  "down": ok
+  [batch] table_role: OK  1.17s llm=1 ptok=844 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e14 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: OK  7.23s llm=3 ptok=1814 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press  "Enter": ok
+       click e5 (link "View details"): ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: OK  6.89s llm=2 ptok=1145 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       uncheck e8 (switch "Email notifications"): ok
+       check e9 (switch "Push notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes"): ok
+  [batch] flights_combobox: OK  5.21s llm=3 ptok=1708 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-15": ok
+       press e4 (spinbutton "Passengers") "Enter": ok
+       check e5 (checkbox "Nonstop only") "true": ok
+       [audit] values ['2'] not entered yet; commit held back, re-planning
+       press e4 (spinbutton "Passengers") "2": ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  2.74s llm=2 ptok=3956 status=done expectation met
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press  "Enter": ok
+       click e349 (button "Save quantum batteries") "Quantum batteries charge faster than expected, researchers say": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say"): ok
+  [batch] wizard_multistep: FAIL 38.02s llm=8 ptok=5195 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] messenger_listed: OK  4.40s llm=3 ptok=1560 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       press  "Enter": ok
+       click e5 (button "Bob Kumar"): ok
+       click e5 (button "Bob Kumar") -> e8: ok
+       click e5: FAILED element e5 no longer present
+       fill e9 (textbox "Write a message") "On my way" -> e11: ok
+       click e10: FAILED element e10 no longer present
+       click e12 (button "Send message"): ok
+  [batch] messenger_search: OK  4.92s llm=3 ptok=1515 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       scroll  "down": ok
+       click e4 (button "Alice Chen"): ok
+       click e5: FAILED element e5 no longer present
+       click e8 (button "Priya Nair"): ok
+       scroll  "down": ok
+       click e1 (link "Profile"): ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 30/33 | 7.46 | 4.92 | 2.9 | 2001 | 364 | 4.8 |
+saved results/mid_models/qwen3-4b-2507.json

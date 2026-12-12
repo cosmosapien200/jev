@@ -51,10 +51,13 @@ tests/              unit, browser and MCP end-to-end tests
 
 ## Run it
 
+Full installation guide (llama.cpp, model download, troubleshooting): [INSTALL.md](INSTALL.md).
+Short version: `./scripts/setup.sh`
+
 ```bash
 cd jev
 uv sync && uv run playwright install chromium
-uv run pytest -q                                          # 19 tests: unit + browser + MCP e2e (no model needed)
+uv run pytest -q                                          # 33 tests: unit + browser + MCP e2e (no model needed)
 
 # deterministic direct path, no model needed except for repairs
 uv run python -m bench.run --configs macro -v

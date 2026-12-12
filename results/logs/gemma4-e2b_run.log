@@ -1,0 +1,356 @@
+gemma4-e2b loaded in 1.0s
+  [batch] chat_send: OK  3.99s llm=2 ptok=986 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       press e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message"): ok
+  [batch] signup_form: FAIL 50.09s llm=8 ptok=7473 status=fail step budget exhausted
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+  [batch] table_delete: OK  3.77s llm=3 ptok=1947 status=done expectation met
+       click e3 (searchbox "Filter users"): ok
+       fill e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e25 (button "Delete"): ok
+       click e27 (button "Yes, delete"): ok
+  [batch] table_role: FAIL 1.24s llm=1 ptok=935 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e5 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: OK  3.99s llm=3 ptok=1921 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       click e5 (link "View details"): ok
+       select e6 (combobox "Color") "White": ok
+       select e5 (combobox "Quantity") "2": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: OK  5.62s llm=2 ptok=1141 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       uncheck e8 (switch "Email notifications") "Email notifications": ok
+       check e9 (switch "Push notifications") "Push notifications": ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  5.02s llm=1 ptok=531 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only"): ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  3.37s llm=2 ptok=4133 status=done expectation met
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say"): ok
+  [batch] wizard_multistep: OK  4.36s llm=3 ptok=1597 status=done expectation met
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next"): ok
+       click e8 (checkbox "I certify this expense is accurate"): ok
+       click e10 (button "Submit claim"): ok
+  [batch] messenger_listed: OK  3.81s llm=2 ptok=1002 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_search: FAIL 6.34s llm=2 ptok=1027 status=fail planner gave up
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+  [batch] chat_send: OK  3.83s llm=2 ptok=986 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       press e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message"): ok
+  [batch] signup_form: FAIL 49.69s llm=8 ptok=7473 status=fail step budget exhausted
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+  [batch] table_delete: OK  3.73s llm=3 ptok=1947 status=done expectation met
+       click e3 (searchbox "Filter users"): ok
+       fill e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e25 (button "Delete"): ok
+       click e27 (button "Yes, delete"): ok
+  [batch] table_role: FAIL 1.21s llm=1 ptok=935 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e5 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: OK  3.96s llm=3 ptok=1921 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       click e5 (link "View details"): ok
+       select e6 (combobox "Color") "White": ok
+       select e5 (combobox "Quantity") "2": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: OK  6.02s llm=2 ptok=1141 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       uncheck e8 (switch "Email notifications") "Email notifications": ok
+       check e9 (switch "Push notifications") "Push notifications": ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  5.04s llm=1 ptok=531 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only"): ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  2.95s llm=2 ptok=4133 status=done expectation met
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say"): ok
+  [batch] wizard_multistep: OK  4.32s llm=3 ptok=1597 status=done expectation met
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next"): ok
+       click e8 (checkbox "I certify this expense is accurate"): ok
+       click e10 (button "Submit claim"): ok
+  [batch] messenger_listed: OK  4.10s llm=2 ptok=1002 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_search: OK  6.15s llm=4 ptok=2041 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e1 (link "Profile"): ok
+       click e8 (button "Priya Nair"): ok
+       click e9 (textbox "Write a message"): ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+  [batch] chat_send: OK  3.76s llm=2 ptok=986 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       press e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message"): ok
+  [batch] signup_form: FAIL 49.64s llm=8 ptok=7473 status=fail step budget exhausted
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro"): ok
+       uncheck e9 (checkbox "Send me product news"): ok
+       click e11 (button "Create account"): FAILED Locator.click: Timeout 3000ms exceeded.
+  [batch] table_delete: OK  3.75s llm=3 ptok=1947 status=done expectation met
+       click e3 (searchbox "Filter users"): ok
+       fill e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e25 (button "Delete"): ok
+       click e27 (button "Yes, delete"): ok
+  [batch] table_role: FAIL 1.22s llm=1 ptok=935 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e5 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: OK  3.94s llm=3 ptok=1921 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       click e5 (link "View details"): ok
+       select e6 (combobox "Color") "White": ok
+       select e5 (combobox "Quantity") "2": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: OK  6.08s llm=2 ptok=1141 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       uncheck e8 (switch "Email notifications") "Email notifications": ok
+       check e9 (switch "Push notifications") "Push notifications": ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] flights_combobox: OK  5.08s llm=1 ptok=531 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only"): ok
+       click e6 (button "Search flights"): ok
+  [batch] news_noisy: OK  2.97s llm=2 ptok=4133 status=done expectation met
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e348 (link "Quantum batteries charge faster than expected, researchers say"): ok
+  [batch] wizard_multistep: OK  4.34s llm=3 ptok=1597 status=done expectation met
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next"): ok
+       click e8 (checkbox "I certify this expense is accurate"): ok
+       click e10 (button "Submit claim"): ok
+  [batch] messenger_listed: OK  4.11s llm=2 ptok=1002 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_search: FAIL 6.67s llm=2 ptok=1027 status=fail planner gave up
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 25/33 | 8.31 | 4.10 | 2.7 | 2094 | 584 | 4.2 |
+saved results/mid_models/gemma4-e2b.json

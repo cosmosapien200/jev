@@ -40,7 +40,7 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   four failed flights to `flights/old/`. Will retry around 05:00–06:00 when more of the window has freed.
 - **~01:55 · Spent quotas now block runs up front.** `/api/run` refuses a captain marked out of quota (with "back in
   ~N min"), and the marks survive cockpit restarts (`state/quota.json`).
-- **~02:05 · Free prompt, tested like a judge would.** "Open the most recent article about "solar"" looped for 25 s
+- **~02:00 · Free prompt, tested like a judge would.** "Open the most recent article about "solar"" looped for 25 s
   and ended "NOT DONE · step budget exhausted" (honest, but a bad first impression). I flew 14 candidate prompts across
   all 9 apps: 9 passed; the 5 failures had no finish line (the presets pass a success check, free prompts didn't) or
   asked for something the test page can't do (news "save"/"search" have no visible effect). Changes:
@@ -49,6 +49,10 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   - the placeholder example matches the selected app.
   Nice side effect: "Open the article "Global space merger #58"" replays on autopilot (0.46 s, 0 model calls) from the
   skill learned on "…#141" a second earlier.
-- **~02:10 · Bug: shop missions said "🧠 new" though shop skills existed.** JEV keys skills by path with `index.html`
+- **~02:00 · Bug: shop missions said "🧠 new" though shop skills existed.** JEV keys skills by path with `index.html`
   dropped (`…/sites/shop`); the cockpit compared against `shop/index.html`. Normalised; Shop now shows "⚡ 2 paths".
 - Re-exported the offline copy (`curate.py`) so it carries the suggestions.
+- **02:03 · Shareable flights.** `?flight=<id>` opens that recorded flight straight away (the intro card is skipped for
+  shared links; an unknown id shows a message). The receipt header has **🔗 link** (copies that URL) and **⤓ json**
+  (downloads every event of the flight: MCP calls, prompts, raw model output, steps, checks). Why: the submission
+  write-up and video can point at an exact run, and a judge can keep the evidence.

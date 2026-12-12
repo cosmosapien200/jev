@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Eye, GitBranch, Save, ShieldAlert, CheckCircle2, XCircle } from 'lucide-react'
 import type { Step, FlightView } from '../derive'
-import { useS } from '../store'
+import { downloadFlightJson, flightLink, useS } from '../store'
 import { Chip, Panel, ROLE, fmtMs, fmtNum, useFlight } from '../ui'
 
 function StateIcon({ s, color }: { s: Step['state']; color: string }) {
@@ -73,6 +73,21 @@ function RouteBanner({ v }: { v: FlightView }) {
   )
 }
 
+function ReceiptTools() {
+  const id = useS(s => s.view === 'replay' ? s.replay?.id : (s.live.find((e: any) => e.flight) as any)?.flight)
+  const landed = useS(s => s.view === 'replay' || !s.busy)
+  const toast = useS(s => s.toast)
+  if (!id || !landed) return null
+  const btn = 'rounded-md px-1.5 py-0.5 text-[10.5px] text-dim hover:text-white hover:bg-white/10 border border-white/5'
+  return (
+    <>
+      <button className={btn} title="Copy a link that opens this exact flight as a replay"
+        onClick={async () => { try { await navigator.clipboard.writeText(flightLink(id)); toast('Link to this flight copied', 'idle') } catch { prompt('Link to this flight', flightLink(id)) } }}>🔗 link</button>
+      <button className={btn} title="Download every event of this flight (MCP calls, prompts, steps, checks) as JSON lines" onClick={downloadFlightJson}>⤓ json</button>
+    </>
+  )
+}
+
 export default function Receipt() {
   const { v } = useFlight()
   const set = useS(s => s.set)
@@ -82,8 +97,8 @@ export default function Receipt() {
 
   return (
     <Panel title={<>🧾 Action receipt</>} lens="Technical execution: every MCP call, model prompt and executed step is shown as evidence"
-      right={meta && <span className={`text-[10.5px] font-bold rounded-full px-2 py-0.5 ${v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'bg-emerald-400/15 text-emerald-300' : v.metrics?.status === 'unverified' ? 'bg-amber-400/15 text-amber-300' : 'bg-rose-400/15 text-rose-300') : 'bg-white/5 text-dim'}`}>
-        {v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'LANDED ✓' : v.metrics?.status === 'unverified' ? 'RAN · NOT VERIFIED' : v.metrics?.status === 'denied' ? 'DENIED BY YOU' : 'NOT DONE') : v.phase === 'guard' ? 'HELD' : 'IN FLIGHT'}</span>}
+      right={meta && <span className="flex items-center gap-1.5"><ReceiptTools /><span className={`text-[10.5px] font-bold rounded-full px-2 py-0.5 ${v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'bg-emerald-400/15 text-emerald-300' : v.metrics?.status === 'unverified' ? 'bg-amber-400/15 text-amber-300' : 'bg-rose-400/15 text-rose-300') : 'bg-white/5 text-dim'}`}>
+        {v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'LANDED ✓' : v.metrics?.status === 'unverified' ? 'RAN · NOT VERIFIED' : v.metrics?.status === 'denied' ? 'DENIED BY YOU' : 'NOT DONE') : v.phase === 'guard' ? 'HELD' : 'IN FLIGHT'}</span></span>}
       bodyClass="overflow-y-auto scroll-thin px-3 pb-3">
       {!meta ? <Legend /> : (
         <div className="space-y-2.5">

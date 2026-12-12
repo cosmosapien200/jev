@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { PlayCircle, Compass } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useS } from '../store'
+import { deepLinkId, useS } from '../store'
 import { startTour } from './Tour'
 
 const STEPS = [
@@ -15,7 +15,7 @@ export default function Intro() {
   const [open, setOpen] = useState(false)
   useEffect(() => {
     if (conn === 'connecting') return
-    if (!localStorage.getItem('jev-intro')) setOpen(true)
+    if (!localStorage.getItem('jev-intro') && !deepLinkId) setOpen(true)  // a shared link goes straight to its flight
   }, [conn])
   const close = () => { localStorage.setItem('jev-intro', '1'); setOpen(false) }
   return (

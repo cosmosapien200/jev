@@ -112,7 +112,40 @@ export async function loadCurated() {
       fetch('flights/curated/skills.json').then(r => r.json()).catch(() => []),
     ])
     useS.getState().set({ missions: m, ghosts, skills, flights: idx.map((f: any) => ({ ...f, curated: true })) })
+    openDeepLink()
   } catch { /* nothing recorded yet */ }
+}
+
+// ?flight=<id> opens that recorded flight once the flight list is known (links from the receipt's 🔗 button)
+let deepLinkDone = false
+export const deepLinkId = new URLSearchParams(location.search).get('flight')
+function openDeepLink() {
+  if (deepLinkDone || !deepLinkId) return
+  const S = useS.getState()
+  const f = S.flights.find(x => x.id === deepLinkId)
+  deepLinkDone = true
+  if (!f) { S.toast('That flight link is not in this logbook (recordings on the public site are a curated set).', 'error'); return }
+  openReplay(f)
+}
+
+export function flightLink(id: string) {
+  const u = new URL(location.href)
+  u.search = ''
+  u.hash = ''
+  u.searchParams.set('flight', id)
+  return u.toString()
+}
+
+export function downloadFlightJson() {
+  const S = useS.getState()
+  const events = S.view === 'replay' && S.replay ? S.replay.events : S.live
+  const id = (events.find((e: any) => e.flight) as any)?.flight || 'flight'
+  const blob = new Blob([events.map(e => JSON.stringify(e)).join('\n') + '\n'], { type: 'application/x-ndjson' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = `${id}.receipt.jsonl`
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 
 function onEvent(ev: Ev) {
@@ -159,6 +192,7 @@ export async function refreshFlights() {
     let curated: any[] = []
     try { curated = await fetch('flights/curated/index.json').then(r => r.ok ? r.json() : []) } catch { /* none */ }
     useS.getState().set({ flights: [...curated.map(f => ({ ...f, curated: true })), ...live] })
+    openDeepLink()
   } catch { /* offline */ }
 }
 

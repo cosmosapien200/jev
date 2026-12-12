@@ -16,7 +16,7 @@ export default function TopBar() {
   const nPaths = skills.reduce((a: number, s: any) => a + s.paths.length, 0)
 
   return (
-    <header className="flex items-center gap-3 px-4 h-14 shrink-0">
+    <header className="flex items-center gap-3 px-4 h-14 shrink-0 overflow-x-auto scroll-thin">
       <div className="flex items-center gap-2.5 mr-1">
         <div className="size-8 rounded-xl grid place-items-center bg-gradient-to-br from-amber-300 via-indigo-400 to-cyan-300 text-[#0b0e1c] font-black text-[15px] shadow-[0_0_24px_rgba(129,140,248,.45)]">J</div>
         <div className="leading-tight">

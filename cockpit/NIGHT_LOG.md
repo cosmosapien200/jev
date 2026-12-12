@@ -90,3 +90,4 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   (Mailpost) and burned 8 model calls there. Now every captain flight (both arms) starts with its start page already
   open, like a user who has the site in front of them. Verified with gpt-oss-20b (2.9 s, done). The 17K figure above
   includes that detour, so it is not used in the scorecard.
+- **04:38 · Phones and small screens:** below 1100 px the cockpit stacks into one scrolling column (browser, replay bar, receipt, missions, strip, instruments) instead of squeezing three columns. Checked at 375×812 on the offline copy.

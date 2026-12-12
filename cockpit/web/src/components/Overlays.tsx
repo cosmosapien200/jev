@@ -43,7 +43,7 @@ export function ReplayBar() {
   const COL: Record<string, string> = { llm_call: '#22d3ee', route_predict: '#fbbf24', verify: '#34d399', skill_change: '#fbbf24', guard: '#fb7185', mcp_call: '#94a3b8', captain_msg: '#a78bfa' }
   const seek = (x: number) => set({ replay: { ...r, cursor: Math.max(0, Math.min(r.duration, x)), playing: false } })
   return (
-    <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="glass rounded-2xl px-3 py-2 flex items-center gap-3 shrink-0 border-amber-300/30">
+    <motion.div initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="glass rounded-2xl px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2 shrink-0 border-amber-300/30">
       <span className="text-[11px] font-bold text-amber-300 flex items-center gap-1.5 shrink-0"><RotateCcw size={13} /> REPLAY</span>
       <button onClick={() => set({ replay: { ...r, playing: !r.playing, cursor: r.cursor >= r.duration ? 0 : r.cursor } })}
         className="size-8 grid place-items-center rounded-full bg-amber-300 text-[#1b1200] shrink-0">{r.playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}</button>

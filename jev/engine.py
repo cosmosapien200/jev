@@ -207,11 +207,12 @@ def _unchanged(a: Snapshot, b: Snapshot) -> bool:
 class Engine:
     def __init__(self, page, llm=None, *, skills: SkillCache | None = None,
                  guard: str = "allow", mode: str = "batch", compress: bool = True,
-                 max_elements: int = 60):
+                 max_elements: int = 60, on_event=None):
         self.page = page
         self.llm = llm
         self.skills = skills
-        self.ex = Executor(page, guard=guard)
+        self.on_event = on_event
+        self.ex = Executor(page, guard=guard, on_event=on_event)
         self.mode = mode
         self.compress = compress
         self.max_elements = max_elements
@@ -225,6 +226,9 @@ class Engine:
         self.ex.observations = 0
         start_url = self.page.url
         done_steps = []  # executed steps (with semantic keys) for the skill cache
+        if self.on_event:
+            self.on_event("task.start", {"task": task, "url": start_url, "expect": expect,
+                                          "max_steps": max_steps})
 
         # 1. skill cache replay: zero inference. Try each remembered path in turn. A path that
         # fails before doing anything left the page untouched, so the next one can be tried. A
@@ -232,7 +236,11 @@ class Engine:
         # from there, and the saved skill must include those steps).
         replayed: list[str] = []
         if use_cache and self.skills:
-            variants = [_mark_optional(v) for v in self.skills.lookup_all(start_url, task)]
+            raw_variants = self.skills.lookup_all(start_url, task)
+            if self.on_event:
+                self.on_event("skill_cache.lookup", {"url": start_url, "task": task,
+                                                       "matches": len(raw_variants)})
+            variants = [_mark_optional(v) for v in raw_variants]
             for vi, cached in enumerate(variants):
                 br = await self.ex.run(cached, stop_on_page_change=False)
                 lines = [_fmt_step(s) for s in br.steps]
@@ -243,6 +251,10 @@ class Engine:
                 if br.ok and not br.stopped_reason and ok:
                     rep.status, rep.reason, rep.used_cache = "done", f"replayed cached skill (path {vi + 1})", True
                     self.skills.promote(start_url, task, vi)
+                    if self.on_event:
+                        self.on_event("skill_cache.promote", {"task": task, "variant": vi + 1})
+                        self.on_event("skill_cache.hit", {"task": task, "reason": rep.reason,
+                                                           "actions": [s.action for s in br.steps]})
                     return self._finish(rep, t0, n_calls0)
                 did = [s for s in br.steps if s.ok and s.op != "skipped"]
                 rep.actions.append(f"[cache {vi + 1}/{len(variants)}] replay failed ({br.stopped_reason or why}) "
@@ -254,6 +266,10 @@ class Engine:
                     break
             if variants:
                 rep.actions.append("[cache] falling back to the planner")
+                if self.on_event:
+                    self.on_event("skill_cache.miss", {"task": task, "reason": "replay did not satisfy task"})
+        elif self.on_event:
+            self.on_event("skill_cache.miss", {"task": task, "reason": "cache disabled or unavailable"})
 
         history: list[str] = (["(already done, by replaying a remembered path:)"] + replayed) if replayed else []
         note = ""
@@ -334,6 +350,9 @@ class Engine:
                         done_steps.append({"op": s.op or s.action["op"], "value": s.action.get("value", ""), "key": s.key})
                 if br.stopped_reason == "needs_confirmation":
                     rep.status, rep.reason = "needs_confirmation", br.steps[-1].error
+                    # Keep the blocked action and its remaining batch. Confirmation must resume
+                    # here, without replaying actions that already ran earlier in this task.
+                    rep.pending = br.remaining
                     break
                 if br.remaining:
                     history.append(f"(page changed; {len(br.remaining)} planned actions skipped — re-plan from the new page)")
@@ -374,6 +393,9 @@ class Engine:
             for steps in (clean_trajectory(done_steps), dedupe_consecutive(done_steps)):
                 if not missing_values(task, steps, [], empty):
                     self.skills.store(start_url, task, steps)
+                    if self.on_event:
+                        self.on_event("skill_cache.store", {"task": task, "steps": steps,
+                                                             "step_count": len(steps)})
                     break
         return self._finish(rep, t0, n_calls0)
 
@@ -384,6 +406,8 @@ class Engine:
         repaired by the local model (one small call) instead of bouncing to the big model."""
         rep = TaskReport()
         t0 = time.perf_counter()
+        if self.on_event:
+            self.on_event("actions.start", {"actions": actions, "expect": expect})
         n_calls0 = len(self.llm.calls) if self.llm else 0
         self.ex.observations = 0
         before = await self.ex.observe()
@@ -437,6 +461,11 @@ class Engine:
             rep.output_tokens = sum(c.output_tokens for c in calls)
         rep.observations = self.ex.observations
         rep.final_url = self.page.url
+        if self.on_event:
+            self.on_event("task.finish", {"status": rep.status, "reason": rep.reason,
+                                           "used_cache": rep.used_cache, "llm_calls": rep.llm_calls,
+                                           "input_tokens": rep.prompt_tokens, "output_tokens": rep.output_tokens,
+                                           "actions": rep.actions, "final_url": rep.final_url})
         return rep
 
     async def snapshot_text(self, focus: str | None = None, max_elements: int = 80) -> str:

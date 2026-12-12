@@ -27,6 +27,10 @@ class LLMCall:
     raw: str = ""        # exact text the model generated
     system: str = ""     # prompts, filled in by the planner (for tracing)
     user: str = ""
+    backend: str = ""
+    model: str = ""
+    input_messages: list[dict] | None = None
+    schema: dict | None = None
 
 
 def _parse(txt: str) -> dict:
@@ -43,6 +47,7 @@ class LlamaCpp:
         self.max_tokens = max_tokens
         self.client = httpx.AsyncClient(timeout=300)
         self.calls: list[LLMCall] = []
+        self.on_event = None
 
     async def chat_json(self, messages: list[dict], schema: dict, images: list[str] | None = None,
                         max_tokens: int | None = None) -> LLMCall:
@@ -58,18 +63,48 @@ class LlamaCpp:
             "chat_template_kwargs": {"enable_thinking": False},
         }
         t0 = time.perf_counter()
-        r = await self.client.post(f"{self.url}/v1/chat/completions", json=body)
+        try:
+            r = await self.client.post(f"{self.url}/v1/chat/completions", json=body)
+        except Exception as ex:
+            if self.on_event:
+                self.on_event("model.error", {"backend": "llama.cpp", "model": self.model,
+                                               "input_messages": messages, "response_schema": schema,
+                                               "error": str(ex)})
+            raise
         if r.status_code == 400:  # typically: prompt longer than the context window
-            raise RuntimeError(f"llama-server rejected request: {r.text[:200]}")
-        r.raise_for_status()
+            error = f"llama-server rejected request: {r.text[:200]}"
+            if self.on_event:
+                self.on_event("model.error", {"backend": "llama.cpp", "model": self.model,
+                                               "input_messages": messages, "response_schema": schema,
+                                               "duration_ms": round((time.perf_counter() - t0) * 1000, 1),
+                                               "error": error})
+            raise RuntimeError(error)
+        try:
+            r.raise_for_status()
+        except Exception as ex:
+            if self.on_event:
+                self.on_event("model.error", {"backend": "llama.cpp", "model": self.model,
+                                               "input_messages": messages, "response_schema": schema,
+                                               "duration_ms": round((time.perf_counter() - t0) * 1000, 1),
+                                               "http_status": r.status_code, "error": str(ex),
+                                               "response_body": r.text[:2000]})
+            raise
         d = r.json()
         ms = (time.perf_counter() - t0) * 1000
         tm = d.get("timings", {})
         u = d.get("usage", {})
         txt = d["choices"][0]["message"]["content"]
         call = LLMCall(_parse(txt), u.get("prompt_tokens", 0), u.get("completion_tokens", 0), ms,
-                       tm.get("prompt_ms", 0.0), tm.get("predicted_ms", 0.0), tm.get("cache_n", 0), raw=txt)
+                       tm.get("prompt_ms", 0.0), tm.get("predicted_ms", 0.0), tm.get("cache_n", 0), raw=txt,
+                       backend="llama.cpp", model=self.model, input_messages=messages, schema=schema)
         self.calls.append(call)
+        if self.on_event:
+            self.on_event("model.call", {
+                "backend": call.backend, "model": call.model,
+                "input_tokens": call.prompt_tokens, "output_tokens": call.output_tokens,
+                "duration_ms": round(call.ms, 1), "input_messages": messages,
+                "response_schema": schema, "raw_output": txt,
+            })
         return call
 
     async def warm(self):
@@ -89,6 +124,7 @@ class Ollama:
         self.url = url or os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
         self.client = httpx.AsyncClient(timeout=300)
         self.calls: list[LLMCall] = []
+        self.on_event = None
 
     async def chat_json(self, messages: list[dict], schema: dict, images: list[str] | None = None,
                         max_tokens: int = 512) -> LLMCall:
@@ -100,13 +136,38 @@ class Ollama:
             "options": {"temperature": 0, "num_ctx": self.num_ctx, "num_predict": max_tokens},
         }
         t0 = time.perf_counter()
-        r = await self.client.post(f"{self.url}/api/chat", json=body)
-        r.raise_for_status()
+        try:
+            r = await self.client.post(f"{self.url}/api/chat", json=body)
+        except Exception as ex:
+            if self.on_event:
+                self.on_event("model.error", {"backend": "ollama", "model": self.model,
+                                               "input_messages": messages, "response_schema": schema,
+                                               "error": str(ex)})
+            raise
+        try:
+            r.raise_for_status()
+        except Exception as ex:
+            if self.on_event:
+                self.on_event("model.error", {"backend": "ollama", "model": self.model,
+                                               "input_messages": messages, "response_schema": schema,
+                                               "duration_ms": round((time.perf_counter() - t0) * 1000, 1),
+                                               "http_status": r.status_code, "error": str(ex),
+                                               "response_body": r.text[:2000]})
+            raise
         d = r.json()
         ms = (time.perf_counter() - t0) * 1000
         call = LLMCall(_parse(d["message"]["content"]), d.get("prompt_eval_count", 0), d.get("eval_count", 0), ms,
-                       d.get("prompt_eval_duration", 0) / 1e6, d.get("eval_duration", 0) / 1e6, raw=d["message"]["content"])
+                       d.get("prompt_eval_duration", 0) / 1e6, d.get("eval_duration", 0) / 1e6,
+                       raw=d["message"]["content"], backend="ollama", model=self.model,
+                       input_messages=messages, schema=schema)
         self.calls.append(call)
+        if self.on_event:
+            self.on_event("model.call", {
+                "backend": call.backend, "model": call.model,
+                "input_tokens": call.prompt_tokens, "output_tokens": call.output_tokens,
+                "duration_ms": round(call.ms, 1), "input_messages": messages,
+                "response_schema": schema, "raw_output": call.raw,
+            })
         return call
 
     async def warm(self):

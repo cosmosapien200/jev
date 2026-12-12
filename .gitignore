@@ -12,3 +12,7 @@ wheels/
 .pytest_cache/
 # early runs from before the GPU switch and engine fixes (not comparable)
 results/bench_*.json
+
+# Local llama.cpp build and model files
+.runtime/
+results/logs/jev/

@@ -91,7 +91,7 @@ async def jev_task(goal: str, expect: dict | None = None, max_steps: int = 8) ->
     double quotes so successful runs become reusable cached skills. Returns status, executed actions."""
     eng = await _engine()
     rep = await eng.run_task(goal, expect, max_steps)
-    _S["pending"] = ("task", goal, expect, max_steps) if rep.status == "needs_confirmation" else None
+    _S["pending"] = ("act", rep.pending, expect) if rep.status == "needs_confirmation" else None
     return _report(rep, eng)
 
 
@@ -102,14 +102,12 @@ async def jev_confirm() -> str:
     pending = _S.pop("pending", None)
     if not pending:
         return "nothing to confirm"
-    eng.ex.guard = "allow"
-    try:
-        if pending[0] == "task":
-            rep = await eng.run_task(pending[1], pending[2], pending[3], use_cache=False)
-        else:
-            rep = await eng.run_actions(pending[1], pending[2])
-    finally:
-        eng.ex.guard = os.environ.get("JEV_GUARD", "block")
+    actions = [dict(a) for a in pending[1]]
+    if not actions:
+        return "nothing to confirm"
+    actions[0]["confirmed"] = True
+    rep = await eng.run_actions(actions, pending[2])
+    _S["pending"] = ("act", rep.pending, pending[2]) if rep.status == "needs_confirmation" else None
     return _report(rep, eng)
 
 

@@ -132,13 +132,15 @@ class BatchResult:
 
 class Executor:
     def __init__(self, page, *, action_timeout_ms: int = 3000, settle_quiet_ms: int = 60,
-                 settle_max_ms: int = 1500, find_timeout_ms: int = 1500, guard: str = "allow"):
+                 settle_max_ms: int = 1500, find_timeout_ms: int = 1500, guard: str = "allow",
+                 on_event=None):
         self.page = page
         self.find_timeout = find_timeout_ms
         self.timeout = action_timeout_ms
         self.quiet = settle_quiet_ms
         self.settle_max = settle_max_ms
         self.guard = guard  # "allow" | "block"
+        self.on_event = on_event
         self.observations = 0
         self._nav_pending = False
         page.on("request", self._on_request)
@@ -156,7 +158,13 @@ class Executor:
 
     async def observe(self) -> Snapshot:
         self.observations += 1
-        return await observe(self.page)
+        snap = await observe(self.page)
+        if self.on_event:
+            self.on_event("browser.observe", {
+                "url": snap.url, "title": snap.title, "element_count": len(snap.elements),
+                "elements": snap.elements, "texts": snap.texts, "document_token": snap.doc,
+            })
+        return snap
 
     async def settle(self, busy_max_ms: int = 4000):
         """Wait until the page is usable: a navigation the action started has loaded,
@@ -249,6 +257,19 @@ class Executor:
     async def run(self, actions: list[dict], snap: Snapshot | None = None,
                   stop_on_page_change: bool = True) -> BatchResult:
         res = BatchResult()
+        if self.on_event:
+            self.on_event("browser.action_batch", {"input": actions, "action_count": len(actions)})
+
+        def record_step(step: StepResult):
+            res.steps.append(step)
+            if self.on_event:
+                self.on_event("browser.action", {
+                    "input": step.action,
+                    "output": {"ok": step.ok, "error": step.error, "resolved": step.resolved,
+                               "key": step.key, "risky": step.risky, "executed_op": step.op},
+                    "duration_ms": round(step.ms, 1),
+                })
+
         if snap is None:
             snap = await self.observe()
         dirty = False
@@ -256,7 +277,7 @@ class Executor:
             t0 = time.perf_counter()
             op = a.get("op")
             if op not in OPS:
-                res.steps.append(StepResult(a, False, 0, f"unknown op {op}"))
+                record_step(StepResult(a, False, 0, f"unknown op {op}"))
                 res.stopped_reason, res.remaining = "error", actions[i + 1:]
                 break
             eid, key, risky = None, None, False
@@ -269,11 +290,11 @@ class Executor:
                     eid, snap, err = await self._find(snap, a, dirty)
                     if not eid and a.get("optional"):
                         # a remembered popup step whose popup did not appear this time
-                        res.steps.append(StepResult(a, True, (time.perf_counter() - t0) * 1000,
-                                                    "skipped: not on the page (optional popup step)", op="skipped"))
+                        record_step(StepResult(a, True, (time.perf_counter() - t0) * 1000,
+                                               "skipped: not on the page (optional popup step)", op="skipped"))
                         continue
                     if not eid:
-                        res.steps.append(StepResult(a, False, (time.perf_counter() - t0) * 1000, err))
+                        record_step(StepResult(a, False, (time.perf_counter() - t0) * 1000, err))
                         res.stopped_reason = "page_changed" if (a.get("id") and stop_on_page_change) else "error"
                         res.remaining = actions[i:] if res.stopped_reason == "page_changed" else actions[i + 1:]
                         break
@@ -284,7 +305,7 @@ class Executor:
                     key = snap.key(el)
                     risky = op == "click" and bool(RISKY.search(el["name"] or ""))
                     if risky and self.guard == "block" and not a.get("confirmed"):
-                        res.steps.append(StepResult(a, False, 0, f'blocked irreversible action: click {el["role"]} "{el["name"]}"', eid, key, True))
+                        record_step(StepResult(a, False, 0, f'blocked irreversible action: click {el["role"]} "{el["name"]}"', eid, key, True))
                         res.stopped_reason, res.remaining = "needs_confirmation", actions[i:]
                         break
                     op = canonicalize(op, el, str(a.get("value", "")))
@@ -296,13 +317,18 @@ class Executor:
                     await self._do(op, None, a)
                 await self.settle()
                 dirty = True
-                res.steps.append(StepResult(a, True, (time.perf_counter() - t0) * 1000, "", eid, key, risky, op))
+                record_step(StepResult(a, True, (time.perf_counter() - t0) * 1000, "", eid, key, risky, op))
             except Exception as ex:  # noqa: BLE001
                 msg = str(ex).split("\n")[0][:200]
-                res.steps.append(StepResult(a, False, (time.perf_counter() - t0) * 1000, msg, eid, key, risky))
+                record_step(StepResult(a, False, (time.perf_counter() - t0) * 1000, msg, eid, key, risky))
                 res.stopped_reason, res.remaining = "error", actions[i + 1:]
                 break
         res.snapshot = snap
+        if self.on_event:
+            self.on_event("browser.action_batch.result", {
+                "action_count": len(actions), "completed_count": len(res.steps),
+                "stopped_reason": res.stopped_reason, "remaining": res.remaining,
+            })
         return res
 
     async def _do(self, op: str, loc, a: dict, el: dict | None = None):

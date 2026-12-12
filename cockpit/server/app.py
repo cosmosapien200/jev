@@ -28,7 +28,7 @@ from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from .browser import BrowserHost  # noqa: E402
 from .bus import BUS, FLIGHTS  # noqa: E402
-from .pilot import PROVIDERS, Cockpit  # noqa: E402
+from .pilot import probe_quotas, provider_status, PROVIDERS, Cockpit  # noqa: E402
 
 PORT = int(os.environ.get("COCKPIT_PORT", "8777"))
 LLAMA = os.environ.get("COCKPIT_LLAMA_URL", "http://127.0.0.1:8190").rstrip("/")
@@ -58,6 +58,10 @@ async def lifespan(app):
             pass
         BUS.emit("system", text=f"cockpit ready; engine at {JEV_ROOT}")
     asyncio.create_task(first_page())
+
+    # one 1-token probe per Groq model at startup catches a fully spent daily quota; a quota that runs out
+    # mid-demo is caught by the first refused request (pilot.QUOTA_OUT), which steers the UI to another captain
+    asyncio.create_task(probe_quotas())
     try:
         yield
     finally:
@@ -77,15 +81,15 @@ async def health() -> dict:
     except httpx.HTTPError:
         pass
     return {"copilot": ok, "copilot_url": LLAMA,
-            "providers": {k: {"label": p["label"], "model": p["model"], "ready": (not p["env"]) or bool(os.environ.get(p["env"]))}
-                          for k, p in PROVIDERS.items()},
+            "providers": {k: provider_status(k) for k in PROVIDERS},
             "engine": str(JEV_ROOT), "turbulence": TURB["kind"]}
 
 
 async def hello() -> dict:
     return {"type": "hello", "missions": CP.missions, "skills": CP.skills.view(), "ghosts": CP.ghosts(),
             "health": await health(), "current": CP.current, "busy": CP.lock.locked(),
-            "pending_guard": bool(CP.pending_confirm), "ts": round(time.time() * 1000)}
+            "pending_guard": bool(CP.pending_confirm), "ts": round(time.time() * 1000),
+            "url": (BROWSER.page.url if BROWSER.page else "")}
 
 
 @app.get("/api/state")
@@ -246,8 +250,10 @@ async def ui(path: str):
         return HTMLResponse("<h1>JEV Flight Deck</h1><p>UI not built: <code>cd cockpit/web && bun run build</code></p>")
     f = (DIST / path).resolve()
     if path and f.is_file() and str(f).startswith(str(DIST)):
-        return FileResponse(f)
-    return FileResponse(DIST / "index.html")
+        # hashed bundles can be cached forever; everything else is revalidated so a reload shows the latest build
+        immutable = path.startswith("assets/")
+        return FileResponse(f, headers={"Cache-Control": "public, max-age=31536000, immutable" if immutable else "no-cache"})
+    return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 def main():

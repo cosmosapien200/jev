@@ -6,6 +6,7 @@ Everything it learns along the way is emitted on the bus, so the UI (and the rec
 from __future__ import annotations
 
 import asyncio
+import re
 import json
 import os
 import time
@@ -35,6 +36,50 @@ PROVIDERS = {
               "extra": {"chat_template_kwargs": {"enable_thinking": False}}},
 }
 
+# provider -> (epoch seconds when its daily quota is expected back, short reason). Filled when a provider answers
+# "daily quota used up", read by /api/health so the UI can steer judges to a captain that still works.
+QUOTA_OUT: dict[str, tuple[float, str]] = {}
+
+
+def _retry_seconds(text: str) -> float:
+    """'try again in 4m26.9s' (Groq) or '"retryDelay": "44190s"' (Google) -> seconds; 1 h when unknown."""
+    m = re.search(r"try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?", text)
+    if m and any(m.groups()):
+        h, mi, se = (float(x) if x else 0.0 for x in m.groups())
+        return h * 3600 + mi * 60 + se
+    m = re.search(r'retryDelay"?\s*:\s*"(\d+)s', text)
+    return float(m.group(1)) if m else 3600.0
+
+
+def provider_status(key: str) -> dict:
+    p = PROVIDERS[key]
+    has_key = (not p["env"]) or bool(os.environ.get(p["env"]))
+    out = QUOTA_OUT.get(key)
+    if out and out[0] <= time.time():
+        QUOTA_OUT.pop(key, None)
+        out = None
+    return {"label": p["label"], "model": p["model"], "ready": has_key and not out,
+            "note": ("no key" if not has_key else f"daily quota used up, back in ~{max(1, round((out[0] - time.time()) / 60))} min" if out else "")}
+
+
+async def probe_quotas(keys=("groq", "groq20")) -> None:
+    """One 1-token request per provider, so a spent daily quota is known before a judge's first flight.
+    Gemini Flash is not probed: its free tier allows only 20 requests a day."""
+    async with httpx.AsyncClient(timeout=15) as c:
+        for k in keys:
+            p = PROVIDERS[k]
+            key = os.environ.get(p["env"] or "")
+            if not key:
+                continue
+            try:
+                r = await c.post(p["base"] + "/chat/completions", headers={"Authorization": f"Bearer {key}"},
+                                 json={"model": p["model"], "messages": [{"role": "user", "content": "ok"}], "max_tokens": 1})
+            except httpx.HTTPError:
+                continue
+            if r.status_code == 429 and "per day" in r.text.lower():
+                QUOTA_OUT[k] = (time.time() + _retry_seconds(r.text), "daily quota")
+
+
 CAPTAIN_SYSTEM = """You are a browser agent. You control a real web browser through the tools you are given.
 Complete the user's task on the live website. Do not guess facts: read them from the page.
 When the task is complete, reply WITHOUT calling a tool, starting with "FINAL:" followed by a one-line summary.
@@ -61,6 +106,7 @@ class Captain:
 
     def __init__(self, provider: str):
         p = PROVIDERS[provider]
+        self.provider = provider
         key = os.environ.get(p["env"]) if p["env"] else "none"
         if not key:
             raise RuntimeError(f"no {p['env']} set for the cockpit server")
@@ -93,6 +139,7 @@ class Captain:
                 self.last_error = f"{r.status_code}: {detail}"
                 low = (detail + r.text[:2000]).lower()
                 if r.status_code == 429 and ("per day" in low or "perday" in low or "tokens per day" in low):
+                    QUOTA_OUT[self.provider] = (time.time() + _retry_seconds(r.text), "daily quota")
                     raise RuntimeError(f"{self.p['label']} has used up its free daily quota. "
                                        "Pick another captain in the top bar, or fly JEV direct (no frontier model needed).")
                 BUS.emit("captain_wait", why=f"provider answered {r.status_code}", detail=detail, seconds=wait)

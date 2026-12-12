@@ -58,6 +58,27 @@ export const useS = create<S>((set, get) => ({
 
 // ---------------------------------------------------------------------------- live connection
 let ws: WebSocket | null = null
+// keep the captain dropdown on a provider that can fly right now (keys present, daily quota not spent)
+export function pickProvider(health: any) {
+  const pv = health?.providers || {}
+  const S = useS.getState()
+  if (!pv[S.provider]?.ready) {
+    const first = ['groq', 'gemini', 'groq20', 'gemma', 'local'].find(k => pv[k]?.ready)
+    if (first && first !== S.provider) {
+      S.set({ provider: first })
+      if (S.provider && pv[S.provider]) S.toast(`Captain switched to ${pv[first].label}: ${pv[S.provider].label} ${pv[S.provider].note || 'is unavailable'}`, 'idle')
+    }
+  }
+}
+
+export async function refreshHealth() {
+  try {
+    const h = await (await fetch('api/health')).json()
+    useS.getState().set({ health: h })
+    pickProvider(h)
+  } catch { /* offline */ }
+}
+
 export function connect() {
   const S = useS.getState()
   const url = new URL('ws', location.href)
@@ -98,14 +119,8 @@ function onEvent(ev: Ev) {
   const S = useS.getState()
   switch (ev.type) {
     case 'hello':
-      S.set({ conn: 'live', missions: ev.missions, skills: ev.skills, ghosts: ev.ghosts, health: ev.health, busy: ev.busy })
-      {
-        const pv = ev.health?.providers || {}
-        if (!pv[S.provider]?.ready) {
-          const first = ['groq', 'gemini', 'groq20', 'gemma', 'local'].find(k => pv[k]?.ready)
-          if (first) S.set({ provider: first })
-        }
-      }
+      S.set({ lastUrl: ev.url || '', conn: 'live', missions: ev.missions, skills: ev.skills, ghosts: ev.ghosts, health: ev.health, busy: ev.busy })
+      pickProvider(ev.health)
       refreshFlights()
       return
     case 'frame':
@@ -132,7 +147,7 @@ function onEvent(ev: Ev) {
   }
   if (ev.type === 'mission_end') {
     S.set(s => ({ busy: false, landed: [...s.landed, { ...ev, meta: s.live[0] }] }))
-    fetch('api/state').then(r => r.json()).then(h => S.set({ ghosts: h.ghosts, health: h.health })).catch(() => {})
+    fetch('api/state').then(r => r.json()).then(h => { S.set({ ghosts: h.ghosts, health: h.health }); pickProvider(h.health) }).catch(() => {})
     refreshFlights()
   }
   if (ev.type === 'error' && !ev.flight) S.toast(ev.text, 'error')

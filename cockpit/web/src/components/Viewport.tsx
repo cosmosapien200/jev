@@ -38,7 +38,7 @@ export default function Viewport() {
       <div className="flex items-center gap-3 px-3.5 py-2 border-b border-white/5 shrink-0">
         <div className="flex gap-1.5"><i className="size-2.5 rounded-full bg-rose-400/70" /><i className="size-2.5 rounded-full bg-amber-300/70" /><i className="size-2.5 rounded-full bg-emerald-400/70" /></div>
         <div className="flex-1 min-w-0 rounded-lg bg-black/30 border border-white/5 px-3 py-1 text-[12px] text-dim num truncate">
-          {url ? url.replace(/^https?:\/\//, '') : 'about:blank'}
+          {url && !url.endsWith('/welcome.html') ? url.replace(/^https?:\/\//, '') : 'standing by'}
         </div>
         <div className="flex items-center gap-1.5 text-[11px] font-semibold">
           {replay ? <span className="text-amber-300">● REPLAY</span>

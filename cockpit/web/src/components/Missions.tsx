@@ -42,27 +42,36 @@ export default function Missions() {
       </div>}
       bodyClass="overflow-y-auto scroll-thin px-3 pb-3 flex flex-col gap-3">
       {/* apps */}
-      <div className="grid grid-cols-3 gap-1.5">
-        {missions.apps.map((a: any) => (
-          <button key={a.id} onClick={() => set({ app: a.id, mission: a.missions[0].id })} title={a.blurb}
-            className={`rounded-xl px-2 py-2 text-left transition border ${a.id === A.id ? 'bg-indigo-400/15 border-indigo-300/40' : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'}`}>
-            <div className="text-[17px] leading-none">{a.icon}</div>
-            <div className="text-[11.5px] font-medium mt-1 truncate">{a.name}</div>
-          </button>
-        ))}
-      </div>
+      {[false, true].map(isDemo => {
+        const group = missions.apps.filter((a: any) => !!a.demo === isDemo)
+        if (!group.length) return null
+        return (
+          <div key={String(isDemo)} className="space-y-1">
+            {isDemo && <div className="text-[10.5px] text-dim flex items-center gap-1.5"><span className="text-emerald-300/90 font-semibold">Realistic demo apps</span>· scored by each app's saved state</div>}
+            <div className="grid grid-cols-3 gap-1.5">
+              {group.map((a: any) => (
+                <button key={a.id} onClick={() => set({ app: a.id, mission: a.missions[0].id })} title={a.blurb}
+                  className={`rounded-xl px-2 py-2 text-left transition border ${a.id === A.id ? 'bg-indigo-400/15 border-indigo-300/40' : isDemo ? 'bg-emerald-400/[0.03] border-emerald-300/10 hover:bg-emerald-400/[0.07]' : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'}`}>
+                  <div className="text-[17px] leading-none">{a.icon}</div>
+                  <div className="text-[11.5px] font-medium mt-1 truncate">{a.name}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      })}
 
       {tab === 'presets' ? (
         <>
           <div className="text-[11.5px] text-dim leading-snug -mt-1">{A.blurb}</div>
-          <div className="space-y-1.5">
+          <div className={A.demo ? 'space-y-1 max-h-[210px] overflow-y-auto scroll-thin pr-1' : 'space-y-1.5'}>
             {A.missions.map((m: any) => {
               const k = knownPaths(skills, A, m.tpl)
               return (
                 <button key={m.id} onClick={() => set({ mission: m.id })}
-                  className={`w-full text-left rounded-xl px-3 py-2 border transition ${m.id === M.id ? 'bg-white/[0.06] border-white/15' : 'border-white/5 hover:bg-white/[0.03]'}`}>
+                  className={`w-full text-left rounded-xl px-3 ${A.demo ? 'py-1.5' : 'py-2'} border transition ${m.id === M.id ? 'bg-white/[0.06] border-white/15' : 'border-white/5 hover:bg-white/[0.03]'}`}>
                   <div className="flex items-center gap-2 text-[12.5px] font-semibold">
-                    <span className="flex-1">{m.title}</span>
+                    <span className="flex-1 min-w-0 truncate" title={m.tpl}>{m.read && <span title="Read task: the answer must end up on the page">📖 </span>}{m.title}</span>
                     {m.guard && <Shield size={12} className="text-rose-300" />}
                     {k > 0 ? <span className="text-[10px] text-amber-300 font-bold">⚡ {k} path{k > 1 ? 's' : ''}</span> : <span className="text-[10px] text-cyan-300/80 font-bold">🧠 new</span>}
                   </div>
@@ -73,11 +82,11 @@ export default function Missions() {
 
           {/* the chore, with editable values */}
           <motion.div layout className="rounded-2xl border border-indigo-300/20 bg-gradient-to-b from-indigo-400/[0.08] to-transparent p-3">
-            <div className="label mb-2">The chore · edit the values</div>
+            <div className="label mb-2">{vals.length ? 'The chore · edit the values' : 'The chore'}</div>
             <div className="text-[13.5px] leading-[2.1] text-white">
               {parts.map((p: string, i: number) => {
                 const m = p.match(/^\{(\d+)\}$/)
-                if (!m) return <span key={i}>{p.replace(/"/g, '')}</span>
+                if (!m) return <span key={i}>{vals.length ? p.replace(/"/g, '') : p}</span>
                 const idx = +m[1]
                 const sugg: string[] = (M.suggest && M.suggest[idx]) || []
                 return (

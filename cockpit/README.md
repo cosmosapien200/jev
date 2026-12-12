@@ -29,8 +29,9 @@ cd jev-demo/cockpit && ./run.sh            # → http://127.0.0.1:8777
 
 - `JEV_ROOT` is the jev checkout whose engine the cockpit drives. It defaults to a sibling `jev/` folder
   next to this clone, or else this clone itself.
-- Captain modes need a key in `cockpit/.env` (git-ignored): `GROQ_API_KEY=...` (gpt-oss-120b, the
-  default) or `GEMINI_API_KEY=...`. With no key, the **Local Qwen3.5-4B** provider uses the same
+- Captain modes need `GROQ_API_KEY` (gpt-oss-120b / gpt-oss-20b) or `GEMINI_API_KEY` (Gemini Flash / Gemma).
+  `run.sh` reads them from `$JEV_ROOT/.env`, then `cockpit/.env` (both git-ignored). A provider that answers "daily
+  quota used up" is greyed out until the time the API names, and the UI switches to the next one. With no key, the **Local Qwen3.5-4B** provider uses the same
   llama-server as a stand-in captain.
 - `COCKPIT_PORT`, `COCKPIT_LLAMA_URL` and `COCKPIT_HEADFUL=1` (show the Chromium window) are optional.
 - UI development: `cd web && bun install && bun run dev` (port 5177, proxied to 8777). Build: `bun run build`.
@@ -57,6 +58,25 @@ cd jev-demo/cockpit && ./run.sh            # → http://127.0.0.1:8777
   result files.
 - **Logbook** (`L`): every flight is recorded (frames plus events) and can be replayed with a scrubber.
 
+## Demo apps (from the jev repo)
+
+The cockpit also lists the realistic demo apps in `jev/sites/demo/` (Mailpost, Basketly, Huddle, …) with every task
+from `jev/bench/demo_tasks.py`. They are read live from JEV_ROOT, so new tasks appear without a restart. A demo flight
+resets the app (`?reset`), runs the task's set-up steps (e.g. items in the cart; not counted in the flight's cost), flies
+the instruction, and is then **scored with that task's own ground-truth checker** over the app's saved state (and, for
+read tasks, whether the answer is on the final page). Instructions that end in a pay/delete/send/cancel step have the
+guard on by default.
+
+## Free prompts
+
+Each app has 1–2 suggested prompts that were flown successfully on the live stack, and an optional success check
+("page shows …" / "URL contains …") that is passed to JEV as `expect`. Without one, JEV stops when the model says
+it is done, which a 4B model does not always do.
+
+## Shareable flights
+
+`?flight=<id>` opens a recorded flight directly. The receipt has **🔗 link** and **⤓ json** (every event of the flight).
+
 ## Recorded / public version
 
 The same UI runs without a backend: it then replays recorded flights (`web/public/flights/curated`).
@@ -67,6 +87,10 @@ The same UI runs without a backend: it then replays recorded flights (`web/publi
 JEV_ROOT=../../jev uv run --project ../../jev --with pillow python cockpit/scripts/curate.py
 cd cockpit/web && bun run build      # dist/ is a static site: any static host works
 ```
+
+To publish it on GitHub Pages: `cockpit/scripts/publish_pages.sh [repo-name]`. The jev repo is private (Pages there
+needs a paid plan), so the script pushes only `dist/` to a separate **public** repo (default `jev-flight-deck`) and
+turns Pages on. It refuses to publish if anything key-shaped or any value from `jev/.env` is in the build.
 
 ## Layout
 

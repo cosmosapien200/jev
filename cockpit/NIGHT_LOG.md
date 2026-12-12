@@ -56,3 +56,16 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   shared links; an unknown id shows a message). The receipt header has **🔗 link** (copies that URL) and **⤓ json**
   (downloads every event of the flight: MCP calls, prompts, raw model output, steps, checks). Why: the submission
   write-up and video can point at an exact run, and a judge can keep the evidence.
+- **04:11 · Resumed after a usage-limit pause (~02:10 → 04:10).** Cockpit and 4B server were still up.
+- **04:20 · Agent A's demo apps are now cockpit missions.** A built realistic apps in `jev/sites/demo/` (Mailpost,
+  Basketly, Huddle) with 77 tasks and ground-truth checkers in `jev/bench/demo_tasks.py`. The cockpit reads that file
+  live (read-only; new `server/demo_apps.py`) and shows the apps as a "Realistic demo apps" group. A demo flight resets
+  the app, runs the task's set-up steps (not counted in the flight's cost), flies the instruction, then **scores with
+  A's own checker** on the app's saved state. If JEV says done but the checker disagrees → "RAN · NOT VERIFIED"; if JEV
+  gave up but the state shows the task done → done, with the reason saying so. Pay/delete/send/cancel tasks have the
+  guard on by default. Why: these apps look like real products (much stronger for judges than the small test pages) and
+  their scoring is ground truth, not a text match.
+- **04:15 · GitHub Pages script prepared, NOT run** (`cockpit/scripts/publish_pages.sh`). The jev repo is private, so it
+  publishes only `dist/` to a separate public repo and refuses to publish if a key-shaped string or a `jev/.env`
+  value is in the build. I scanned the current build and recordings: no keys, no owner email/handle.
+- README: demo apps, free prompts, shareable links, publishing, key loading.

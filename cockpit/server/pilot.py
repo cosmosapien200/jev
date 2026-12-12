@@ -14,6 +14,7 @@ from pathlib import Path
 
 import httpx
 
+from . import demo_apps
 from .bus import BUS
 from .mcp_proc import McpProc
 from .report_parse import parse_act_report, parse_task_report
@@ -192,6 +193,7 @@ class Cockpit:
         self.skills = SkillsView(self.skills_file)
         self.missions = json.loads((Path(__file__).resolve().parent.parent / "missions.json").read_text())
         self.by_id = {m["id"]: {**m, "app": a["id"], "page": a["page"]} for a in self.missions["apps"] for m in a["missions"]}
+        self.demo_tasks: dict[str, dict] = {}
         self.mcp: dict[str, McpProc] = {}
         self.guard = None
         self.lock = asyncio.Lock()
@@ -264,9 +266,29 @@ class Cockpit:
         async with self.lock:
             await self._run(req)
 
+    def all_missions(self) -> dict:
+        """missions.json plus Agent A's demo apps (re-read from jev/bench/demo_tasks.py each time)."""
+        apps, self.demo_tasks = demo_apps.load()
+        for a in apps:
+            for m in a["missions"]:
+                self.by_id[m["id"]] = {**m, "app": a["id"], "page": "demo/" + self.demo_tasks[m["id"]]["path"]}
+        return {**self.missions, "apps": self.missions["apps"] + apps}
+
+    async def _demo_setup(self, t: dict, url: str):
+        """Fresh app state (?reset) and the task's set-up steps, before the pilot gets the task."""
+        await self.server("jev", False)
+        await self.mcp_call("jev", "jev_open", {"url": url + "?reset"}, by="setup")
+        if t.get("start"):
+            await self.mcp_call("jev", "jev_act", {"actions": t["start"]}, by="setup")
+        await self.mcp_call("jev", "jev_open", {"url": url}, by="setup")
+        self._mcp_stats = {"calls": 0, "chars": 0}  # set-up is not part of the flight's cost
+
     async def _run(self, req: dict):
         mode = req.get("mode", "direct")
+        if (req.get("mission") or "").startswith("demo:"):
+            self.all_missions()
         m = self.by_id.get(req.get("mission") or "")
+        demo = self.demo_tasks.get(m["id"]) if m and m.get("demo") else None
         values = req.get("values") or (m["values"] if m else [])
         if m:
             task = fill(m["tpl"], values)
@@ -279,7 +301,7 @@ class Cockpit:
             task = (req.get("task") or "").strip()
             expect = req.get("expect") or None
             app = req.get("app") or "messenger"
-            page = next(a["page"] for a in self.missions["apps"] if a["id"] == app)
+            page = next((a["page"] for a in self.all_missions()["apps"] if a["id"] == app), self.missions["apps"][0]["page"])
             guard = bool(req.get("guard", False))
             title = "Free prompt"
         if not task:
@@ -301,6 +323,8 @@ class Cockpit:
         captain = None
         try:
             await self.browser.clear_site_state(self.site_base.rsplit("/", 1)[0] if "/sites" in self.site_base else self.site_base)
+            if demo:
+                await self._demo_setup(demo, url)
             if mode == "direct":
                 result = await self._direct(task, expect, url, guard)
             else:
@@ -311,6 +335,15 @@ class Cockpit:
                 ex = ex.exceptions[0]
             BUS.emit("error", text=f"{type(ex).__name__}: {str(ex)[:300]}")
             result = {"status": "fail", "reason": str(ex)[:300], "route": "none"}
+        if demo and result.get("status") not in ("denied",) and result.get("route") != "none":
+            ok, why = await demo_apps.score(self.browser.page, demo)
+            BUS.emit("verify", ok=ok, why=why, expect={"ground_truth": demo["name"]}, by="app state")
+            if result.get("status") == "done" and not ok:
+                result = {**result, "status": "unverified", "reason": why}
+            elif ok and result.get("status") != "done":
+                # the chore is done even though the pilot did not say so (e.g. the 4B model kept going)
+                result = {**result, "status": "done",
+                          "reason": f"{why}, although the pilot reported: {result.get('reason') or result.get('status')}"}
         changes = SkillsView.diff(skills_before, self.skills.view())
         for c in changes:
             BUS.emit("skill_change", **c)

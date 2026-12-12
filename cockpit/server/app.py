@@ -86,7 +86,7 @@ async def health() -> dict:
 
 
 async def hello() -> dict:
-    return {"type": "hello", "missions": CP.missions, "skills": CP.skills.view(), "ghosts": CP.ghosts(),
+    return {"type": "hello", "missions": CP.all_missions(), "skills": CP.skills.view(), "ghosts": CP.ghosts(),
             "health": await health(), "current": CP.current, "busy": CP.lock.locked(),
             "pending_guard": bool(CP.pending_confirm), "ts": round(time.time() * 1000),
             "url": (BROWSER.page.url if BROWSER.page else "")}

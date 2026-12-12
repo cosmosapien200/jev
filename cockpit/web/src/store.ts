@@ -33,6 +33,7 @@ type S = {
   lens: boolean
   tour: Tour
   turbulence: string | null
+  lastUrl: string
   set: (p: Partial<S> | ((s: S) => Partial<S>)) => void
   toast: (text: string, tone?: string) => void
 }
@@ -46,6 +47,7 @@ export const useS = create<S>((set, get) => ({
   panel: null, inspect: null, lens: false,
   tour: { active: false, step: 0, waiting: false, countdown: null, paused: false },
   turbulence: null,
+  lastUrl: '',
   set: (p) => set(typeof p === 'function' ? (p as any)(get()) : p),
   toast: (text, tone = 'idle') => {
     const id = ++toastId
@@ -109,6 +111,9 @@ function onEvent(ev: Ev) {
     case 'frame':
       S.set({ frame: { jpeg: ev.jpeg, w: ev.w, h: ev.h } })
       return
+    case 'nav':
+      S.set({ lastUrl: ev.url })
+      break
     case 'skills':
       S.set({ skills: ev.skills })
       break

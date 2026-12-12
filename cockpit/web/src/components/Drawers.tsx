@@ -87,6 +87,49 @@ function Logbook() {
   )
 }
 
+const ROUTE_ROWS: [string, string, string][] = [
+  ['direct_copilot', '🧠 JEV · co-pilot learns it', 'var(--color-copilot)'],
+  ['direct_autopilot→copilot', '⚡→🧠 JEV · path broke, co-pilot branched', 'var(--color-copilot)'],
+  ['direct_autopilot', '⚡ JEV · autopilot replay', 'var(--color-auto)'],
+  ['captain', '🧑‍✈️ Captain + JEV', 'var(--color-captain)'],
+  ['baseline', '🧑‍✈️ Captain alone (no JEV)', '#94a3b8'],
+]
+
+function Measured() {
+  const { ghosts, missions } = useS()
+  const titles: Record<string, string> = {}
+  missions?.apps.forEach((a: any) => a.missions.forEach((m: any) => { titles[m.id] = `${a.icon} ${m.title}` }))
+  const ids = Object.keys(ghosts).filter(k => Object.keys(ghosts[k]).length > 1)
+  if (!ids.length) return null
+  return (
+    <div className="rounded-xl border border-white/10 p-2.5 space-y-3">
+      <div className="label">Measured in this cockpit · same mission, different routes</div>
+      {ids.map(id => {
+        const g = ghosts[id]
+        const rows = ROUTE_ROWS.filter(([k]) => g[k])
+        const maxT = Math.max(...rows.map(([k]) => g[k].wall_ms))
+        const maxF = Math.max(1, ...rows.map(([k]) => g[k].frontier_tokens || 0))
+        return (
+          <div key={id}>
+            <div className="text-[12px] font-semibold text-white mb-1">{titles[id] || id}</div>
+            <div className="space-y-1">
+              {rows.map(([k, label, c]) => (
+                <div key={k} className="grid grid-cols-[150px_1fr] gap-2 items-center text-[10.5px]">
+                  <span className="text-dim truncate" title={label}>{label}</span>
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-1.5"><div className="h-1.5 rounded-full" style={{ width: `${Math.max(2, 100 * g[k].wall_ms / maxT)}%`, background: c }} /><span className="num text-white/80 whitespace-nowrap">{fmtMs(g[k].wall_ms)} · {g[k].local_calls} local</span></div>
+                    {g[k].frontier_tokens > 0 && <div className="flex items-center gap-1.5"><div className="h-1.5 rounded-full opacity-60" style={{ width: `${Math.max(2, 100 * g[k].frontier_tokens / maxF)}%`, background: c }} /><span className="num text-white/60 whitespace-nowrap">{fmtNum(g[k].frontier_tokens)} frontier tok</span></div>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 function Scorecard() {
   const [b, setB] = useState<any>(null)
   useEffect(() => { fetch('bench.json').then(r => r.json()).then(setB).catch(() => {}) }, [])
@@ -110,6 +153,7 @@ function Scorecard() {
           ))}
         </div>
       )}
+      <Measured />
       {crit.map(c => (
         <div key={c.k} className="rounded-xl border p-2.5" style={{ borderColor: c.c + '55', background: c.c + '10' }}>
           <div className="text-[12.5px] font-bold mb-1" style={{ color: c.c }}>⚖ {c.k}</div>

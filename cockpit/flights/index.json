@@ -1,5 +1,19 @@
 [
  {
+  "id": "20261213-004835-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"Back in 5\" to \"Carol Diaz\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot\u2192copilot",
+  "ms": 7102,
+  "local_calls": 3,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 00:48"
+ },
+ {
   "id": "20261213-004810-change-a-user-s-role",
   "mode": "baseline",
   "title": "Change a user's role",

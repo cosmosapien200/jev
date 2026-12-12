@@ -11,6 +11,7 @@ const TONE: Record<string, string> = {
 export default function Viewport() {
   const { v, frame, replay } = useFlight()
   const conn = useS(s => s.conn)
+  const lastUrl = useS(s => s.lastUrl)
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 1, h: 1 })
   useEffect(() => {
@@ -26,7 +27,7 @@ export default function Viewport() {
   const ox = (size.w - iw) / 2, oy = (size.h - ih) / 2
   const ring = v.ring
   const rs = ring ? Math.min(iw / ring.vw, ih / ring.vh) : 1
-  const url = v.url || (v.meta?.site ?? '')
+  const url = v.url || (replay ? '' : lastUrl) || (v.meta?.site ?? '')
   const tone = TONE[v.narrator.tone] || '#a5b4fc'
   const flying = v.phase === 'flying' || v.phase === 'boarding'
 

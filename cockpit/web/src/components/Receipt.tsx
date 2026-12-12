@@ -107,6 +107,8 @@ export default function Receipt() {
             <div className="label mb-1">{meta.mode === 'direct' ? 'Chore sent to JEV' : 'Task given to the captain'}</div>
             <div className="text-[13px] text-white leading-snug">{meta.task}</div>
             {meta.expect && Object.keys(meta.expect).length > 0 && <div className="text-[11px] text-dim mt-1">success check: <span className="num text-emerald-300/90">{JSON.stringify(meta.expect)}</span></div>}
+            {meta.mission?.startsWith('demo:') && <div className="text-[11px] text-dim mt-1">success check: <span className="text-emerald-300/90">the app's own saved state (ground truth, after the flight)</span></div>}
+            {v.setup && <div className="text-[11px] text-dim mt-1">🧰 app reset{v.setup.steps ? ` + ${v.setup.steps} set-up step${v.setup.steps > 1 ? 's' : ''}` : ''} before the flight (not counted)</div>}
           </div>
 
           {/* captain turns */}

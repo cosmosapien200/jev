@@ -57,7 +57,7 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   (downloads every event of the flight: MCP calls, prompts, raw model output, steps, checks). Why: the submission
   write-up and video can point at an exact run, and a judge can keep the evidence.
 - **04:11 · Resumed after a usage-limit pause (~02:10 → 04:10).** Cockpit and 4B server were still up.
-- **04:20 · Agent A's demo apps are now cockpit missions.** A built realistic apps in `jev/sites/demo/` (Mailpost,
+- **04:13 · Agent A's demo apps are now cockpit missions.** A built realistic apps in `jev/sites/demo/` (Mailpost,
   Basketly, Huddle) with 77 tasks and ground-truth checkers in `jev/bench/demo_tasks.py`. The cockpit reads that file
   live (read-only; new `server/demo_apps.py`) and shows the apps as a "Realistic demo apps" group. A demo flight resets
   the app, runs the task's set-up steps (not counted in the flight's cost), flies the instruction, then **scores with

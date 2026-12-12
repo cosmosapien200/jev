@@ -29,6 +29,7 @@ export type FlightView = {
   autopilot: { path: number; steps: Step[]; failedAt: number | null; failNote?: string } | null
   plans: Plan[]
   freeSteps: Step[]
+  setup: { calls: number; steps: number } | null
   mcp: McpCall[]
   captain: CaptainTurn[]
   captainTask?: string
@@ -59,13 +60,14 @@ function sameTarget(a: any, b: any) {
 
 export function derive(events: Ev[], now?: number): FlightView {
   const v: FlightView = {
-    meta: null, t: 0, phase: 'idle', predicted: null, route: null, autopilot: null, plans: [], freeSteps: [], mcp: [],
+    meta: null, t: 0, phase: 'idle', predicted: null, route: null, autopilot: null, plans: [], freeSteps: [], setup: null, mcp: [],
     captain: [], verify: null, guard: null, skillChanges: [], metrics: null, error: null, ring: null, url: '', segs: [],
     domCount: 0, narrator: { icon: '🛫', text: 'Pick a mission. JEV flies it in the browser while you watch every step.', tone: 'idle' },
   }
   let lastDom: Ev | null = null
   let prevDom: Ev | null = null
   let inTask = false
+  let inSetup = false
   const open = (lane: Lane, t: number, label: string) => v.segs.push({ lane, t0: t, t1: null, label })
   const close = (lane: Lane, t: number) => { for (let i = v.segs.length - 1; i >= 0; i--) if (v.segs[i].lane === lane && v.segs[i].t1 == null) { v.segs[i].t1 = t; break } }
   const say = (icon: string, text: string, tone: FlightView['narrator']['tone']) => { v.narrator = { icon, text, tone } }
@@ -91,6 +93,14 @@ export function derive(events: Ev[], now?: number): FlightView {
       }
       case 'captain_final': v.captainFinal = e.text; break
       case 'mcp_call': {
+        if (e.by === 'setup') {  // demo apps: fresh state + set-up steps before the pilot starts (not part of the flight)
+          inSetup = true
+          v.setup = v.setup || { calls: 0, steps: 0 }
+          v.setup.calls++
+          if (e.tool === 'jev_act') v.setup.steps += (e.args?.actions || []).length
+          say('🧰', e.tool === 'jev_act' ? 'Setting the scene (e.g. items in the cart), not part of the chore…' : 'Resetting the app to a fresh state…', 'tool')
+          break
+        }
         v.mcp.push({ tool: e.tool, args: e.args, by: e.by, server: e.server, t })
         v.phase = 'flying'
         open('tool', t, e.tool)
@@ -99,6 +109,7 @@ export function derive(events: Ev[], now?: number): FlightView {
         break
       }
       case 'mcp_result': {
+        if (inSetup) { inSetup = false; break }
         const c = [...v.mcp].reverse().find(m => m.tool === e.tool && m.result === undefined)
         if (c) { c.result = e.text; c.ms = e.ms; c.chars = e.chars }
         close('tool', t)
@@ -148,6 +159,7 @@ export function derive(events: Ev[], now?: number): FlightView {
         break
       }
       case 'dom_action': {
+        if (inSetup) break
         // a press on a button also fires its click: count it once
         if (prevDom && prevDom.kind === 'press' && e.kind === 'click' && sameTarget(prevDom, e) && t - (prevDom.t ?? 0) < 80) { prevDom = e; break }
         // typing is reported per input event: merge into one "type" step

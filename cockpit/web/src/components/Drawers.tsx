@@ -188,6 +188,18 @@ function About() {
         <li><Chip role="ok" /> success is checked on the page.</li>
       </ol>
       <p>This cockpit only watches. It reads the real browser over CDP, the MCP traffic, and the local model's prompts through a pass-through proxy. Nothing is mocked: the recorded flights are the event streams of real runs.</p>
+      <div className="rounded-xl border border-white/10 p-3 space-y-1.5">
+        <div className="label">Things to try (5 minutes)</div>
+        <ol className="list-decimal pl-4 space-y-1 text-[12px]">
+          <li><b>▶ Guided flight</b>: five real runs with captions (learn → autopilot → repair → guard).</li>
+          <li>Fly any preset, change a value, fly it again: the second run is the autopilot, with 0 model calls.</li>
+          <li>Switch <b>Turbulence</b> on and fly a known chore: a cookie banner breaks the route and the co-pilot repairs it.</li>
+          <li>Open a <b>realistic demo app</b> (Mailpost, Basketly, Huddle): each run is scored by the app's own saved state.</li>
+          <li>Fly the same chore as <b>Captain + JEV</b> and <b>Captain, no JEV</b>: compare frontier tokens in the instruments.</li>
+          <li>Press <b>👁</b> on any plan in the receipt to see exactly what the 4B model was asked and what it answered.</li>
+        </ol>
+        <button className="text-[11.5px] text-sky-300 hover:underline" onClick={() => { localStorage.removeItem('jev-intro'); location.reload() }}>Show the intro again</button>
+      </div>
       <p className="text-dim">Keyboard: <span className="num">G</span> guided flight · <span className="num">H</span> hangar · <span className="num">L</span> logbook · <span className="num">J</span> judge's lens · <span className="num">Space</span> play or pause a replay.</p>
     </div>
   )

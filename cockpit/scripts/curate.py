@@ -167,6 +167,26 @@ def main():
     (OUT / "missions.json").write_text(json.dumps(missions, indent=1))
     ghosts = COCKPIT / "state" / "ghosts.json"
     g = json.loads(ghosts.read_text()) if ghosts.exists() else {}
+    # older recordings have no api_wait_ms: recover it from the matching flight's captain_wait events
+    for f in FLIGHTS.glob("*.jsonl"):
+        start = end = None
+        wait = 0.0
+        for line in f.open():
+            if '"frame"' in line[:30]:
+                continue
+            e = json.loads(line)
+            if e["type"] == "mission_start":
+                start = e
+            elif e["type"] == "captain_wait":
+                wait += e.get("seconds", 0) * 1000
+            elif e["type"] == "mission_end":
+                end = e
+        if not (start and end) or start.get("mode") == "direct":
+            continue
+        r = g.get(start.get("mission"), {}).get(start.get("mode"))
+        if r and r.get("wall_ms") == end.get("wall_ms") and not r.get("api_wait_ms"):
+            r["api_wait_ms"] = round(wait)
+            r["provider"] = r.get("provider") or start.get("provider")
     # captain numbers only count when a frontier model flew: the local stand-in captain is left out
     g = {m: {k: v for k, v in r.items() if k.startswith("direct") or v.get("provider", "local") != "local"} for m, r in g.items()}
     (OUT / "ghosts.json").write_text(json.dumps({m: r for m, r in g.items() if r}))

@@ -55,7 +55,7 @@ export default function Instruments() {
         <div className="label">This flight</div>
         <div className="text-[13px] leading-snug mt-0.5" style={{ color: headColor }}>{headline}</div>
       </div>
-      <Gauge label="Flight time" value={m ? fmtMs(m.wall_ms) : '–'} sub={m ? (m.human_ms > 500 ? `incl. ${fmtMs(m.human_ms)} waiting for you` : m.route === 'autopilot' ? 'autopilot replay' : m.route || '') : ' '} color={m?.route === 'autopilot' ? 'var(--color-auto)' : '#fff'} />
+      <Gauge label="Flight time" value={m ? fmtMs(m.wall_ms) : '–'} sub={m ? (m.api_wait_ms > 500 ? `incl. ${fmtMs(m.api_wait_ms)} free-tier API waits` : m.human_ms > 500 ? `incl. ${fmtMs(m.human_ms)} waiting for you` : m.route === 'autopilot' ? 'autopilot replay' : m.route || '') : ' '} color={m?.route === 'autopilot' ? 'var(--color-auto)' : '#fff'} />
       <Gauge label="Co-pilot calls" value={m ? m.local_calls : '–'} sub={m ? `${fmtNum((m.local_prompt_tokens || 0) + (m.local_output_tokens || 0))} local tokens · $0` : ' '} color="var(--color-copilot)" />
       <Gauge label="Frontier tokens" value={m ? fmtNum(m.frontier_tokens) : '–'} sub={m ? (m.frontier_usd ? `≈ $${m.frontier_usd.toFixed(4)}` : meta?.mode === 'direct' ? 'no frontier model' : '') : ' '} color="var(--color-captain)" />
       <Gauge label="Session · model calls avoided" value={saved} sub={`${auto.length} autopilot landing${auto.length === 1 ? '' : 's'} of ${landed.length}`} color="var(--color-auto)" big />

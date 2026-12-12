@@ -104,10 +104,12 @@ function Measured() {
   return (
     <div className="rounded-xl border border-white/10 p-2.5 space-y-3">
       <div className="label">Measured in this cockpit · same mission, different routes</div>
+      <div className="text-[10.5px] text-dim -mt-2">Times exclude waits imposed by free-tier API rate limits.</div>
       {ids.map(id => {
         const g = ghosts[id]
         const rows = ROUTE_ROWS.filter(([k]) => g[k])
-        const maxT = Math.max(...rows.map(([k]) => g[k].wall_ms))
+        const net = (r: any) => Math.max(0, r.wall_ms - (r.api_wait_ms || 0))
+        const maxT = Math.max(...rows.map(([k]) => net(g[k])))
         const maxF = Math.max(1, ...rows.map(([k]) => g[k].frontier_tokens || 0))
         return (
           <div key={id}>
@@ -117,7 +119,7 @@ function Measured() {
                 <div key={k} className="grid grid-cols-[150px_1fr] gap-2 items-center text-[10.5px]">
                   <span className="text-dim truncate" title={label}>{label}</span>
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5"><div className="h-1.5 rounded-full" style={{ width: `${Math.max(2, 100 * g[k].wall_ms / maxT)}%`, background: c }} /><span className="num text-white/80 whitespace-nowrap">{fmtMs(g[k].wall_ms)} · {g[k].local_calls} local</span></div>
+                    <div className="flex items-center gap-1.5"><div className="h-1.5 rounded-full" style={{ width: `${Math.max(2, 100 * net(g[k]) / maxT)}%`, background: c }} /><span className="num text-white/80 whitespace-nowrap">{fmtMs(net(g[k]))} · {g[k].local_calls} local</span></div>
                     {g[k].frontier_tokens > 0 && <div className="flex items-center gap-1.5"><div className="h-1.5 rounded-full opacity-60" style={{ width: `${Math.max(2, 100 * g[k].frontier_tokens / maxF)}%`, background: c }} /><span className="num text-white/60 whitespace-nowrap">{fmtNum(g[k].frontier_tokens)} frontier tok</span></div>}
                   </div>
                 </div>

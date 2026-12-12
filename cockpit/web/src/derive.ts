@@ -220,7 +220,7 @@ export function derive(events: Ev[], now?: number): FlightView {
         break
       case 'error': v.error = e.text; say('⚠️', e.text, 'error'); break
       case 'mission_end': {
-        v.metrics = e; v.phase = 'landed'; v.route = v.route || e.route
+        v.metrics = e.api_wait_ms != null ? e : { ...e, api_wait_ms: events.filter((x: any) => x.type === 'captain_wait' && (x.t ?? 0) <= (e.t ?? 0)).reduce((a: number, x: any) => a + (x.seconds || 0) * 1000, 0) }; v.phase = 'landed'; v.route = v.route || e.route
         for (const s of v.segs) if (s.t1 == null) s.t1 = t
         const secs = (e.wall_ms / 1000).toFixed(1)
         if (e.status === 'done') {

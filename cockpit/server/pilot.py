@@ -67,6 +67,7 @@ class Captain:
         self.p, self.model = p, p["model"]
         self.http = httpx.AsyncClient(timeout=180, headers={"Authorization": f"Bearer {key}"})
         self.calls = self.prompt_tokens = self.completion_tokens = 0
+        self.wait_ms = 0.0
 
     async def __call__(self, messages, tools) -> tuple[dict, dict]:
         body = {"model": self.model, "messages": messages, "tools": tools, **self.p.get("extra", {})}
@@ -95,6 +96,7 @@ class Captain:
                     raise RuntimeError(f"{self.p['label']} has used up its free daily quota. "
                                        "Pick another captain in the top bar, or fly JEV direct (no frontier model needed).")
                 BUS.emit("captain_wait", why=f"provider answered {r.status_code}", detail=detail, seconds=wait)
+                self.wait_ms += wait * 1000
                 await asyncio.sleep(wait)
                 continue
             if r.status_code != 200:
@@ -247,7 +249,8 @@ class Cockpit:
             BUS.emit("skill_change", **c)
         BUS.emit("skills", skills=self.skills.view())
         metrics = {"status": result.get("status"), "route": result.get("route"), "reason": result.get("reason", ""),
-                   "wall_ms": round((time.perf_counter() - t0) * 1000), "human_ms": round(self._human_ms), "local_calls": self.local_calls - calls0,
+                   "wall_ms": round((time.perf_counter() - t0) * 1000), "human_ms": round(self._human_ms),
+                   "api_wait_ms": round(captain.wait_ms) if captain else 0, "local_calls": self.local_calls - calls0,
                    "local_prompt_tokens": self.local_tokens[0] - tok0[0], "local_output_tokens": self.local_tokens[1] - tok0[1],
                    "mcp_calls": self._mcp_stats["calls"], "mcp_chars": self._mcp_stats["chars"],
                    "frontier_calls": captain.calls if captain else 0,
@@ -368,7 +371,7 @@ class Cockpit:
             return
         g = self.ghosts()
         g.setdefault(meta["mission"], {})[meta["mode"] + ("_" + metrics.get("route", "") if meta["mode"] == "direct" else "")] = {
-            **{k: metrics[k] for k in ("wall_ms", "local_calls", "frontier_tokens", "frontier_calls", "frontier_usd", "mcp_calls", "mcp_chars")},
+            **{k: metrics.get(k, 0) for k in ("wall_ms", "api_wait_ms", "human_ms", "local_calls", "frontier_tokens", "frontier_calls", "frontier_usd", "mcp_calls", "mcp_chars")},
             "provider": meta.get("provider") if meta["mode"] != "direct" else None}
         self.ghosts_file.write_text(json.dumps(g, indent=1))
 

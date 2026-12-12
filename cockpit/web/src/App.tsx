@@ -9,6 +9,7 @@ import { Drawer, Inspector } from './components/Drawers'
 import { GuardModal, ReplayBar, Toasts } from './components/Overlays'
 import { TourBar, TourController, startTour } from './components/Tour'
 import { connect, startClock, useS } from './store'
+import Intro from './components/Intro'
 
 export default function App() {
   useEffect(() => {
@@ -49,6 +50,7 @@ export default function App() {
       <Inspector />
       <GuardModal />
       <Toasts />
+      <Intro />
     </div>
   )
 }

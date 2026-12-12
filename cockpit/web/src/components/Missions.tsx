@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Sparkles, Shield } from 'lucide-react'
-import { runMission, useS } from '../store'
+import { openReplay, runMission, useS } from '../store'
 import { Btn, Panel } from '../ui'
 
 export function skillTemplate(tpl: string) {
@@ -15,7 +15,7 @@ export function knownPaths(skills: any[], app: any, tpl: string) {
 }
 
 export default function Missions() {
-  const { missions, app, mission, values, set, skills, busy, conn, guardOn, mode } = useS()
+  const { missions, app, mission, values, set, skills, busy, conn, guardOn, mode, flights } = useS()
   const [free, setFree] = useState('')
   const [tab, setTab] = useState<'presets' | 'free'>('presets')
   if (!missions) return <Panel title="Missions"><div className="p-4 text-dim text-sm">Loading…</div></Panel>
@@ -28,7 +28,8 @@ export default function Missions() {
   const offline = conn !== 'live'
 
   const setVal = (i: number, v: string) => set(s => ({ values: { ...s.values, [M.id]: vals.map((x, j) => j === i ? v : x) } }))
-  const go = () => runMission({ mission: M.id, values: vals, guard })
+  const recorded = offline ? flights.find((f: any) => f.curated && f.mission === M.id) : null
+  const go = () => recorded ? openReplay(recorded) : runMission({ mission: M.id, values: vals, guard })
 
   return (
     <Panel title={<>🎯 Missions</>} lens="Practical utility: real chores (forms, messages, admin tables, shopping), not puzzles"
@@ -95,10 +96,11 @@ export default function Missions() {
                 {known ? <span className="text-amber-300">⚡ Autopilot expected</span> : <span className="text-cyan-300">🧠 Co-pilot will plan</span>}
               </div>
             </div>
-            <Btn kind={known && mode === 'direct' ? 'auto' : 'primary'} onClick={go} disabled={busy || offline} className="w-full mt-2.5 py-2 text-[13.5px]"
-              title={offline ? 'Live cockpit not connected: this is the recorded version' : ''}>
-              <Play size={14} fill="currentColor" /> {busy ? 'Flying…' : offline ? 'Live cockpit offline' : 'Fly this mission'}
+            <Btn kind={known && mode === 'direct' ? 'auto' : 'primary'} onClick={go} disabled={busy || (offline && !recorded)} className="w-full mt-2.5 py-2 text-[13.5px]"
+              title={offline ? 'The live cockpit needs the local GPU: this replays a recording of a real run' : ''}>
+              <Play size={14} fill="currentColor" /> {busy ? 'Flying…' : offline ? (recorded ? `Replay a recorded flight (“${(recorded.values || []).join('”, “')}”)` : 'Not recorded yet') : 'Fly this mission'}
             </Btn>
+            {offline && <div className="text-[10.5px] text-dim mt-1.5 text-center">Recorded version: values are fixed to what was flown.</div>}
           </motion.div>
         </>
       ) : (

@@ -77,7 +77,7 @@ async def health() -> dict:
     except httpx.HTTPError:
         pass
     return {"copilot": ok, "copilot_url": LLAMA,
-            "providers": {k: {"label": p["label"], "model": p["model"], "ready": bool(os.environ.get(p["env"]))}
+            "providers": {k: {"label": p["label"], "model": p["model"], "ready": (not p["env"]) or bool(os.environ.get(p["env"]))}
                           for k, p in PROVIDERS.items()},
             "engine": str(JEV_ROOT), "turbulence": TURB["kind"]}
 
@@ -119,7 +119,7 @@ async def api_run(req: Request):
         raise HTTPException(409, "a mission is already flying")
     if body.get("mode") in ("captain", "baseline"):
         p = PROVIDERS.get(body.get("provider", "groq"))
-        if not p or not os.environ.get(p["env"]):
+        if not p or (p["env"] and not os.environ.get(p["env"])):
             raise HTTPException(400, f"the captain needs {p['env'] if p else 'a provider'} on the cockpit server")
 
     async def go():

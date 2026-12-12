@@ -3,7 +3,7 @@ import type { Ev } from './derive'
 
 export type Mode = 'direct' | 'captain' | 'baseline'
 export type Frame = { jpeg: string; w: number; h: number; t?: number }
-export type FlightIndexItem = { id: string; title: string; task: string; mode: Mode; app?: string; status: string; route: string; ms: number; local_calls: number; frontier_tokens?: number; recorded: string; tour_step?: number; curated?: boolean; dir?: string }
+export type FlightIndexItem = { id: string; title: string; task: string; mode: Mode; app?: string; status: string; route: string; ms: number; local_calls: number; frontier_tokens?: number; recorded: string; tour_step?: number; curated?: boolean; dir?: string; mission?: string; values?: string[] }
 
 type Replay = { id: string; meta: FlightIndexItem; events: Ev[]; frames: Frame[]; duration: number; cursor: number; playing: boolean; speed: number }
 type Tour = { active: boolean; step: number; waiting: boolean; countdown: number | null; paused: boolean; startedAt?: number }
@@ -97,6 +97,13 @@ function onEvent(ev: Ev) {
   switch (ev.type) {
     case 'hello':
       S.set({ conn: 'live', missions: ev.missions, skills: ev.skills, ghosts: ev.ghosts, health: ev.health, busy: ev.busy })
+      {
+        const pv = ev.health?.providers || {}
+        if (!pv[S.provider]?.ready) {
+          const first = ['groq', 'gemini', 'local'].find(k => pv[k]?.ready)
+          if (first) S.set({ provider: first })
+        }
+      }
       refreshFlights()
       return
     case 'frame':

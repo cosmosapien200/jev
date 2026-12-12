@@ -24,6 +24,10 @@ PROVIDERS = {
     "gemini": {"base": "https://generativelanguage.googleapis.com/v1beta/openai", "env": "GEMINI_API_KEY",
                "model": os.environ.get("COCKPIT_GEMINI_MODEL", "gemini-3.8-flash"), "label": "Gemini Flash",
                "usd_in": 0.30, "usd_out": 2.50},
+    # no key needed: the same llama-server, used as a stand-in captain (plumbing tests, offline demos)
+    "local": {"base": os.environ.get("COCKPIT_LLAMA_URL", "http://127.0.0.1:8190").rstrip("/") + "/v1", "env": None,
+              "model": "jev", "label": "Local Qwen3.5-4B (no API)", "usd_in": 0.0, "usd_out": 0.0,
+              "extra": {"chat_template_kwargs": {"enable_thinking": False}}},
 }
 
 CAPTAIN_SYSTEM = """You are a browser agent. You control a real web browser through the tools you are given.
@@ -52,7 +56,7 @@ class Captain:
 
     def __init__(self, provider: str):
         p = PROVIDERS[provider]
-        key = os.environ.get(p["env"])
+        key = os.environ.get(p["env"]) if p["env"] else "none"
         if not key:
             raise RuntimeError(f"no {p['env']} set for the cockpit server")
         self.p, self.model = p, p["model"]
@@ -60,7 +64,7 @@ class Captain:
         self.calls = self.prompt_tokens = self.completion_tokens = 0
 
     async def __call__(self, messages, tools) -> tuple[dict, dict]:
-        body = {"model": self.model, "messages": messages, "tools": tools}
+        body = {"model": self.model, "messages": messages, "tools": tools, **self.p.get("extra", {})}
         for attempt in range(6):
             t0 = time.perf_counter()
             try:

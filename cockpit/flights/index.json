@@ -1,5 +1,33 @@
 [
  {
+  "id": "20261213-004810-change-a-user-s-role",
+  "mode": "baseline",
+  "title": "Change a user's role",
+  "task": "Change the role of \"Eve Moss\" to \"Editor\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "manual",
+  "ms": 8325,
+  "local_calls": 0,
+  "frontier_tokens": 15100,
+  "recorded": "2026-12-13 00:48"
+ },
+ {
+  "id": "20261213-004800-change-a-user-s-role",
+  "mode": "captain",
+  "title": "Change a user's role",
+  "task": "Change the role of \"Dan Wu\" to \"Admin\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "copilot",
+  "ms": 6629,
+  "local_calls": 1,
+  "frontier_tokens": 7817,
+  "recorded": "2026-12-13 00:48"
+ },
+ {
   "id": "20261213-004532-delete-a-user-guarded",
   "mode": "direct",
   "title": "Delete a user (guarded)",

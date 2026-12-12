@@ -24,6 +24,11 @@ PROVIDERS = {
     "gemini": {"base": "https://generativelanguage.googleapis.com/v1beta/openai", "env": "GEMINI_API_KEY",
                "model": os.environ.get("COCKPIT_GEMINI_MODEL", "gemini-3.8-flash"), "label": "Gemini Flash",
                "usd_in": 0.30, "usd_out": 2.50},
+    # free-tier fallbacks: each model has its own daily quota on the same keys
+    "groq20": {"base": "https://api.groq.com/openai/v1", "env": "GROQ_API_KEY", "model": "openai/gpt-oss-20b",
+               "label": "gpt-oss-20b (Groq)", "usd_in": 0.075, "usd_out": 0.30},
+    "gemma": {"base": "https://generativelanguage.googleapis.com/v1beta/openai", "env": "GEMINI_API_KEY",
+              "model": "gemma-4-31b-it", "label": "Gemma 4 31B (Google AI)", "usd_in": 0.0, "usd_out": 0.0},
     # no key needed: the same llama-server, used as a stand-in captain (plumbing tests, offline demos)
     "local": {"base": os.environ.get("COCKPIT_LLAMA_URL", "http://127.0.0.1:8190").rstrip("/") + "/v1", "env": None,
               "model": "jev", "label": "Local Qwen3.5-4B (no API)", "usd_in": 0.0, "usd_out": 0.0,
@@ -78,7 +83,18 @@ class Captain:
                 ra = r.headers.get("retry-after")
                 if ra and ra.replace(".", "").isdigit():
                     wait = min(30, float(ra) + 0.5)
-                BUS.emit("captain_wait", why=f"provider answered {r.status_code}", seconds=wait)
+                try:
+                    j = r.json()
+                    j = j[0] if isinstance(j, list) and j else j
+                    detail = str((j.get("error") or {}).get("message", "") if isinstance(j, dict) else j)[:240]
+                except (ValueError, AttributeError):
+                    detail = r.text[:240]
+                self.last_error = f"{r.status_code}: {detail}"
+                low = (detail + r.text[:2000]).lower()
+                if r.status_code == 429 and ("per day" in low or "perday" in low or "tokens per day" in low):
+                    raise RuntimeError(f"{self.p['label']} has used up its free daily quota. "
+                                       "Pick another captain in the top bar, or fly JEV direct (no frontier model needed).")
+                BUS.emit("captain_wait", why=f"provider answered {r.status_code}", detail=detail, seconds=wait)
                 await asyncio.sleep(wait)
                 continue
             if r.status_code != 200:
@@ -91,7 +107,7 @@ class Captain:
             return d["choices"][0]["message"], {"prompt_tokens": us.get("prompt_tokens", 0),
                                                 "completion_tokens": us.get("completion_tokens", 0),
                                                 "ms": round((time.perf_counter() - t0) * 1000)}
-        raise RuntimeError("the frontier provider kept rate-limiting; try again in a minute")
+        raise RuntimeError(f"the frontier provider kept refusing ({getattr(self, 'last_error', '')[:160]}); try again in a minute")
 
     def usd(self) -> float:
         return (self.prompt_tokens * self.p["usd_in"] + self.completion_tokens * self.p["usd_out"]) / 1e6

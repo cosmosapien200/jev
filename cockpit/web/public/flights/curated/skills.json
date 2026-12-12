@@ -51,7 +51,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    },
    {
     "steps": [
@@ -83,7 +83,7 @@
     "wins": 1,
     "fails": 1,
     "branch_at": 0,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -115,7 +115,7 @@
     "wins": 0,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -155,7 +155,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -192,10 +192,10 @@
       "optional": false
      }
     ],
-    "wins": 2,
+    "wins": 3,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -283,7 +283,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -293,6 +293,62 @@
   "app": "shop",
   "template": "search for {0}, open the product, and add {1} of them in color {2} to the cart",
   "paths": [
+   {
+    "steps": [
+     {
+      "op": "fill",
+      "role": "searchbox",
+      "name": "Search products",
+      "ctx": "",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "searchbox",
+      "name": "Search products",
+      "ctx": "",
+      "value": "Enter",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "link",
+      "name": "View details",
+      "ctx": "in: Orbit Webcam 1080p",
+      "value": "View details",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Quantity",
+      "ctx": "in: Orbit Webcam 1080p",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Color",
+      "ctx": "in: Orbit Webcam 1080p",
+      "value": "{{1}}",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Add to cart",
+      "ctx": "in: Orbit Webcam 1080p",
+      "value": "Add to cart",
+      "optional": false
+     }
+    ],
+    "wins": 0,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797105044.5952446
+   },
    {
     "steps": [
      {
@@ -345,9 +401,9 @@
      }
     ],
     "wins": 1,
-    "fails": 0,
-    "branch_at": null,
-    "learned": 1797103590.466891
+    "fails": 1,
+    "branch_at": 4,
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -403,7 +459,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -467,7 +523,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -555,7 +611,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  },
@@ -579,7 +635,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797103590.466891
+    "learned": 1797105044.5952446
    }
   ]
  }

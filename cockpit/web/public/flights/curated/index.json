@@ -99,6 +99,148 @@
   ]
  },
  {
+  "id": "20261213-012003-search-and-add-to-cart",
+  "mode": "captain",
+  "title": "Search and add to cart",
+  "task": "Search for \"webcam\", open the product, and add \"2\" of them in color \"Black\" to the cart",
+  "app": "shop",
+  "site": "http://127.0.0.1:8777/sites/shop/index.html",
+  "status": "done",
+  "route": "autopilot\u2192copilot",
+  "ms": 26315,
+  "local_calls": 1,
+  "frontier_tokens": 5913,
+  "recorded": "2026-12-13 01:20",
+  "tour_step": null,
+  "mission": "shop_buy",
+  "values": [
+   "webcam",
+   "2",
+   "Black"
+  ]
+ },
+ {
+  "id": "20261213-011802-search-and-add-to-cart",
+  "mode": "baseline",
+  "title": "Search and add to cart",
+  "task": "Search for \"webcam\", open the product, and add \"2\" of them in color \"Black\" to the cart",
+  "app": "shop",
+  "site": "http://127.0.0.1:8777/sites/shop/index.html",
+  "status": "done",
+  "route": "manual",
+  "ms": 120432,
+  "local_calls": 0,
+  "frontier_tokens": 17627,
+  "recorded": "2026-12-13 01:20",
+  "tour_step": null,
+  "mission": "shop_buy",
+  "values": [
+   "webcam",
+   "2",
+   "Black"
+  ]
+ },
+ {
+  "id": "20261213-011651-message-someone-not-in-the-list",
+  "mode": "captain",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Call me back\" to \"Hugo Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "direct",
+  "ms": 68620,
+  "local_calls": 0,
+  "frontier_tokens": 9519,
+  "recorded": "2026-12-13 01:18",
+  "tour_step": null,
+  "mission": "msg_search",
+  "values": [
+   "Call me back",
+   "Hugo Kumar"
+  ]
+ },
+ {
+  "id": "20261213-011532-message-someone-not-in-the-list",
+  "mode": "baseline",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Call me back\" to \"Hugo Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "manual",
+  "ms": 77752,
+  "local_calls": 0,
+  "frontier_tokens": 10546,
+  "recorded": "2026-12-13 01:16",
+  "tour_step": null,
+  "mission": "msg_search",
+  "values": [
+   "Call me back",
+   "Hugo Kumar"
+  ]
+ },
+ {
+  "id": "20261213-011448-change-a-user-s-role",
+  "mode": "captain",
+  "title": "Change a user's role",
+  "task": "Change the role of \"Eve Moss\" to \"Admin\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "direct",
+  "ms": 42601,
+  "local_calls": 0,
+  "frontier_tokens": 5680,
+  "recorded": "2026-12-13 01:15",
+  "tour_step": null,
+  "mission": "user_role",
+  "values": [
+   "Eve Moss",
+   "Admin"
+  ]
+ },
+ {
+  "id": "20261213-011423-change-a-user-s-role",
+  "mode": "baseline",
+  "title": "Change a user's role",
+  "task": "Change the role of \"Eve Moss\" to \"Admin\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "manual",
+  "ms": 23376,
+  "local_calls": 0,
+  "frontier_tokens": 6152,
+  "recorded": "2026-12-13 01:14",
+  "tour_step": null,
+  "mission": "user_role",
+  "values": [
+   "Eve Moss",
+   "Admin"
+  ]
+ },
+ {
+  "id": "20261213-010242-message-someone-not-in-the-list",
+  "mode": "baseline",
+  "title": "Message someone not in the list",
+  "task": "Send the message \"Call me back\" to \"Hugo Kumar\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "fail",
+  "route": "none",
+  "ms": 274343,
+  "local_calls": 0,
+  "frontier_tokens": 906,
+  "recorded": "2026-12-13 01:07",
+  "tour_step": null,
+  "mission": "msg_search",
+  "values": [
+   "Call me back",
+   "Hugo Kumar"
+  ]
+ },
+ {
   "id": "20261213-005355-open-an-article",
   "mode": "direct",
   "title": "Open an article",

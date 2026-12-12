@@ -102,7 +102,7 @@ function onEvent(ev: Ev) {
       {
         const pv = ev.health?.providers || {}
         if (!pv[S.provider]?.ready) {
-          const first = ['groq', 'gemini', 'local'].find(k => pv[k]?.ready)
+          const first = ['groq', 'gemini', 'groq20', 'gemma', 'local'].find(k => pv[k]?.ready)
           if (first) S.set({ provider: first })
         }
       }

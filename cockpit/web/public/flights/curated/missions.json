@@ -173,14 +173,16 @@
       [],
       [
        "India",
-       "Japan",
        "Germany",
-       "United States"
+       "United States",
+       "Japan",
+       "Brazil"
       ],
       [
-       "1-10",
+       "2-10",
        "11-50",
-       "51-200"
+       "51-200",
+       "200+"
       ]
      ]
     }
@@ -199,7 +201,7 @@
      "tpl": "Search for \"{0}\", open the product, and add \"{1}\" of them in color \"{2}\" to the cart",
      "values": [
       "earbuds",
-      "2",
+      "3",
       "White"
      ],
      "expect": {
@@ -207,16 +209,20 @@
      },
      "suggest": [
       [
-       "earbuds"
+       "earbuds",
+       "mouse",
+       "keyboard",
+       "webcam",
+       "headphones"
       ],
       [
        "1",
-       "2",
        "3"
       ],
       [
+       "Black",
        "White",
-       "Black"
+       "Blue"
       ]
      ]
     }
@@ -242,8 +248,8 @@
      "suggest": [
       [
        "Monday",
-       "Wednesday",
-       "Friday"
+       "Friday",
+       "Sunday"
       ]
      ]
     }
@@ -270,15 +276,20 @@
      },
      "suggest": [
       [
-       "Bengaluru"
+       "Bengaluru",
+       "Delhi",
+       "Mumbai",
+       "Chennai"
       ],
       [
-       "Tokyo"
+       "Tokyo",
+       "Singapore",
+       "Frankfurt"
       ],
       [
-       "1",
        "2",
-       "3"
+       "3",
+       "4"
       ]
      ]
     }
@@ -307,8 +318,10 @@
      "suggest": [
       [],
       [
+       "Travel",
        "Meals",
-       "Travel"
+       "Software",
+       "Hardware"
       ],
       [],
       []

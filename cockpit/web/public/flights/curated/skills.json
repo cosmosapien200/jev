@@ -51,7 +51,7 @@
     "wins": 1,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797102976.3646574
+    "learned": 1797103506.190932
    },
    {
     "steps": [
@@ -83,7 +83,7 @@
     "wins": 1,
     "fails": 1,
     "branch_at": 0,
-    "learned": 1797102976.3646574
+    "learned": 1797103506.190932
    }
   ]
  },
@@ -115,7 +115,471 @@
     "wins": 0,
     "fails": 0,
     "branch_at": null,
-    "learned": 1797102976.3646574
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/chat.html::send the message {0} to {1}",
+  "page": "127.0.0.1:8777/sites/chat.html",
+  "app": "chat",
+  "template": "send the message {0} to {1}",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "click",
+      "role": "button",
+      "name": "{1}",
+      "ctx": "",
+      "value": "",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Write a message",
+      "ctx": "{1}",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "button",
+      "name": "Send message",
+      "ctx": "{1}",
+      "value": "Enter",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/users.html::change the role of {0} to {1}",
+  "page": "127.0.0.1:8777/sites/users.html",
+  "app": "users",
+  "template": "change the role of {0} to {1}",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Edit",
+      "ctx": "{0}",
+      "value": "",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Role",
+      "ctx": "{0}",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "button",
+      "name": "Edit",
+      "ctx": "{0}",
+      "value": "Enter",
+      "optional": false
+     }
+    ],
+    "wins": 2,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/signup.html::create an account for first name {0}, last name {1}, email {2}, country {3}, team size {4}, on the pro plan, and do not subscribe to product news",
+  "page": "127.0.0.1:8777/sites/signup.html",
+  "app": "signup",
+  "template": "create an account for first name {0}, last name {1}, email {2}, country {3}, team size {4}, on the pro plan, and do not subscribe to product news",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "First name",
+      "ctx": "in: Create your account",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Last name",
+      "ctx": "in: Create your account",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Work email",
+      "ctx": "in: Create your account",
+      "value": "{2}",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Country",
+      "ctx": "in: Create your account",
+      "value": "{3}",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Team size",
+      "ctx": "in: Create your account",
+      "value": "{4}",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "radio",
+      "name": "Pro",
+      "ctx": "in: Create your account; group: Plan",
+      "value": "Pro",
+      "optional": false
+     },
+     {
+      "op": "uncheck",
+      "role": "checkbox",
+      "name": "Send me product news",
+      "ctx": "in: Create your account",
+      "value": "Send me product news",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "checkbox",
+      "name": "I agree to the Terms of Service",
+      "ctx": "in: Create your account",
+      "value": "I agree to the Terms of Service",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Create account",
+      "ctx": "in: Create your account",
+      "value": "Create account",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/shop::search for {0}, open the product, and add {1} of them in color {2} to the cart",
+  "page": "127.0.0.1:8777/sites/shop",
+  "app": "shop",
+  "template": "search for {0}, open the product, and add {1} of them in color {2} to the cart",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "fill",
+      "role": "searchbox",
+      "name": "Search products",
+      "ctx": "",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "press",
+      "role": "searchbox",
+      "name": "Search products",
+      "ctx": "",
+      "value": "Enter",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "link",
+      "name": "View details",
+      "ctx": "in: Pulse Earbuds",
+      "value": "View details",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Quantity",
+      "ctx": "in: Pulse Earbuds",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Color",
+      "ctx": "in: Pulse Earbuds",
+      "value": "{2}",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Add to cart",
+      "ctx": "in: Pulse Earbuds",
+      "value": "Add to cart",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/settings.html::turn off email notifications, turn on push notifications, set the digest day to {0}, then save",
+  "page": "127.0.0.1:8777/sites/settings.html",
+  "app": "settings",
+  "template": "turn off email notifications, turn on push notifications, set the digest day to {0}, then save",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "click",
+      "role": "tab",
+      "name": "Notifications",
+      "ctx": "",
+      "value": "Notifications",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Digest day",
+      "ctx": "in: Email notifications Push notifications W",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "uncheck",
+      "role": "switch",
+      "name": "Email notifications",
+      "ctx": "in: Email notifications Push notifications W",
+      "value": "uncheck",
+      "optional": false
+     },
+     {
+      "op": "check",
+      "role": "switch",
+      "name": "Push notifications",
+      "ctx": "in: Email notifications Push notifications W",
+      "value": "check",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Save changes",
+      "ctx": "in: Email notifications Push notifications W",
+      "value": "Save changes",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/flights.html::search flights from {0} to {1} for {2} passengers, nonstop only",
+  "page": "127.0.0.1:8777/sites/flights.html",
+  "app": "flights",
+  "template": "search flights from {0} to {1} for {2} passengers, nonstop only",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "From",
+      "ctx": "in: Find flights",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "To",
+      "ctx": "in: Find flights",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Departure date",
+      "ctx": "in: Find flights",
+      "value": "{2}0{2}3-10-01",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "spinbutton",
+      "name": "Passengers",
+      "ctx": "in: Find flights",
+      "value": "{2}",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "checkbox",
+      "name": "Nonstop only",
+      "ctx": "in: Find flights",
+      "value": "Nonstop only",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Search flights",
+      "ctx": "in: Find flights",
+      "value": "Search flights",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/wizard.html::file an expense claim of {0} for {1} with description {2} and project code {3}, certify it and submit",
+  "page": "127.0.0.1:8777/sites/wizard.html",
+  "app": "wizard",
+  "template": "file an expense claim of {0} for {1} with description {2} and project code {3}, certify it and submit",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Category",
+      "ctx": "in: New expense claim",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "spinbutton",
+      "name": "Amount (\u20b9)",
+      "ctx": "in: New expense claim",
+      "value": "{0}",
+      "optional": false
+     },
+     {
+      "op": "select",
+      "role": "combobox",
+      "name": "Category",
+      "ctx": "in: New expense claim",
+      "value": "{1}",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Next",
+      "ctx": "in: New expense claim",
+      "value": "Next",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Description",
+      "ctx": "in: New expense claim",
+      "value": "{2}",
+      "optional": false
+     },
+     {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Project code",
+      "ctx": "in: New expense claim",
+      "value": "{3}",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Next",
+      "ctx": "in: New expense claim",
+      "value": "Next",
+      "optional": false
+     },
+     {
+      "op": "check",
+      "role": "checkbox",
+      "name": "I certify this expense is accurate",
+      "ctx": "in: New expense claim",
+      "value": "I certify this expense is accurate",
+      "optional": false
+     },
+     {
+      "op": "click",
+      "role": "button",
+      "name": "Submit claim",
+      "ctx": "in: New expense claim",
+      "value": "Submit claim",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
+   }
+  ]
+ },
+ {
+  "key": "127.0.0.1:8777/sites/news.html::open the article about {0}",
+  "page": "127.0.0.1:8777/sites/news.html",
+  "app": "news",
+  "template": "open the article about {0}",
+  "paths": [
+   {
+    "steps": [
+     {
+      "op": "click",
+      "role": "link",
+      "name": "Quantum batteries charge faster than expected, researchers say",
+      "ctx": "in: Quantum batteries charge faster than exp",
+      "value": "Quantum batteries charge faster than expected, researchers say",
+      "optional": false
+     }
+    ],
+    "wins": 1,
+    "fails": 0,
+    "branch_at": null,
+    "learned": 1797103506.190932
    }
   ]
  }

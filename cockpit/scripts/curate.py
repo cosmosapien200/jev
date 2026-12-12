@@ -82,7 +82,9 @@ def pick(index: list[dict], missions: dict, ids: list[str]) -> list[tuple[str, i
     for f in index:
         s = starts.get(f["id"], {})
         key = (s.get("mission"), s.get("mode"), f.get("route"))
-        if f["id"] in seen or f.get("status") != "done" or key in by_mission or s.get("tour_step") is not None:
+        # a failed run without JEV is part of the comparison: keep it
+        ok = f.get("status") == "done" or s.get("mode") == "baseline"
+        if f["id"] in seen or not ok or key in by_mission or s.get("tour_step") is not None:
             continue
         by_mission.add(key)
         chosen.append((f["id"], None))

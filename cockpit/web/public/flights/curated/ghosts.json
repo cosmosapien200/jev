@@ -1,7 +1,7 @@
 {
  "msg_listed": {
   "direct_copilot": {
-   "wall_ms": 3747,
+   "wall_ms": 3753,
    "local_calls": 2,
    "frontier_tokens": 0,
    "frontier_calls": 0,
@@ -10,7 +10,7 @@
    "mcp_chars": 1046
   },
   "direct_autopilot": {
-   "wall_ms": 867,
+   "wall_ms": 871,
    "local_calls": 0,
    "frontier_tokens": 0,
    "frontier_calls": 0,
@@ -20,8 +20,8 @@
   }
  },
  "msg_search": {
-  "direct_copilot": {
-   "wall_ms": 7237,
+  "direct_autopilot\u2192copilot": {
+   "wall_ms": 7012,
    "local_calls": 4,
    "frontier_tokens": 0,
    "frontier_calls": 0,
@@ -30,33 +30,193 @@
    "mcp_chars": 1699
   },
   "direct_autopilot": {
-   "wall_ms": 1173,
+   "wall_ms": 1175,
    "local_calls": 0,
    "frontier_tokens": 0,
    "frontier_calls": 0,
    "frontier_usd": 0,
    "mcp_calls": 2,
    "mcp_chars": 1552
-  },
-  "direct_autopilot\u2192copilot": {
-   "wall_ms": 6933,
-   "local_calls": 4,
-   "frontier_tokens": 0,
-   "frontier_calls": 0,
-   "frontier_usd": 0,
-   "mcp_calls": 2,
-   "mcp_chars": 1699
   }
  },
  "user_delete": {
   "direct_copilot": {
-   "wall_ms": 20404,
+   "wall_ms": 6398,
    "local_calls": 3,
    "frontier_tokens": 0,
    "frontier_calls": 0,
    "frontier_usd": 0,
    "mcp_calls": 3,
    "mcp_chars": 5185
+  }
+ },
+ "chat_send": {
+  "direct_copilot": {
+   "wall_ms": 3660,
+   "local_calls": 2,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1063
+  },
+  "direct_autopilot": {
+   "wall_ms": 826,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1140
+  }
+ },
+ "user_role": {
+  "direct_copilot": {
+   "wall_ms": 2187,
+   "local_calls": 1,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2114
+  },
+  "direct_autopilot": {
+   "wall_ms": 643,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2212
+  },
+  "captain": {
+   "wall_ms": 3395,
+   "local_calls": 0,
+   "frontier_tokens": 7787,
+   "frontier_calls": 3,
+   "frontier_usd": 0.0,
+   "mcp_calls": 2,
+   "mcp_chars": 2143
+  }
+ },
+ "signup_form": {
+  "direct_copilot": {
+   "wall_ms": 4267,
+   "local_calls": 1,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2192
+  },
+  "direct_autopilot": {
+   "wall_ms": 1368,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2392
+  }
+ },
+ "shop_buy": {
+  "direct_copilot": {
+   "wall_ms": 5173,
+   "local_calls": 3,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2184
+  },
+  "direct_autopilot": {
+   "wall_ms": 1300,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2332
+  }
+ },
+ "settings_tabs": {
+  "direct_copilot": {
+   "wall_ms": 5055,
+   "local_calls": 3,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2055
+  },
+  "direct_autopilot": {
+   "wall_ms": 945,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 2009
+  }
+ },
+ "flights_search": {
+  "direct_copilot": {
+   "wall_ms": 4811,
+   "local_calls": 1,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1739
+  },
+  "direct_autopilot": {
+   "wall_ms": 1968,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1886
+  }
+ },
+ "wizard_claim": {
+  "direct_copilot": {
+   "wall_ms": 6267,
+   "local_calls": 3,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1336
+  },
+  "direct_autopilot": {
+   "wall_ms": 1367,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 1532
+  }
+ },
+ "news_open": {
+  "direct_copilot": {
+   "wall_ms": 1555,
+   "local_calls": 1,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 5834
+  },
+  "direct_autopilot": {
+   "wall_ms": 519,
+   "local_calls": 0,
+   "frontier_tokens": 0,
+   "frontier_calls": 0,
+   "frontier_usd": 0,
+   "mcp_calls": 2,
+   "mcp_chars": 5892
   }
  }
 }

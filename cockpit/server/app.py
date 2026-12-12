@@ -252,7 +252,7 @@ async def ui(path: str):
 
 def main():
     import uvicorn
-    uvicorn.run(app, host=os.environ.get("COCKPIT_HOST", "127.0.0.1"), port=PORT, log_level="warning")
+    uvicorn.run(app, host=os.environ.get("COCKPIT_HOST", "127.0.0.1"), port=PORT, log_level="warning", timeout_graceful_shutdown=2)
 
 
 if __name__ == "__main__":

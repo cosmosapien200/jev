@@ -1,0 +1,601 @@
+llama3.2-1b loaded in 1.0s
+  [batch] chat_send: FAIL 26.84s llm=8 ptok=4952 status=fail step budget exhausted
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e5 (button "Carol Diaz") "Carol Diaz": ok
+       click e6 (button "Dan Wu") "Dan Wu": ok
+       click e2 (link "Logout") "Logout": ok
+       click e3 (button "Alice Chen") "Alice Chen": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+       click e1 (link "Profile") "Search": ok
+       click e1 (link "Profile") "Filter": ok
+  [step_compact] chat_send: FAIL 8.76s llm=14 ptok=7492 status=fail step budget exhausted
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+  [batch] signup_form: FAIL 42.60s llm=8 ptok=7214 status=fail step budget exhausted
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e4 (combobox "Country") "Select…|India|Germany|United States|Japan|Brazil": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] signup_form: FAIL 27.23s llm=14 ptok=11462 status=fail step budget exhausted
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+       click e1 (textbox "First name") "Priya": ok
+  [batch] table_delete: FAIL 29.99s llm=8 ptok=6261 status=fail step budget exhausted
+       click e1 (link "Users") "Users": ok
+       click e2 (link "Billing") "Billing": ok
+       click e3 (searchbox "Filter users") "Filter users": ok
+       click e4 (button "Invite user") "Invite user": ok
+       click e5 (combobox "Role") "Role": ok
+       click e6 (button "Edit") "Edit": ok
+       click e7 (button "Delete") "Delete": ok
+       click e8 (combobox "Role") "Role": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e23 (button "Cancel") "Cancel": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       click e1 (link "Users") "Users": ok
+       click e2 (link "Billing") "Billing": ok
+       click e3 (searchbox "Filter users") "Filter users": ok
+       click e4 (button "Invite user") "Invite user": ok
+       click e5 (combobox "Role") "Role": ok
+       click e6 (button "Edit") "Edit": ok
+       click e7 (button "Delete") "Delete": ok
+       click e8 (combobox "Role") "Role": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e25 (button "Cancel") "Cancel": ok
+       click e26 "Yes, delete": FAILED element e26 no longer present
+       click e1 (link "Users") "Users": ok
+       click e2 (link "Billing") "Billing": ok
+       click e3 (searchbox "Filter users") "Filter users": ok
+       click e4 (button "Invite user") "Invite user": ok
+       click e5 (combobox "Role") "Role": ok
+       click e6 (button "Edit") "Edit": ok
+       click e7 (button "Delete") "Delete": ok
+       click e8 (combobox "Role") "Role": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e27 (button "Cancel") "Cancel": ok
+       click e28 "Yes, delete": FAILED element e28 no longer present
+       click e1 (link "Users") "Users": ok
+       click e2 (link "Billing") "Billing": ok
+       click e3 (searchbox "Filter users") "Filter users": ok
+       click e4 (button "Invite user") "Invite user": ok
+       click e5 (combobox "Role") "Role": ok
+       click e6 (button "Edit") "Edit": ok
+       click e7 (button "Delete") "Delete": ok
+       click e8 (combobox "Role") "Role": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e29 (button "Cancel") "Cancel": ok
+       click e30 "Yes, delete": FAILED element e30 no longer present
+  [step_compact] table_delete: FAIL 27.84s llm=14 ptok=13498 status=fail step budget exhausted
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+  [batch] table_role: FAIL 39.50s llm=8 ptok=8037 status=fail step budget exhausted
+       [audit] plan claims done but values ['Dan Wu'] unused; will re-plan after it
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Billing": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] table_role: FAIL 27.65s llm=14 ptok=13568 status=fail step budget exhausted
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+  [batch] shop_multipage: FAIL 16.59s llm=8 ptok=5369 status=fail step budget exhausted
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       [audit] values ['earbuds'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+  [step_compact] shop_multipage: FAIL 8.15s llm=14 ptok=9148 status=fail step budget exhausted
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+  [batch] settings_tabs: FAIL 38.82s llm=8 ptok=5472 status=fail step budget exhausted
+       [audit] plan claims done but values ['Friday'] unused; will re-plan after it
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (tab "General") "General": ok
+       fill e5 (combobox "Time zone") "lokesh": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] settings_tabs: FAIL 28.67s llm=14 ptok=9124 status=fail step budget exhausted
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "Settings": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "Settings": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "Settings": ok
+       click e1 (tab "General") "General": ok
+       click e1 (tab "General") "General": ok
+  [batch] flights_combobox: FAIL 42.71s llm=8 ptok=6904 status=fail step budget exhausted
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       [audit] values ['Bengaluru', 'Tokyo', '2'] not entered yet; commit held back, re-planning
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       [audit] values ['Bengaluru', 'Tokyo', '2'] not entered yet; commit held back, re-planning
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+  [step_compact] flights_combobox: FAIL 53.38s llm=14 ptok=13300 status=fail step budget exhausted
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai
+       click e1 (combobox "From") "combobox 'From'": FAILED no option matching "combobox 'From'" appeared
+  [batch] news_noisy: FAIL 29.72s llm=8 ptok=15243 status=fail step budget exhausted
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "Search articles": ok
+       press e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       click e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+       fill e11 (searchbox "Search articles") "quantum batteries": ok
+       press e11 (searchbox "Search articles") "quantum batteries": ok
+  [step_compact] news_noisy: FAIL 27.27s llm=14 ptok=25991 status=fail step budget exhausted
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+       click e11 (searchbox "Search articles") "Search articles": ok
+  [batch] wizard_multistep: FAIL 39.54s llm=8 ptok=5280 status=fail step budget exhausted
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       select e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] wizard_multistep: FAIL 27.91s llm=14 ptok=8726 status=fail step budget exhausted
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+       click e1 (spinbutton "Amount (₹)") "1850": ok
+  [batch] messenger_listed: FAIL 9.47s llm=8 ptok=4681 status=fail step budget exhausted
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       press e5 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       press e5 (button "Bob Kumar") "Bob Kumar" -> e8: FAILED Locator.press: Unknown key: "Bob Kumar"
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       press e8 (button "Bob Kumar") "Bob Kumar" -> e9: FAILED Locator.press: Unknown key: "Bob Kumar"
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       press e9 "Bob Kumar": FAILED element e9 no longer present
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       press e1 (link "Profile") "Profile": FAILED Locator.press: Unknown key: "Profile"
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       press e1 (link "Profile") "Profile": FAILED Locator.press: Unknown key: "Profile"
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       press e1 (link "Profile") "Profile": FAILED Locator.press: Unknown key: "Profile"
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       press e1 (link "Profile") "Profile": FAILED Locator.press: Unknown key: "Profile"
+  [step_compact] messenger_listed: FAIL 27.45s llm=14 ptok=7926 status=fail step budget exhausted
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+  [batch] messenger_search: FAIL 28.71s llm=8 ptok=5450 status=fail step budget exhausted
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e6 (button "Carol Diaz") "Carol Diaz": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e7 (button "Dan Wu") "Dan Wu": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       [audit] values ['Report attached', 'Priya Nair'] not entered yet; commit held back, re-planning
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       [audit] values ['Report attached', 'Priya Nair'] not entered yet; commit held back, re-planning
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e1 (link "Profile") "Profile": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+  [step_compact] messenger_search: FAIL 27.26s llm=14 ptok=8724 status=fail step budget exhausted
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 0/11 | 31.32 | 29.99 | 8.0 | 6806 | 2711 | 38.2 |
+| step_compact | 0/11 | 26.51 | 27.45 | 14.0 | 11724 | 843 | 184.4 |
+saved results/small_models/llama3.2-1b.json

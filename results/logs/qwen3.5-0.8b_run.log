@@ -1,0 +1,627 @@
+qwen3.5-0.8b loaded in 1.0s
+  [batch] chat_send: FAIL 14.62s llm=8 ptok=4795 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       press e4 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+  [step_compact] chat_send: FAIL 5.05s llm=14 ptok=9080 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+       press e4 (button "Bob Kumar") "Running 10 minutes late": FAILED Locator.press: Unknown key: "Running 10 minutes late"
+  [batch] signup_form: FAIL 36.58s llm=8 ptok=7333 status=fail step budget exhausted
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+       select e5 (combobox "Team size") "11-50": ok
+  [step_compact] signup_form: FAIL 26.47s llm=14 ptok=11884 status=fail step budget exhausted
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e1 (textbox "First name") "Priya": ok
+  [batch] table_delete: FAIL 38.85s llm=8 ptok=8387 status=fail step budget exhausted
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] table_delete: FAIL 47.41s llm=14 ptok=14850 status=fail step budget exhausted
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       select e11 (combobox "Role") "Carol Diaz": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [batch] table_role: OK  3.22s llm=1 ptok=886 status=done expectation met
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+       select e14 (combobox "Role") "Admin": ok
+  [step_compact] table_role: OK  0.49s llm=1 ptok=870 status=done expectation met
+       select e14 (combobox "Role") "Admin": ok
+  [batch] shop_multipage: FAIL 15.98s llm=8 ptok=5488 status=fail step budget exhausted
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+  [step_compact] shop_multipage: FAIL 15.62s llm=14 ptok=10386 status=fail step budget exhausted
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e1 (link "GadgetHub") "GadgetHub": FAILED Locator.press: Unknown key: "GadgetHub"
+       press e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "earbuds": ok
+  [batch] settings_tabs: FAIL 29.79s llm=8 ptok=5675 status=fail step budget exhausted
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "Asia/Kolkata": ok
+       select e5 (combobox "Time zone") "Europe/Berlin": ok
+       select e5 (combobox "Time zone") "America/New_York": ok
+  [step_compact] settings_tabs: FAIL 27.64s llm=14 ptok=9426 status=fail step budget exhausted
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+       select e5 (combobox "Time zone") "UTC": ok
+  [batch] flights_combobox: FAIL 45.92s llm=8 ptok=7115 status=fail step budget exhausted
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       select e1 (combobox "From") "2": FAILED no option matching "2" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA), Frankfurt (FRA), Si
+       select e1 (combobox "From") "Bengaluru": FAILED no option matching "Bengaluru" appeared
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       select e1 (combobox "From") "2": FAILED no option matching "2" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA), Frankfurt (FRA), Si
+       select e1 (combobox "From") "Bengaluru": FAILED no option matching "Bengaluru" appeared
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       select e1 (combobox "From") "2": FAILED no option matching "2" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA), Frankfurt (FRA), Si
+       select e1 (combobox "From") "Bengaluru": FAILED no option matching "Bengaluru" appeared
+       select e1 (combobox "From") "Bengaluru": ok
+       select e2 (combobox "To") "Tokyo": ok
+       select e1 (combobox "From") "2": FAILED no option matching "2" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA), Frankfurt (FRA), Si
+       select e1 (combobox "From") "Bengaluru": FAILED no option matching "Bengaluru" appeared
+  [step_compact] flights_combobox: FAIL 35.37s llm=14 ptok=9318 status=fail step budget exhausted
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Tokyo": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Tokyo": ok
+       select e1 (combobox "From") "Tokyo": ok
+       select e1 (combobox "From") "Tokyo": ok
+       select e1 (combobox "From") "Tokyo": ok
+       select e1 (combobox "From") "Tokyo": ok
+       select e1 (combobox "From") "Bengaluru": ok
+       select e1 (combobox "From") "Tokyo": ok
+  [batch] news_noisy: FAIL 4.62s llm=2 ptok=4099 status=fail planner gave up
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+  [step_compact] news_noisy: FAIL 7.72s llm=14 ptok=33044 status=fail step budget exhausted
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+       press e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": FAILED Loca
+  [batch] wizard_multistep: FAIL 15.43s llm=8 ptok=5441 status=fail step budget exhausted
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       [audit] plan claims done but values ['Meals', 'Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       [audit] plan claims done but values ['Meals', 'Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+       press e1 (spinbutton "Amount (₹)") "1850": ok
+       press e2 (combobox "Category") "Meals": FAILED Locator.press: Unknown key: "Meals"
+  [step_compact] wizard_multistep: FAIL 26.72s llm=14 ptok=9048 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+  [batch] messenger_listed: FAIL 27.53s llm=8 ptok=5305 status=fail step budget exhausted
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       press e5 (button "Bob Kumar") "Enter": ok
+       click e6 (button "Carol Diaz") "Carol Diaz": ok
+       press e6 (button "Carol Diaz") "Enter": ok
+       click e7 (button "Dan Wu") "Dan Wu": ok
+       press e7 (button "Dan Wu") "Enter": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       press e4 (button "Alice Chen") "Enter": ok
+       [audit] values ['On my way'] not entered yet; commit held back, re-planning
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       press e5 (button "Bob Kumar") "Enter": ok
+       click e6 (button "Carol Diaz") "Carol Diaz": ok
+       press e6 (button "Carol Diaz") "Enter": ok
+       click e7 (button "Dan Wu") "Dan Wu": ok
+       press e7 (button "Dan Wu") "Enter": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       press e4 (button "Alice Chen") "Enter": ok
+       click e8 (textbox "Write a message") "Write a message" -> e10: ok
+       press e8 "Enter": FAILED element e8 no longer present
+       [audit] values ['On my way'] not entered yet; commit held back, re-planning
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       press e4 (button "Alice Chen") "Enter": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       press e5 (button "Bob Kumar") "Enter": ok
+       click e6 (button "Carol Diaz") "Carol Diaz": ok
+       press e6 (button "Carol Diaz") "Enter": ok
+       click e7 (button "Dan Wu") "Dan Wu": ok
+       press e7 (button "Dan Wu") "Enter": ok
+       click e12 (textbox "Write a message") "Write a message" -> e14: FAILED Locator.click: Timeout 3000ms exceeded.
+       click e16 (textbox "Write a message") "Write a message": ok
+       press e16 (textbox "Write a message") "Enter": ok
+       click e17 (button "Send message") "Send message": ok
+       press e17 (button "Send message") "Enter": ok
+       click e1 (link "Profile") "Profile": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 (button "Carol Diaz") "Carol Diaz": ok
+       click e7 (button "Dan Wu") "Dan Wu": ok
+       click e16 (textbox "Write a message") "Write a message" -> e18: ok
+       press e16 "Enter": FAILED element e16 no longer present
+       click e1 (link "Profile") "Profile": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       click e6 (button "Carol Diaz") "Carol Diaz": ok
+       click e7 (button "Dan Wu") "Dan Wu": ok
+       click e1 (link "Profile") "Profile": ok
+       click e2 (link "Logout") "Logout": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e22 (textbox "Write a message") "Write a message": ok
+       click e23 (button "Send message") "Send message": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       click e22 (textbox "Write a message") "Write a message": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       click e23 (button "Send message") "Send message": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       click e22 (textbox "Write a message") "Write a message": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       click e23 (button "Send message") "Send message": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+       press e23 (button "Send message") "Enter": ok
+       press e22 (textbox "Write a message") "Enter": ok
+  [step_compact] messenger_listed: FAIL 4.85s llm=14 ptok=8720 status=fail step budget exhausted
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       press e5 (button "Bob Kumar") "Bob Kumar": FAILED Locator.press: Unknown key: "Bob Kumar"
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+       press e5 (button "Bob Kumar") "On my way": FAILED Locator.press: Unknown key: "On my way"
+  [batch] messenger_search: FAIL 35.81s llm=8 ptok=5197 status=fail step budget exhausted
+       [audit] plan claims done but values ['Priya Nair'] unused; will re-plan after it
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+  [step_compact] messenger_search: FAIL 25.59s llm=14 ptok=8678 status=fail step budget exhausted
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       [audit] plan claims done but values ['Priya Nair'] unused; will re-plan after it
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+       press e3 (searchbox "Search contacts") "Report attached": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 1/11 | 24.40 | 27.53 | 6.8 | 5429 | 2904 | 52.5 |
+| step_compact | 1/11 | 20.27 | 25.59 | 12.8 | 11391 | 589 | 109.9 |
+saved results/small_models/qwen3.5-0.8b.json

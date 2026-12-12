@@ -1,0 +1,275 @@
+qwen3-1.7b loaded in 1.0s
+  [batch] chat_send: FAIL 10.07s llm=3 ptok=1637 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Send": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Send": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Send": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Send": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Send": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       click e6 (button "Dan Wu") "Send": ok
+       click e1 (link "Profile") "Send": ok
+       click e3 (button "Alice Chen") "Bob Kumar": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message") "Send message": ok
+  [step_compact] chat_send: OK  1.78s llm=3 ptok=1362 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message"): ok
+  [batch] signup_form: FAIL 3.01s llm=1 ptok=683 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e6 (radio "Free") "Free": ok
+       click e7 (radio "Pro") "Pro": ok
+       check e9 (checkbox "Send me product news") "Send me product news": ok
+       check e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [step_compact] signup_form: FAIL 21.68s llm=14 ptok=11373 status=fail step budget exhausted
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       fill e5 (combobox "Team size") "11-50": ok
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       fill e4 (combobox "Country") "India": ok
+       fill e5 (combobox "Team size") "11-50": ok
+  [batch] table_delete: FAIL 7.46s llm=8 ptok=5169 status=fail step budget exhausted
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e7 (button "Delete") "Delete" -> e25: ok
+       click e7 "Delete": FAILED element e7 no longer present
+       click e26 (button "Cancel") "Cancel": ok
+       click e27 "Yes, delete": FAILED element e27 no longer present
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e25 (button "Delete") "Delete" -> e30: ok
+       click e25 "Yes, delete": FAILED element e25 no longer present
+       click e31 (button "Cancel") "Cancel": ok
+       click e32 "Yes, delete": FAILED element e32 no longer present
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e29 (button "Edit") "Edit" -> e34: ok
+       click e28 "Delete": FAILED element e28 no longer present
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e34 (button "Edit") "Edit" -> e37: ok
+       click e35 "Delete": FAILED element e35 no longer present
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e37 (button "Edit") "Edit" -> e40: ok
+       click e38 "Delete": FAILED element e38 no longer present
+       click e3 (searchbox "Filter users") "Carol Diaz": ok
+       click e39 (combobox "Role") "Edit" -> e42: ok
+       click e39 "Delete": FAILED element e39 no longer present
+  [step_compact] table_delete: OK  1.16s llm=2 ptok=1220 status=done expectation met
+       click e13 (button "Delete") "Delete": ok
+       click e24 (button "Yes, delete") "Yes, delete": ok
+  [batch] table_role: OK  11.11s llm=4 ptok=3436 status=done expectation met
+       click e5 (combobox "Role") "Dan Wu": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       fill e3 (searchbox "Filter users") "Dan Wu": ok
+       select e8 (combobox "Role") "Admin" -> e23: ok
+       click e15 "Edit": FAILED element e15 no longer present
+       click e23 (combobox "Role") "Admin": ok
+       click e1 (link "Users") "Users": ok
+  [step_compact] table_role: FAIL 30.58s llm=14 ptok=13722 status=fail step budget exhausted
+       click e5 (combobox "Role") "Dan Wu": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+       click e15 (button "Edit") "Edit": ok
+  [batch] shop_multipage: FAIL 17.59s llm=8 ptok=5079 status=fail step budget exhausted
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       fill e2 (searchbox "Search products") "White": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search") "Enter": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search") "Enter": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search") "Enter": ok
+       fill e2 (searchbox "Search products") "White": ok
+       click e3 (button "Search") "Search": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search") "Search": ok
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search") "Search": ok
+  [step_compact] shop_multipage: FAIL 4.16s llm=7 ptok=4164 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       click e3 (button "Search"): ok
+       fill e2 (searchbox "Search products") "White": ok
+       click e5 (link "View details") "View details": ok
+       fill e5 (combobox "Quantity") "2": ok
+       fill e2 (searchbox "Search products") "White": ok
+       click e7 (button "Add to cart"): ok
+  [batch] settings_tabs: FAIL 5.08s llm=2 ptok=1039 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       click e1 (tab "General"): ok
+       click e3 (tab "Privacy"): ok
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e1 (tab "General"): ok
+       click e2 (tab "Notifications") "email": ok
+       click e3 (tab "Privacy") "push": ok
+       click e6 (button "Save changes"): ok
+       click e7 (button "Discard"): ok
+       click e3 (tab "Privacy") "push": ok
+       click e8 (checkbox "Public profile"): ok
+       click e9 (checkbox "Share usage analytics") "Friday": ok
+       click e6 (button "Save changes"): ok
+  [step_compact] settings_tabs: FAIL 27.40s llm=14 ptok=9020 status=fail step budget exhausted
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications"): ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+       click e2 (tab "Notifications") "Notifications": ok
+  [batch] flights_combobox: OK  2.68s llm=1 ptok=497 status=done expectation met
+       click e1 (combobox "From") "Bengaluru": ok
+       click e2 (combobox "To") "Tokyo": ok
+       click e3 (textbox "Departure date") "2": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "on": ok
+       click e6 (button "Search flights") "Search flights": ok
+  [step_compact] flights_combobox: OK  10.39s llm=8 ptok=4550 status=done expectation met
+       click e2 (combobox "To") "Tokyo": ok
+       click e2 (combobox "To") "Tokyo": ok
+       click e5 (checkbox "Nonstop only") "2": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       [audit] values ['Bengaluru'] not entered yet; commit held back, re-planning
+       fill e1 (combobox "From") "Bengaluru": ok
+       click e3 (textbox "Departure date") "2023-10-15": ok
+       click e6 (button "Search flights") "Search flights": ok
+  [batch] news_noisy: OK  1.25s llm=1 ptok=1900 status=done expectation met
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+       click e349 (button "Save quantum batteries") "Save quantum batteries": ok
+  [step_compact] news_noisy: OK  0.90s llm=1 ptok=1884 status=done expectation met
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+  [batch] wizard_multistep: FAIL 37.14s llm=8 ptok=5084 status=fail step budget exhausted
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next") "Next": ok
+       fill e2 (combobox "Category") "Team lunch with client": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       fill e4 (textbox "Description") "1850": ok
+       click e7 (button "Next") "Next": ok
+       click e6 (button "Back") "Back": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e9 (button "Back"): ok
+       click e10 (button "Submit claim"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "1850": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       click e6 (button "Back") "Back": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e9 (button "Back"): ok
+       click e10 (button "Submit claim"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "1850": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       click e6 (button "Back") "Back": FAILED Locator.click: Timeout 3000ms exceeded.
+       click e9 (button "Back"): ok
+       click e10 (button "Submit claim"): FAILED Locator.click: Timeout 3000ms exceeded.
+       fill e4 (textbox "Description") "1850": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e6 (button "Back") "Back": ok
+       click e7 (button "Next") "Next": FAILED Locator.click: Timeout 3000ms exceeded.
+  [step_compact] wizard_multistep: FAIL 3.46s llm=7 ptok=3428 status=done expectation met
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next"): ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       click e7 (button "Next") "Next": ok
+       click e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
+       click e10 (button "Submit claim") "Submit claim": ok
+  [batch] messenger_listed: FAIL 2.58s llm=3 ptok=1531 status=done expectation met
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       click e4 (button "Alice Chen") "Send": ok
+       fill e8 (textbox "Write a message") "On my way" -> e10: ok
+       click e9 "Send message": FAILED element e9 no longer present
+       click e10 (textbox "Write a message") "On my way": ok
+       click e11 (button "Send message") "Send message": ok
+  [step_compact] messenger_listed: OK  5.56s llm=7 ptok=3510 status=done expectation met
+       click e5 (button "Bob Kumar") "Bob Kumar": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e5 (button "Bob Kumar"): ok
+       click e5 (button "Bob Kumar"): ok
+       fill e10 (textbox "Write a message") "On my way": ok
+       click e11 (button "Send message") "Send message": ok
+  [batch] messenger_search: FAIL 2.48s llm=3 ptok=1523 status=done expectation met
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 (button "Alice Chen") "Send": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e4 "Send": FAILED element e4 no longer present
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message") "Send message": ok
+  [step_compact] messenger_search: FAIL 23.13s llm=14 ptok=7421 status=fail step budget exhausted
+       [audit] values ['Priya Nair'] not entered yet; commit held back, re-planning
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+       click e3 (searchbox "Search contacts") "Report attached": ok
+       fill e3 (searchbox "Search contacts") "Report attached": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 3/11 | 9.13 | 5.08 | 3.8 | 2507 | 747 | 9.6 |
+| step_compact | 5/11 | 11.83 | 5.56 | 8.3 | 5605 | 489 | 74.7 |
+saved results/small_models/qwen3-1.7b.json

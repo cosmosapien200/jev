@@ -28,6 +28,12 @@ PRESETS = {
     "qwen3.5-4b": [str(OLL / "sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"), *DENSE],
     "gemma4-e4b": [str(JEVM / "gemma-4-E4B-it-Q4_K_M.gguf"), *DENSE],
     "qwen3.5-9b": [str(OLL / "sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"), *DENSE],
+    # small models (0.6-1.7B) for the "can a tiny executor do it?" comparison; 8-bit where downloaded
+    "qwen3-0.6b": [str(JEVM / "Qwen3-0.6B-Q8_0.gguf"), *DENSE],
+    "qwen3.5-0.8b": [str(JEVM / "Qwen3.5-0.8B-Q8_0.gguf"), *DENSE],
+    "gemma3-1b": [str(OLL / "sha256-2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef"), *DENSE],
+    "llama3.2-1b": [str(JEVM / "Llama-3.2-1B-Instruct-Q8_0.gguf"), *DENSE],
+    "qwen3-1.7b": [str(OLL / "sha256-3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6"), *DENSE],
     # 35B MoE, ~3B active: experts in RAM with a GPU expert cache (settings from ~/.models/bench/RESULTS.md)
     "qwen4-35b-a3b": [str(H / ".models/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"),
                       "-ngl", "99", "-fa", "on", "-c", "32768", "-np", "1", "-cmoe",

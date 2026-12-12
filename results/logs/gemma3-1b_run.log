@@ -1,0 +1,382 @@
+gemma3-1b loaded in 1.0s
+  [batch] chat_send: FAIL 13.59s llm=8 ptok=4836 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 "Running 10 minutes late": FAILED element e7 no longer present
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e10 "Running 10 minutes late": FAILED element e10 no longer present
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e13 (textbox "Write a message") "Running 10 minutes late" -> e16: ok
+       fill e16 (textbox "Write a message") "Write a message": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e17 "Send message": FAILED element e17 no longer present
+  [step_compact] chat_send: FAIL 10.48s llm=14 ptok=8030 status=fail step budget exhausted
+       [audit] plan claims done but values ['Running 10 minutes late'] unused; will re-plan after it
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+       click e4 (button "Bob Kumar") "Bob Kumar": ok
+  [batch] signup_form: FAIL 45.70s llm=8 ptok=7504 status=fail step budget exhausted
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya": ok
+       fill e4 (combobox "Country") "priya@example.com": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       fill e1 (textbox "First name") "First name": ok
+       fill e2 (textbox "Last name") "Last name": ok
+       fill e3 (textbox "Work email") "Work email": ok
+       fill e4 (combobox "Country") "Country": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] signup_form: FAIL 11.28s llm=14 ptok=11896 status=fail step budget exhausted
+       [audit] plan claims done but values ['Priya', 'priya@example.com', 'India', '11-50'] unused; will re-plan after it
+       fill e2 (textbox "Last name") "Sharma": ok
+       [audit] plan claims done but values ['Priya', 'priya@example.com', 'India', '11-50'] unused; will re-plan after it
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+  [batch] table_delete: FAIL 9.71s llm=4 ptok=3595 status=fail planner gave up
+       [audit] plan claims done but values ['Carol Diaz'] unused; will re-plan after it
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Viewer": ok
+       click e21 (button "Edit") "Viewer": ok
+       click e22 (button "Delete") "Viewer": ok
+       click e23 (button "Cancel") "Cancel": ok
+       click e24 "Yes, delete": FAILED element e24 no longer present
+       [audit] plan claims done but values ['Carol Diaz'] unused; will re-plan after it
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Role": FAILED Locator.select_option: Timeout 3000ms exceeded.
+  [step_compact] table_delete: FAIL 12.00s llm=14 ptok=14419 status=fail step budget exhausted
+       [audit] plan claims done but values ['Carol Diaz'] unused; will re-plan after it
+       click e2 (link "Billing") "Users": ok
+       [audit] plan claims done but values ['Carol Diaz'] unused; will re-plan after it
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+       click e2 (link "Billing") "Billing": ok
+  [batch] table_role: FAIL 1.33s llm=1 ptok=931 status=done expectation met
+       [audit] plan claims done but values ['Dan Wu'] unused; will re-plan after it
+       click e1 (link "Users") "Users": ok
+       fill e20 (combobox "Role") "Viewer": ok
+       click e1 (link "Users") "Admin": ok
+  [step_compact] table_role: FAIL 12.43s llm=14 ptok=14478 status=fail step budget exhausted
+       [audit] plan claims done but values ['Dan Wu'] unused; will re-plan after it
+       click e1 (link "Users") "Users": ok
+       [audit] plan claims done but values ['Dan Wu'] unused; will re-plan after it
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+       click e1 (link "Users") "Users": ok
+  [batch] shop_multipage: FAIL 16.09s llm=8 ptok=5677 status=fail step budget exhausted
+       click e1 (link "GadgetHub") "Aero Wireless Mouse": ok
+       [audit] values ['earbuds', 'White'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+  [step_compact] shop_multipage: FAIL 24.20s llm=14 ptok=10113 status=fail step budget exhausted
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       [audit] values ['earbuds', '2', 'White'] not entered yet; commit held back, re-planning
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e1 (link "GadgetHub") "GadgetHub": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+       click e2 (searchbox "Search products") "searchbox": ok
+  [batch] settings_tabs: FAIL 3.31s llm=1 ptok=558 status=done expectation met
+       click e4 (textbox "Display name") "Save changes": ok
+       fill e5 (combobox "Time zone") "UTC": ok
+       click e6 (button "Save changes") "Save changes": ok
+       click e7 (button "Discard") "Discard": ok
+       fill e5 (combobox "Time zone") "Asia/Kolkata": ok
+       click e6 (button "Save changes") "UTC": ok
+       fill e5 (combobox "Time zone") "Europe/Berlin": ok
+       click e7 (button "Discard") "America/New_York": ok
+       fill e5 (combobox "Time zone") "Asia/Kolkata": ok
+       click e6 (button "Save changes") "Friday": ok
+  [step_compact] settings_tabs: FAIL 14.24s llm=14 ptok=9546 status=fail step budget exhausted
+       [audit] plan claims done but values ['Friday'] unused; will re-plan after it
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       [audit] plan claims done but values ['Friday'] unused; will re-plan after it
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Display name": ok
+       click e4 (textbox "Display name") "Display name": ok
+       click e4 (textbox "Display name") "Save changes": ok
+       click e4 (textbox "Display name") "Display name": ok
+  [batch] flights_combobox: FAIL 40.41s llm=8 ptok=6979 status=fail step budget exhausted
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       [audit] values ['2'] not entered yet; commit held back, re-planning
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       [audit] values ['Bengaluru', 'Tokyo'] not entered yet; commit held back, re-planning
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+  [step_compact] flights_combobox: FAIL 55.29s llm=14 ptok=13183 status=fail step budget exhausted
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       [audit] plan claims done but values ['Bengaluru', 'Tokyo', '2'] unused; will re-plan after it
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       [audit] plan claims done but values ['Bengaluru', 'Tokyo', '2'] unused; will re-plan after it
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared (options: Bengaluru (BLR), Delhi (DEL), Mumbai (BOM), Chennai (MAA)
+       click e1 (combobox "From") "Find flights": FAILED no option matching "Find flights" appeared
+  [batch] news_noisy: FAIL 24.52s llm=8 ptok=17641 status=fail step budget exhausted
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "Search articles": ok
+       press e15 (button "Save Hidden ai launch #2") "Save Hidden ai launch #2": FAILED Locator.press: Unknown key: "Save Hidden ai launch #2"
+       click e11 (searchbox "Search articles") "Search articles": ok
+       fill e11 (searchbox "Search articles") "Search articles: ok": ok
+       press e15 (button "Save Hidden ai launch #2") "Save Hidden ai launch #2": FAILED Locator.press: Unknown key: "Save Hidden ai launch #2"
+       click e11 (searchbox "Search articles") "Search articles: ok": ok
+       fill e11 (searchbox "Search articles") "Search articles: ok": ok
+       press e15 (button "Save Hidden ai launch #2") "Save Hidden ai launch #2": FAILED Locator.press: Unknown key: "Save Hidden ai launch #2"
+       click e11 (searchbox "Search articles") "Search articles: ok": ok
+       fill e11 (searchbox "Search articles") "Search articles: ok": ok
+       press e15 (button "Save Hidden ai launch #2") "Save Hidden ai launch #2": FAILED Locator.press: Unknown key: "Save Hidden ai launch #2"
+       click e11 (searchbox "Search articles") "Search articles: ok": ok
+       fill e11 (searchbox "Search articles") "Search articles: ok": ok
+       press e15 (button "Save Hidden ai launch #2") "Save Hidden ai launch #2": FAILED Locator.press: Unknown key: "Save Hidden ai launch #2"
+       click e11 (searchbox "Search articles") "Search articles: ok": ok
+       fill e11 (searchbox "Search articles") "Search articles: ok": ok
+       press e15 (button "Save Hidden ai launch #2") "Save Hidden ai launch #2": FAILED Locator.press: Unknown key: "Save Hidden ai launch #2"
+  [step_compact] news_noisy: FAIL 23.99s llm=14 ptok=30434 status=fail step budget exhausted
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       [audit] values ['quantum batteries'] not entered yet; commit held back, re-planning
+       click e11 (searchbox "Search articles") "searchbox "Search articles" (type=search)": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox: searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox: searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox: searchbox ": ok
+       click e11 (searchbox "Search articles") "searchbox: searchbox ": ok
+  [batch] wizard_multistep: FAIL 16.78s llm=8 ptok=5798 status=fail step budget exhausted
+       [audit] plan claims done but values ['1850'] unused; will re-plan after it
+       fill e2 (combobox "Category") "Meals": ok
+       click e3 (button "Next") "Next": ok
+       select e2 (combobox "Category") "Travel": ok
+       fill e2 (combobox "Category") "Description": FAILED Locator.select_option: Timeout 3000ms exceeded.
+       [audit] plan claims done but values ['Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       fill e2 (combobox "Category") "Travel": ok
+       click e3 (button "Next") "Next": ok
+       select e2 (combobox "Category") "Meals": ok
+       click e1 (spinbutton "Amount (₹)") "spinbutton": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+       click e1 (spinbutton "Amount (₹)") "spinbutton": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+       click e1 (spinbutton "Amount (₹)") "spinbutton "Amount (₹)"": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+       click e1 (spinbutton "Amount (₹)") "spinbutton "Amount (₹)"": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+       click e1 (spinbutton "Amount (₹)") "spinbutton "Amount (₹)"": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+       click e1 (spinbutton "Amount (₹)") "spinbutton "Amount (₹)"": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+       click e1 (spinbutton "Amount (₹)") "spinbutton "Amount (₹)"": FAILED Locator.fill: Error: Cannot type text into input[type=number]
+  [step_compact] wizard_multistep: FAIL 14.05s llm=14 ptok=8732 status=fail step budget exhausted
+       [audit] plan claims done but values ['1850', 'Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       [audit] plan claims done but values ['1850', 'Team lunch with client', 'PRJ-204'] unused; will re-plan after it
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+       fill e2 (combobox "Category") "Meals": ok
+  [batch] messenger_listed: FAIL 14.07s llm=8 ptok=5127 status=fail step budget exhausted
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e4 (button "Alice Chen"): ok
+       press e4 (button "Alice Chen") "Press the button": FAILED Locator.press: Unknown key: "Press the button"
+       [audit] plan claims done but values ['On my way'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e8 "Bob Kumar": FAILED element e8 no longer present
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Press the button": ok
+       click e9 (textbox "Write a message") "Write a message": ok
+       click e10 (button "Send message") "Send message": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e9 (textbox "Write a message") "Write a message": ok
+       click e10 (button "Send message") "Send message": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e9 (textbox "Write a message") "Write a message": ok
+       click e10 (button "Send message") "Send message": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Press the button": ok
+       click e9 (textbox "Write a message") "Write a message": ok
+       press e9 (textbox "Write a message") "Write a message": ok
+       click e10 (button "Send message") "Send message": ok
+       fill e3 (searchbox "Search contacts") "Search contacts": ok
+       click e3 (searchbox "Search contacts") "Search contacts": ok
+       press e3 (searchbox "Search contacts") "Press the button": ok
+       click e9 (textbox "Write a message") "Write a message": ok
+       press e9 (textbox "Write a message") "Write a message": ok
+       click e10 (button "Send message") "Send message": ok
+       fill e3 (searchbox "Search contacts") "Bob Kumar": ok
+       click e3 (searchbox "Search contacts") "Press the button": ok
+       press e9 (textbox "Write a message") "Write a message": ok
+       click e10 (button "Send message") "Send message": ok
+  [step_compact] messenger_listed: FAIL 10.33s llm=14 ptok=8079 status=fail step budget exhausted
+       [audit] plan claims done but values ['On my way', 'Bob Kumar'] unused; will re-plan after it
+       click e4 (button "Alice Chen") "Bob Kumar": ok
+       [audit] plan claims done but values ['On my way', 'Bob Kumar'] unused; will re-plan after it
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+       click e4 (button "Alice Chen") "Alice Chen": ok
+  [batch] messenger_search: FAIL 5.90s llm=8 ptok=4385 status=fail step budget exhausted
+       [audit] plan claims done but values ['Report attached'] unused; will re-plan after it
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "searchbox": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       [audit] values ['Report attached'] not entered yet; commit held back, re-planning
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "searchbox": ok
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e3 (searchbox "Search contacts") "Priya Nair": ok
+  [step_compact] messenger_search: FAIL 13.12s llm=14 ptok=9035 status=fail step budget exhausted
+       [audit] plan claims done but values ['Report attached', 'Priya Nair'] unused; will re-plan after it
+       click e2 (link "Logout") "Bob Kumar": ok
+       click e1 (link "Profile") "Profile": ok
+       [audit] plan claims done but values ['Report attached', 'Priya Nair'] unused; will re-plan after it
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+       click e1 (link "Profile") "Profile": ok
+
+| config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
+|---|---|---|---|---|---|---|---|
+| batch | 0/11 | 17.40 | 14.07 | 6.4 | 5730 | 1806 | 29.7 |
+| step_compact | 0/11 | 18.31 | 13.12 | 14.0 | 12540 | 1033 | 86.3 |
+saved results/small_models/gemma3-1b.json

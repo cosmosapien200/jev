@@ -511,6 +511,14 @@
    "rubric": "Human + AI trust",
    "title": "5 · Human in the loop",
    "say": "Deleting a user is irreversible. JEV's guard holds that one click and asks you. Approve it to finish the mission."
+  },
+  {
+   "mission": "demo:mail_archive_open",
+   "values": [],
+   "guard": false,
+   "rubric": "Practical utility",
+   "title": "6 · A real app, scored by ground truth",
+   "say": "Mailpost is a realistic webmail app. The co-pilot opens the Lisbon flight email and archives it. The run is scored by the app's own saved state, not by matching text on the page."
   }
  ]
 }

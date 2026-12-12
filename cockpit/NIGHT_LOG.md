@@ -69,3 +69,18 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   publishes only `dist/` to a separate public repo and refuses to publish if a key-shaped string or a `jev/.env`
   value is in the build. I scanned the current build and recordings: no keys, no owner email/handle.
 - README: demo apps, free prompts, shareable links, publishing, key loading.
+- **04:31 · Measured: 44/77 realistic demo-app chores by the 4B co-pilot alone**, first attempt each, scored by the
+  apps' own saved state (Basketly 17/25, Mailpost 16/26, Huddle 11/26; ~20 min). Of the 44, the model itself said
+  "done" in 18; in the rest it kept going until its step budget ran out although the app state already showed the
+  chore done (the cockpit reports these as done *with the reason saying so*). 7 runs were "RAN · NOT VERIFIED" (JEV said
+  done, the state disagreed): exactly what ground-truth scoring is for. All 10 risky tasks were held by the guard.
+  Results: `cockpit/results/demo_suite.json` (re-run with `scripts/demo_suite.py`); a scorecard tile now shows it.
+- **04:35 · Bug fixed: "Reset hangar" / "forget" / the guided flight's reset didn't really reset.** JEV's SkillCache
+  reads its file once and writes its whole in-memory copy back, so the running JEV process kept (and restored) the
+  forgotten skills; the tour's step 1 "Learn" could replay on autopilot instead. The cockpit now restarts the JEV MCP
+  process after a reset. Verified: learn → autopilot → reset → learn → autopilot. Also demo set-up no longer restarts
+  JEV when the guard is on.
+- **04:40 · Guided flight step 6: "A real app, scored by ground truth"** (Mailpost: open the Lisbon flight email and
+  archive it). Chosen from the batch for reliability: 4/4 passes (5.3–6.5 s learning, 0.9 s on autopilot). If the task
+  ever disappears from jev's demo_tasks.py, the tour skips the step. Ran the full 6-step tour live: all green.
+- Offline copy: demo recordings capped (≤4 clean wins per app) → 42 flights, 8.2 MB.

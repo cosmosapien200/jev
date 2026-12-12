@@ -224,6 +224,14 @@ class Cockpit:
             self.guard = guard
         return p
 
+    async def reload_skills(self):
+        """JEV's SkillCache reads its file once at start and writes its whole in-memory copy back on every save, so
+        after the cockpit edits the file (reset / forget) the JEV MCP process must restart, or it would keep using,
+        and later restore, the forgotten skills."""
+        p = self.mcp.pop("jev", None)
+        if p:
+            await p.stop()
+
     async def mcp_call(self, kind: str, tool: str, args: dict, by: str) -> str:
         srv = await self.server(kind, self.guard if kind == "jev" else False)
         BUS.emit("mcp_call", server=kind, tool=tool, args=args, by=by)
@@ -274,9 +282,9 @@ class Cockpit:
                 self.by_id[m["id"]] = {**m, "app": a["id"], "page": "demo/" + self.demo_tasks[m["id"]]["path"]}
         return {**self.missions, "apps": self.missions["apps"] + apps}
 
-    async def _demo_setup(self, t: dict, url: str):
+    async def _demo_setup(self, t: dict, url: str, guard: bool):
         """Fresh app state (?reset) and the task's set-up steps, before the pilot gets the task."""
-        await self.server("jev", False)
+        await self.server("jev", guard)  # same guard setting as the flight, so JEV is not restarted in between
         await self.mcp_call("jev", "jev_open", {"url": url + "?reset"}, by="setup")
         if t.get("start"):
             await self.mcp_call("jev", "jev_act", {"actions": t["start"]}, by="setup")
@@ -324,7 +332,7 @@ class Cockpit:
         try:
             await self.browser.clear_site_state(self.site_base.rsplit("/", 1)[0] if "/sites" in self.site_base else self.site_base)
             if demo:
-                await self._demo_setup(demo, url)
+                await self._demo_setup(demo, url, guard if mode != "baseline" else False)
             if mode == "direct":
                 result = await self._direct(task, expect, url, guard)
             else:

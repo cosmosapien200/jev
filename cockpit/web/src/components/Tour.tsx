@@ -22,6 +22,11 @@ async function runStep(i: number) {
   S.set(s => ({ tour: { ...s.tour, step: i, waiting: false, countdown: null, startedAt: Date.now() } }))
   const m = Object.values(S.missions.apps).flatMap((a: any) => a.missions.map((x: any) => ({ ...x, app: a.id }))).find((x: any) => x.id === st.mission)
   if (m) S.set(s => ({ app: m.app, mission: m.id, values: { ...s.values, [m.id]: st.values } }))
+  if (S.conn === 'live' && !m) {  // a demo-app task that is not in the jev repo (any more): skip the step
+    if (S.missions.tour[i + 1]) return runStep(i + 1)
+    S.set(s => ({ tour: { ...s.tour, active: false } }))
+    return
+  }
   if (S.conn === 'live') {
     try { await api('api/run', { mode: 'direct', mission: st.mission, values: st.values, guard: st.guard, tour_step: i }) }
     catch (e: any) { S.toast(e.message, 'error'); S.set(s => ({ tour: { ...s.tour, active: false } })) }

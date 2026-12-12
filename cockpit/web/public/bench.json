@@ -29,6 +29,12 @@
    "label": "MiniWoB++ (public benchmark), actionable tasks",
    "color": "#f472b6",
    "sub": "390 episodes; up from 32.7% before observer v2"
+  },
+  {
+   "value": "44/77",
+   "label": "realistic demo-app chores by the 4B co-pilot alone (JEV direct)",
+   "color": "#34d399",
+   "sub": "scored by each app's saved state (ground truth); Basketly 17/25, Huddle 11/26, Mailpost 16/26; run 2026-12-13 04:31"
   }
  ],
  "table": {

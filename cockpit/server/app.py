@@ -151,6 +151,7 @@ async def api_reset(req: Request):
         raise HTTPException(409, "wait for the mission to land")
     if body.get("skills", True):
         CP.skills.forget(body.get("key"))
+        await CP.reload_skills()
     if body.get("ghosts"):
         CP.ghosts_file.unlink(missing_ok=True)
     BUS.emit("skills", skills=CP.skills.view())

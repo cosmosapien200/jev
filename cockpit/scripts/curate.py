@@ -85,6 +85,7 @@ def pick(index: list[dict], missions: dict, ids: list[str]) -> list[tuple[str, i
                 seen.add(f["id"])
                 break
     by_mission = set()
+    demo_per_app: dict[str, int] = {}
     for f in index:
         s = starts.get(f["id"], {})
         key = (s.get("mission"), s.get("mode"), f.get("route"))
@@ -93,6 +94,13 @@ def pick(index: list[dict], missions: dict, ids: list[str]) -> list[tuple[str, i
         # the local 4B stand-in captain is for plumbing tests, not for the public comparison
         if f["id"] in seen or not ok or key in by_mission or s.get("tour_step") is not None or s.get("provider") == "local" and s.get("mode") != "direct":
             continue
+        mission = s.get("mission") or ""
+        if mission.startswith("demo:"):
+            # demo apps have ~80 tasks: keep a few clean wins per app so the static site stays small
+            app = mission.split(":", 1)[1].split("_")[0]
+            if f.get("status") != "done" or (f.get("local_calls") or 0) > 4 or demo_per_app.get(app, 0) >= 4:
+                continue
+            demo_per_app[app] = demo_per_app.get(app, 0) + 1
         by_mission.add(key)
         chosen.append((f["id"], None))
     return chosen
@@ -144,6 +152,16 @@ def bench() -> dict:
     table = {"title": "frontier model alone vs + JEV MCP, public websites", "cols": ["model", "alone ✓", "+JEV ✓", "tok alone", "tok +JEV", "Δ tokens"],
              "rows": rows, "note": "results/agent_compare: the same model, prompt, task and browser; only the MCP server differs. The local model was off "
                                    "in these runs (direct path only), so these savings come from reports and batching alone."} if rows else None
+    ds = COCKPIT / "results" / "demo_suite.json"
+    if ds.exists():  # measured in this cockpit by scripts/demo_suite.py
+        d = json.loads(ds.read_text())
+        drows = d["rows"]
+        ok = sum(r["status"] == "done" for r in drows)
+        apps = sorted({r["app"] for r in drows})
+        per = ", ".join(f"{a} {sum(r['status'] == 'done' for r in drows if r['app'] == a)}/{sum(r['app'] == a for r in drows)}" for a in apps)
+        who = "the 4B co-pilot alone (JEV direct)" if d["mode"] == "direct" else f"{d['mode']} ({d.get('provider')})"
+        tiles.append({"value": f"{ok}/{len(drows)}", "label": f"realistic demo-app chores by {who}", "color": "#34d399",
+                      "sub": f"scored by each app's saved state (ground truth); {per}; run {d['finished']}"})
     return {"tiles": tiles, "table": table}
 
 

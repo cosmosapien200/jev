@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass, field
 
 from .executor import RISKY, BatchResult, Executor, canonicalize, check_expect
-from .observer import Snapshot, approx_tokens, diff, render
+from .observer import Snapshot, _tokens, approx_tokens, diff, render
 from .planner import plan
 from .skills import fingerprint, SkillCache, template
 
@@ -96,6 +96,61 @@ def missing_values(task: str, done_steps: list[dict], plan_acts: list[dict], sna
         if not ok:
             out.append(lit)
     return out
+
+
+_TOGGLE_VERB = re.compile(r"\b(turn on|switch on|enable|activate|tick|check|turn off|switch off|disable|deactivate|"
+                          r"untick|uncheck)\s+(?:the\s+)?([^,.;]+)", re.I)
+_OFF_VERBS = {"turn off", "switch off", "disable", "deactivate", "untick", "uncheck"}
+
+
+def missing_toggles(task: str, done_steps: list[dict], plan_acts: list[dict], snap: Snapshot) -> list[str]:
+    """Switch/checkbox instructions in the task ("turn off email notifications", "enable 2FA") whose
+    element is on the page, is in the wrong state, and no executed or planned action touches.
+    Returned as readable to-dos, e.g. 'turn off "Email notifications"'."""
+    wanted = []
+    for m in _TOGGLE_VERB.finditer(task):
+        verb = m.group(1).lower()
+        for phrase in re.split(r"\s+(?:and|then|,)\s+", m.group(2)):
+            wanted.append((verb not in _OFF_VERBS, _tokens(phrase)))
+    if not wanted:
+        return []
+    planned = {a.get("id") for a in plan_acts if a.get("op") in ("click", "check", "uncheck")}
+    done = {(s["key"][0], s["key"][1]) for s in done_steps if s.get("key")}
+    out = []
+    for e in snap.elements:
+        if e["role"] not in ("switch", "checkbox", "menuitemcheckbox"):
+            continue
+        name = _tokens(e["name"])
+        if not name:
+            continue
+        for on, words in wanted:
+            if not words or not (name <= words or words <= name):
+                continue
+            if bool((e.get("state") or {}).get("checked")) == on:
+                break  # already right
+            if e["id"] in planned or (e["role"], e["name"]) in done:
+                break  # being handled
+            out.append(f'{"turn on" if on else "turn off"} "{e["name"]}"')
+            break
+    return out
+
+
+def unrequested_toggles(task: str, plan_acts: list[dict], snap: Snapshot) -> list[dict]:
+    """Planned clicks on a switch/checkbox that the task does not mention, in a task that does give
+    explicit switch instructions ("turn off X, turn on Y"): settings nobody asked to change."""
+    wanted = [_tokens(p) for m in _TOGGLE_VERB.finditer(task) for p in re.split(r"\s+(?:and|then|,)\s+", m.group(2))]
+    if not wanted:
+        return []
+    task_words = _tokens(task)
+    bad = []
+    for a in plan_acts:
+        e = snap.by_id.get(a.get("id", ""))
+        if not e or e["role"] not in ("switch", "checkbox", "menuitemcheckbox") or a.get("op") not in ("click", "check", "uncheck"):
+            continue
+        name = _tokens(e["name"])
+        if name and not name <= task_words and not any(w and (name <= w or w <= name) for w in wanted):
+            bad.append(a)
+    return bad
 
 
 def dedupe_consecutive(steps: list[dict]) -> list[dict]:
@@ -201,7 +256,19 @@ def _unchanged(a: Snapshot, b: Snapshot) -> bool:
     if a.doc != b.doc or a.url != b.url:
         return False
     return ([(e["id"], e["name"], str(e.get("state"))) for e in a.elements] ==
-            [(e["id"], e["name"], str(e.get("state"))) for e in b.elements] and a.texts == b.texts)
+            [(e["id"], e["name"], str(e.get("state"))) for e in b.elements] and a.texts == b.texts
+            and a.content == b.content)
+
+
+def _progressed(a: Snapshot, b: Snapshot) -> bool:
+    """Did the page visibly move on from `a` to `b`? Text that only disappeared (a placeholder
+    removed while the next view is still rendering) does not count."""
+    if not _unchanged(a, b) and (a.doc != b.doc or a.url != b.url):
+        return True
+    if ([(e["id"], e["name"], str(e.get("state"))) for e in a.elements] !=
+            [(e["id"], e["name"], str(e.get("state"))) for e in b.elements] or a.texts != b.texts):
+        return True
+    return bool(set(b.content) - set(a.content))
 
 
 class Engine:
@@ -308,13 +375,22 @@ class Engine:
                 if out["status"] == "fail" and not acts:
                     rep.status, rep.reason = "fail", "planner gave up"
                     break
+                # never flip a setting the task doesn't mention (when it names the ones to change)
+                for a in unrequested_toggles(task, acts, snap):
+                    acts.remove(a)
+                    e = snap.by_id[a["id"]]
+                    msg = f'[audit] dropped {a["op"]} {a["id"]} ({e["role"]} "{e["name"]}"): the task does not ask to change it'
+                    rep.actions.append(msg)
+                    history.append(msg)
                 # Plan audit (deterministic): a forgotten task value must be caught BEFORE the
                 # commit click (save/submit/send/...), which is often irreversible.
                 commit_i = next((i for i, a in enumerate(acts) if a["op"] == "click"
                                  and COMMIT.search((snap.by_id.get(a.get("id", "")) or {}).get("name") or "")), None)
-                missing = missing_values(task, done_steps, acts, snap) if (
-                    audits < 2 and (out["status"] == "done" or commit_i is not None)) else []
-                if missing and commit_i is not None:
+                audit_now = audits < 2 and (out["status"] == "done" or commit_i is not None)
+                missing = missing_values(task, done_steps, acts, snap) if audit_now else []
+                toggles = missing_toggles(task, done_steps, acts, snap) if audit_now else []
+                todo = ", ".join([f'"{m}"' for m in missing] + toggles)
+                if (missing or toggles) and commit_i is not None:
                     # run the safe prefix, then decide whether committing now would lose a value
                     after, pre_failed = snap, False
                     if commit_i > 0:
@@ -327,7 +403,7 @@ class Engine:
                                 done_steps.append({"op": st.op or st.action["op"], "value": st.action.get("value", ""), "key": st.key})
                         after = await self.ex.observe()
                     revealed = {after.key(e) for e in after.elements} - {snap.key(e) for e in snap.elements}
-                    enterable = [m for m in missing if _on_page(m, after)]
+                    enterable = [m for m in missing if _on_page(m, after)] + toggles
                     if missing and not enterable:
                         # an untouched text field could still take a missing value
                         used = {tuple(d["key"]) for d in done_steps if d.get("key") and d["op"] in VALUE_OPS}
@@ -338,17 +414,16 @@ class Engine:
                     if pre_failed or revealed or enterable:
                         audits += 1
                         rep.replans += 1
-                        rep.actions.append(f"[audit] values {missing} not entered yet; commit held back, re-planning")
-                        note = ("NOTE: these task values have not been entered/chosen yet: " + ", ".join(f'"{m}"' for m in missing)
-                                + ". Do that before saving/submitting.\n")
+                        rep.actions.append(f"[audit] not done yet: {todo}; commit held back, re-planning")
+                        note = f"NOTE: not done yet: {todo}. Do that before saving/submitting.\n"
                         snap = after
                         continue
                     acts, snap = acts[commit_i:], after  # values belong to a later page: commit
-                elif missing and out["status"] == "done" and commit_i is None:
+                elif (missing or toggles) and out["status"] == "done" and commit_i is None:
                     audits += 1
-                    rep.actions.append(f"[audit] plan claims done but values {missing} unused; will re-plan after it")
+                    rep.actions.append(f"[audit] plan claims done but not done yet: {todo}; will re-plan after it")
                     out["status"] = "continue"
-                    note = ("NOTE: these task values have not been entered/chosen yet: " + ", ".join(f'"{m}"' for m in missing) + ".\n")
+                    note = f"NOTE: not done yet: {todo}.\n"
                 br: BatchResult = await self.ex.run(acts, snap)
                 for s in br.steps:
                     history.append(_fmt_step(s))
@@ -369,7 +444,7 @@ class Engine:
                     # UI may render asynchronously (fetch/timer after the click): give it up to
                     # ~1.5s to change before spending an inference on an unchanged page
                     deadline = time.perf_counter() + 1.5
-                    while _unchanged(prev, snap) and time.perf_counter() < deadline:
+                    while not _progressed(prev, snap) and time.perf_counter() < deadline:
                         await asyncio.sleep(0.1)
                         snap = await self.ex.observe()
                     if _unchanged(prev, snap):

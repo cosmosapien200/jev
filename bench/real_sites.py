@@ -15,7 +15,7 @@ import time
 from playwright.async_api import async_playwright
 
 from jev.engine import Engine
-from jev.observer import approx_tokens, observe, render
+from jev.observer import approx_tokens, instrument, observe, render
 
 SCENARIOS = [
     dict(name="wikipedia_search", url="https://en.wikipedia.org/wiki/Main_Page",
@@ -40,7 +40,9 @@ async def main(verbose: bool):
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
         for sc in SCENARIOS:
-            page = await (await b.new_context(locale="en-US")).new_page()
+            ctx = await b.new_context(locale="en-US")
+            await instrument(ctx)
+            page = await ctx.new_page()
             await page.goto(sc["url"], wait_until="domcontentloaded")
             snap = await observe(page)
             eng = Engine(page, None)  # no model: pure deterministic resolution

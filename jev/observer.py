@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 _JS = (Path(__file__).parent / "snapshot.js").read_text()
+_HOOKS = (Path(__file__).parent / "hooks.js").read_text()
 
 _WORD = re.compile(r"[a-z0-9]+")
 _STOP = set("the a an to of and or in on for with into at by is it this that be as from your my me please then".split())
@@ -26,6 +27,7 @@ class Snapshot:
     texts: list[str]
     scroll: dict
     doc: str = ""          # per-document token: ids are only valid within one document
+    content: list[str] = field(default_factory=list)  # visible non-interactive text, one entry per block
     ms: float = 0.0
     by_id: dict = field(default_factory=dict)
 
@@ -35,6 +37,12 @@ class Snapshot:
     def key(self, el: dict) -> tuple:
         """Semantic identity of an element (for cache replay / diffing)."""
         return (el["role"], el["name"], el.get("ctx", ""))
+
+
+async def instrument(target) -> None:
+    """Register the init script that marks JS-clickable elements (see hooks.js). Call it on a browser
+    context (or page) BEFORE navigating; pages opened without it still work, with fewer such elements."""
+    await target.add_init_script(_HOOKS)
 
 
 async def observe(page, frames: bool = True) -> Snapshot:
@@ -52,7 +60,9 @@ async def observe(page, frames: bool = True) -> Snapshot:
                 e["frame"] = i
                 e["ctx"] = (e.get("ctx", "") + f"; frame: {fr.name or fr.url[:40]}").strip("; ")
             raw["elements"].extend(sub["elements"])
-    snap = Snapshot(raw["url"], raw["title"], raw["elements"], raw["texts"], raw["scroll"], raw.get("doc", ""))
+            raw.setdefault("content", []).extend(sub.get("content", []))
+    snap = Snapshot(raw["url"], raw["title"], raw["elements"], raw["texts"], raw["scroll"], raw.get("doc", ""),
+                    content=raw.get("content", []))
     snap.ms = (time.perf_counter() - t0) * 1000
     return snap
 
@@ -99,6 +109,26 @@ def relevance(e: dict, q: set[str]) -> float:
     return score
 
 
+def select_content(snap: Snapshot, task: str | None, max_chars: int = 1200, max_lines: int = 20) -> tuple[list[str], int]:
+    """Page text for the prompt: everything if it fits, otherwise the blocks that share most words
+    with the task (document order kept). The task's own text (a page that repeats it) is dropped."""
+    norm = lambda x: " ".join(_WORD.findall(x.lower()))
+    # drop the task's own text (a page that repeats it) and text already shown as an element's name/context
+    shown = " ".join(f'{e["name"]} {e.get("ctx", "")}' for e in snap.elements)
+    blocks = [b for b in snap.content if (not task or norm(b) != norm(task)) and b not in shown]
+    if sum(len(b) for b in blocks) <= max_chars and len(blocks) <= max_lines:
+        return blocks, 0
+    q = _tokens(task or "")
+    ranked = sorted(range(len(blocks)), key=lambda i: (-len(_tokens(blocks[i]) & q), i))
+    keep, used = set(), 0
+    for i in ranked:
+        if len(keep) >= max_lines or used + len(blocks[i]) > max_chars:
+            continue
+        keep.add(i)
+        used += len(blocks[i])
+    return [b for i, b in enumerate(blocks) if i in keep], len(blocks) - len(keep)
+
+
 def render(snap: Snapshot, task: str | None = None, max_elements: int | None = 60,
            include_texts: bool = True) -> str:
     """Compact text rendering. With `task`, keep the top-`max_elements` most relevant."""
@@ -113,6 +143,13 @@ def render(snap: Snapshot, task: str | None = None, max_elements: int | None = 6
     lines = [f'PAGE "{snap.title}" {snap.url}']
     if include_texts and snap.texts:
         lines += snap.texts[:15]
+    if include_texts and snap.content:
+        blocks, skipped = select_content(snap, task)
+        if blocks:
+            lines.append("TEXT:")
+            lines += [f"  {b}" for b in blocks]
+            if skipped:
+                lines.append(f"  ... {skipped} more text blocks omitted")
     lines += [_fmt_el(e) for e in els]
     if omitted:
         lines.append(f"... {omitted} less relevant elements omitted")
@@ -123,7 +160,7 @@ def render_json_full(snap: Snapshot) -> str:
     """Uncompressed baseline representation (what naive agents send)."""
     import json
     return json.dumps({"url": snap.url, "title": snap.title, "texts": snap.texts,
-                       "elements": snap.elements}, ensure_ascii=False)
+                       "content": snap.content, "elements": snap.elements}, ensure_ascii=False)
 
 
 def diff(before: Snapshot, after: Snapshot) -> dict:

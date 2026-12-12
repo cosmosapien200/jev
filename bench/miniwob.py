@@ -41,7 +41,7 @@ from playwright.async_api import async_playwright
 from jev import serve_model
 from jev.engine import Engine
 from jev.llm import make_llm
-from jev.observer import observe, render
+from jev.observer import instrument, observe, render
 from jev.planner import SYSTEM_BATCH
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,6 +63,8 @@ START_JS = """async (seed) => {
   core.EPISODE_MAX_TIME = 600000;            // no time pressure: we measure time ourselves
   Math.seedrandom(String(seed));
   core.startEpisodeReal();
+  // MiniWoB's score/timer panel is harness chrome (MiniWoB's own DOM observation skips it too)
+  const rd = document.getElementById('reward-display'); if (rd) rd.style.display = 'none';
   for (let i = 0; i < 40 && !WOB_TASK_READY; i++) await new Promise(r => setTimeout(r, 50));
   return core.getUtterance();
 }"""
@@ -107,6 +109,7 @@ async def run_episode(browser, llm, task: str, seed: int, out: Path, max_steps: 
     pdir = out / "pages" / ep
     pdir.mkdir(parents=True, exist_ok=True)
     ctx = await browser.new_context(viewport={"width": 800, "height": 600})
+    await instrument(ctx)
     page = await ctx.new_page()
     console: list[str] = []
     page.on("console", lambda m: console.append(f"{m.type}: {m.text}"[:300]))

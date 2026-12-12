@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 
 from jev.engine import Engine
 from jev.executor import Executor
-from jev.observer import observe
+from jev.observer import instrument, observe, render
 
 SITES = Path(__file__).resolve().parent.parent / "sites"
 PORT = int(__import__("os").environ.get("JEV_TEST_PORT", "8766"))
@@ -31,7 +31,9 @@ def server():
 async def page():
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
-        p = await (await b.new_context()).new_page()
+        ctx = await b.new_context()
+        await instrument(ctx)
+        p = await ctx.new_page()
         yield p
         await b.close()
 
@@ -132,3 +134,55 @@ async def test_transparent_custom_checkbox_is_kept(page):
         <div style="opacity:0"><button>Ghost</button></div>""")
     names = [e["name"] for e in (await observe(page)).elements]
     assert "Toggle Todo" in names and "Ghost" not in names
+
+
+# ---------------------------------------------------- elements clickable only through JavaScript
+
+async def test_js_clickable_elements_are_listed_once_with_useful_names(page):
+    await page.goto(f"{BASE}/widgets.html")
+    s = await observe(page)
+    by = {(e["role"], e["name"]): e for e in s.elements}
+    names = [(e["role"], e["name"]) for e in s.elements]
+    # spans with addEventListener, an SVG shape, children of a delegating parent
+    for n in ("Alpha", "Beta", "Orange", "Purple"):
+        assert ("clickable", n) in by, names
+    assert any(r == "clickable" and n.startswith("circle") and "red" in n for r, n in names), names
+    # icons without text are described and say which item they belong to
+    stars = [e for e in s.elements if ".star" in e["name"]]
+    assert [e["ctx"] for e in stars] == ["in: Invoice 42", "in: Invoice 77"]
+    # the delegating parent is not a target; the span inside the real button is not listed twice
+    assert not any(n == "Orange Purple" for _, n in names)
+    assert names.count(("button", "Save draft")) == 1 and ("clickable", "Save draft") not in by
+
+
+async def test_js_clickable_elements_can_be_clicked(page):
+    await page.goto(f"{BASE}/widgets.html")
+    await page.evaluate("localStorage.clear()")
+    s = await observe(page)
+    star77 = next(e for e in s.elements if e["ctx"] == "in: Invoice 77")
+    dot = next(e for e in s.elements if e["name"].startswith("circle"))
+    purple = next(e for e in s.elements if e["name"] == "Purple")
+    br = await Executor(page).run([{"op": "click", "id": star77["id"]}, {"op": "click", "id": dot["id"]},
+                                   {"op": "click", "id": purple["id"]}], s)
+    assert br.ok and (await state(page))["clicked"] == ["star 1", "dot", "pick Purple"]
+
+
+async def test_page_text_is_shown_but_hidden_and_duplicate_text_is_not(page):
+    await page.goto(f"{BASE}/widgets.html")
+    s = await observe(page)
+    assert "Code word | Sunrise" in s.content and "Colour | Orange" in s.content
+    assert not any("Purple" in t for t in s.content)          # hidden paragraph, and the button-like span
+    out = render(s, 'Click the colour for the code word')
+    assert "TEXT:" in out and "  Code word | Sunrise" in out
+    assert "Invoice 42" not in out.split("TEXT:")[1].split("[e")[0]  # already shown as the star's context
+
+
+async def test_without_the_init_script_pointer_cursor_targets_are_still_found():
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch()
+        p = await (await b.new_context()).new_page()          # no instrument(): listeners are unknown
+        await p.goto(f"{BASE}/widgets.html")
+        names = [e["name"] for e in (await observe(p)).elements]
+        await b.close()
+    assert "Orange" in names and "Purple" in names               # delegated: shown by cursor:pointer
+    assert "Alpha" not in names                                  # listener-only: needs the init script

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Widgets</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; }
+.item { padding: .3rem; border-bottom: 1px solid #ddd; }
+.star { display: inline-block; width: 14px; height: 14px; background: gold; margin-left: .5rem; }
+.pick { cursor: pointer; display: inline-block; padding: .2rem .5rem; border: 1px solid #aaa; }
+</style></head>
+<body>
+<!-- Patterns the observer must handle (tests/test_browser.py):
+     - plain spans clickable only through addEventListener (no role, no onclick attribute)
+     - an icon with no text inside a list item (needs a description and the item as context)
+     - an SVG shape with a click listener
+     - items clickable through a handler delegated to their parent (only cursor:pointer shows it)
+     - a span with a listener inside a real button (must not be listed twice)
+     - plain text the task needs: a table, a paragraph; hidden text must stay hidden -->
+<p id="intro">Pick the colour that matches the code word below.</p>
+<table><tr><th>Code word</th><td>Sunrise</td></tr><tr><th>Colour</th><td>Orange</td></tr></table>
+<p hidden>Secret answer: Purple</p>
+<div id="links"><span class="lnk">Alpha</span> <span class="lnk">Beta</span></div>
+<div class="item">Invoice 42 <span class="star"></span></div>
+<div class="item">Invoice 77 <span class="star"></span></div>
+<svg width="60" height="30"><circle id="dot" cx="15" cy="15" r="12" fill="red"></circle></svg>
+<div id="picker"><span class="pick">Orange</span><span class="pick">Purple</span></div>
+<button id="real"><span id="inner">Save draft</span></button>
+<p id="out" role="status"></p>
+<script>
+const log = (what) => {
+  const st = JSON.parse(localStorage.getItem("jev_state") || "{}");
+  (st.clicked = st.clicked || []).push(what);
+  localStorage.setItem("jev_state", JSON.stringify(st));
+  document.getElementById("out").textContent = "Clicked " + what;
+};
+document.querySelectorAll(".lnk").forEach(s => s.addEventListener("click", () => log(s.textContent)));
+document.querySelectorAll(".star").forEach((s, i) => s.addEventListener("click", () => log("star " + i)));
+document.getElementById("dot").addEventListener("click", () => log("dot"));
+document.getElementById("picker").addEventListener("click", e => { if (e.target.classList.contains("pick")) log("pick " + e.target.textContent); });
+document.getElementById("inner").addEventListener("click", () => log("save"));
+</script>
+</body></html>

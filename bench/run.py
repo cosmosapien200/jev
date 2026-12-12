@@ -27,7 +27,7 @@ from playwright.async_api import async_playwright
 from jev.engine import Engine
 from jev.llm import make_llm
 from jev import serve_model
-from jev.observer import approx_tokens, observe, render, render_json_full
+from jev.observer import approx_tokens, instrument, observe, render, render_json_full
 from jev.skills import SkillCache
 
 from .tasks import TASKS
@@ -57,6 +57,7 @@ async def state(page) -> dict:
 async def run_one(browser, llm, t: dict, config: str, skills: SkillCache | None, verbose=False,
                   trace_dir: Path | None = None, rep_i: int = 0) -> dict:
     ctx = await browser.new_context(viewport={"width": 1280, "height": 900})
+    await instrument(ctx)
     page = await ctx.new_page()
     await page.goto(f"http://127.0.0.1:{PORT}/{t['page']}")
     await page.wait_for_load_state("domcontentloaded")

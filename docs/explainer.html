@@ -109,11 +109,19 @@ First time ever → go to Step 2.
 <li><b>Context</b>, which tells identical elements apart: <code>&lt;row: Carol Diaz | carol@acme.io&gt;</code> for the Delete button in Carol's row; <code>&lt;dialog: Delete Carol?&gt;</code> inside a popup.</li>
 <li><b>State</b>: checked, disabled, current value, the options of a dropdown.</li>
 <li><b>A stable id</b> (<code>e1</code>, <code>e2</code>, …) written onto the element itself, so the same element keeps its id across looks.</li>
+
+<li><b>Things clickable only through JavaScript</b> (a plain <code>&lt;span&gt;</code> with a click handler, an icon, a coloured box, an SVG shape) are listed as
+<code>clickable</code>. A tiny script injected before the page loads (<code>jev/hooks.js</code>) marks every element that gets a click listener. Icons without text are
+described (<code>span .star</code>) and say which item they belong to.</li>
+<li><b>Visible page text</b> the task may need to read (a table, a paragraph) goes in a short <code>TEXT:</code> block, e.g. <code>Language | Bengali</code>.</li>
 </ul>
 <p>Hidden things are dropped: invisible elements, and anything covered by a popup (the rows behind a modal disappear while it is open).
 Then <code>observer.render</code> turns it into one line per element and keeps only the 60 most relevant to the task. For our page:</p>
 <pre>PAGE "Messenger" http://127.0.0.1:8765/messenger.html
 # Recent
+TEXT:
+  Messenger
+  Select a conversation.
 [e1] link "Profile"
 [e2] link "Logout"
 [e3] searchbox "Search contacts" (type=search) &lt;in: Recent&gt;
@@ -191,7 +199,8 @@ so llama.cpp reuses them (315 of ~500 prompt tokens were cached in this run).</p
 <p>Code checks the plan <i>before</i> anything is clicked. It finds the first "commit" click (send, save, submit, pay, book, …) and checks
 that every quoted value from the task is actually typed or chosen somewhere before it. If something is missing, it runs only the
 steps before the commit, looks again, and asks the model to add the missing value. A form is never submitted half-filled.
-Here there is no commit button in the plan yet, so it passes straight through.</p>
+It also checks switch instructions ("turn off email notifications" while that switch is still on), and drops a planned
+click on a switch the task never mentions. Here there is no commit button in the plan yet, so it passes straight through.</p>
 
 <h2>Step 6. Run the batch</h2>
 <p><b>Files:</b> <code>jev/executor.py</code>, <code>jev/resolver.py</code>. For every action in the batch:</p>

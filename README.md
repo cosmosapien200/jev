@@ -57,7 +57,7 @@ Short version: `./scripts/setup.sh`
 ```bash
 cd jev
 uv sync && uv run playwright install chromium
-uv run pytest -q                                          # 44 tests: unit + browser + MCP e2e (no model needed)
+uv run pytest -q                                          # 50 tests: unit + browser + MCP e2e (no model needed)
 
 # deterministic direct path, no model needed except for repairs
 uv run python -m bench.run --configs macro -v

@@ -1,0 +1,1487 @@
+{
+ "model": "qwen3.5-4b_observer-v2",
+ "episodes": 390,
+ "tasks": 130,
+ "success_all": 0.474,
+ "success_actionable_episodes": 0.559,
+ "success_actionable_task_mean": 0.559,
+ "actionable_tasks": 105,
+ "median_s_success": 1.54,
+ "mean_calls_success": 1.45,
+ "categories": [
+  [
+   "success",
+   176
+  ],
+  [
+   "wrong answer (episode ended with reward <= 0)",
+   82
+  ],
+  [
+   "step budget exhausted (never finished)",
+   53
+  ],
+  [
+   "observer saw no actionable elements",
+   3
+  ],
+  [
+   "model gave up",
+   1
+  ]
+ ],
+ "per_task": {
+  "ascending-numbers": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "bisect-angle": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "book-flight": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "book-flight-nodelay": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "button-delay": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "buy-ticket": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "chase-circle": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "observer saw no actionable elements",
+     3
+    ]
+   ]
+  },
+  "choose-date": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "choose-date-easy": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "choose-date-medium": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "choose-date-nodelay": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "choose-list": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "circle-center": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "click-button": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-button-sequence": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-checkboxes": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-checkboxes-large": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-checkboxes-soft": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-checkboxes-transfer": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-collapsible": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-collapsible-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "click-collapsible-2-nodelay": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "click-collapsible-nodelay": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-color": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "click-dialog": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-dialog-2": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-link": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-menu": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "click-menu-2": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-option": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-pie": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "step budget exhausted (never finished)",
+     1
+    ]
+   ]
+  },
+  "click-pie-nodelay": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "step budget exhausted (never finished)",
+     1
+    ]
+   ]
+  },
+  "click-scroll-list": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "click-shades": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "click-shape": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-tab": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-tab-2": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "click-tab-2-easy": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-tab-2-hard": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "click-tab-2-medium": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "click-test": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-test-2": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-test-transfer": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "click-widget": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "copy-paste": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "copy-paste-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "count-shape": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "count-sides": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "daily-calendar": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "drag-box": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "drag-circle": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "drag-cube": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "drag-items": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "drag-items-grid": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "observer saw no actionable elements",
+     3
+    ]
+   ]
+  },
+  "drag-shapes": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "drag-shapes-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "drag-single-shape": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "drag-sort-numbers": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "draw-circle": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "draw-line": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "email-inbox": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "email-inbox-delete": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "email-inbox-forward": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "email-inbox-forward-nl": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "email-inbox-forward-nl-turk": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "email-inbox-important": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "email-inbox-nl-turk": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "email-inbox-noscroll": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "email-inbox-reply": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "email-inbox-star-reply": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "enter-date": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "enter-password": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "enter-text": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "enter-text-2": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "enter-text-dynamic": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "enter-time": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     1
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ],
+    [
+     "step budget exhausted (never finished)",
+     1
+    ]
+   ]
+  },
+  "find-greatest": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "find-midpoint": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "find-word": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "focus-text": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "focus-text-2": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "form-sequence": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "form-sequence-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "form-sequence-3": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "generate-number": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "grid-coordinate": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "guess-number": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "highlight-text": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "highlight-text-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "hot-cold": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "hover-shape": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "observer saw no actionable elements",
+     3
+    ]
+   ]
+  },
+  "identify-shape": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "login-user": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "login-user-popup": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "moving-items": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "observer saw no actionable elements",
+     3
+    ]
+   ]
+  },
+  "multi-layouts": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "multi-orderings": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "navigate-tree": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "number-checkboxes": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "odd-or-even": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "order-food": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "phone-book": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "read-table": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "read-table-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "resize-textarea": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "right-angle": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "scroll-text": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "scroll-text-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "search-engine": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "sign-agreement": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "simon-says": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "model gave up",
+     1
+    ]
+   ]
+  },
+  "simple-algebra": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "simple-arithmetic": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "social-media": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "social-media-all": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "social-media-some": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "stock-market": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "terminal": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "text-editor": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "step budget exhausted (never finished)",
+     1
+    ]
+   ]
+  },
+  "text-transform": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "tic-tac-toe": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "step budget exhausted (never finished)",
+     1
+    ]
+   ]
+  },
+  "unicode-test": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "use-autocomplete": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  },
+  "use-autocomplete-nodelay": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "use-colorwheel": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "use-colorwheel-2": {
+   "success": 3,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     3
+    ]
+   ]
+  },
+  "use-slider": {
+   "success": 1,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     2
+    ],
+    [
+     "success",
+     1
+    ]
+   ]
+  },
+  "use-slider-2": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     3
+    ]
+   ]
+  },
+  "use-spinner": {
+   "success": 2,
+   "n": 3,
+   "categories": [
+    [
+     "success",
+     2
+    ],
+    [
+     "wrong answer (episode ended with reward <= 0)",
+     1
+    ]
+   ]
+  },
+  "visual-addition": {
+   "success": 0,
+   "n": 3,
+   "categories": [
+    [
+     "step budget exhausted (never finished)",
+     3
+    ]
+   ]
+  }
+ }
+}

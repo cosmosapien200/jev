@@ -207,3 +207,33 @@ def test_value_typed_into_the_wrong_field_is_not_remembered():
              {"op": "fill", "value": "On my way", "key": sb}, {"op": "press", "value": "Enter", "key": sb},
              {"op": "fill", "value": "On my way", "key": box}, {"op": "press", "value": "Enter", "key": box}]
     assert [s["key"][1] for s in clean_trajectory(steps)] == ["Bob Kumar", "Write a message", "Write a message"]
+
+
+def test_missing_toggles_catches_forgotten_switches():
+    from jev.engine import missing_toggles
+    task = 'Turn off email notifications, turn on push notifications, set the digest day to "Friday", then save'
+    s = snap([el("e8", "switch", "Email notifications", checked=True),
+              el("e9", "switch", "Push notifications", checked=False),
+              el("e10", "switch", "Weekly digest", checked=True),
+              el("e6", "button", "Save changes")])
+    save_only = [{"op": "click", "id": "e6", "value": ""}]
+    assert missing_toggles(task, [], save_only, s) == ['turn off "Email notifications"', 'turn on "Push notifications"']
+    both = [{"op": "click", "id": "e8", "value": ""}, {"op": "click", "id": "e9", "value": ""}] + save_only
+    assert missing_toggles(task, [], both, s) == []
+    # already in the wanted state, or done earlier: nothing to do; unrelated switches are ignored
+    done = [{"op": "click", "key": ("switch", "Email notifications", "")}]
+    s2 = snap([el("e9", "switch", "Push notifications", checked=True), el("e8", "switch", "Email notifications", checked=True)])
+    assert missing_toggles(task, done, save_only, s2) == []
+    assert missing_toggles('Enable "2FA" and save', [], save_only, s) == []
+
+
+def test_unrequested_toggles_are_dropped_only_when_the_task_names_its_switches():
+    from jev.engine import unrequested_toggles
+    task = 'Turn off email notifications, turn on push notifications, set the digest day to "Friday", then save'
+    s = snap([el("e8", "switch", "Email notifications", checked=True), el("e9", "switch", "Push notifications"),
+              el("e10", "switch", "Weekly digest", checked=True), el("e6", "button", "Save changes")])
+    plan = [{"op": "click", "id": i, "value": ""} for i in ("e8", "e9", "e10", "e6")]
+    assert [a["id"] for a in unrequested_toggles(task, plan, s)] == ["e10"]
+    # no explicit switch instruction (e.g. "select words similar to ..."): nothing is dropped
+    cb = snap([el("e1", "checkbox", "bunnies")])
+    assert unrequested_toggles("Select words similar to rabbit and click Submit", [{"op": "click", "id": "e1"}], cb) == []

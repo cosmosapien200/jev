@@ -24,6 +24,7 @@ from playwright.async_api import async_playwright
 
 from .engine import Engine
 from .llm import make_llm
+from .observer import instrument
 from .skills import SkillCache
 
 mcp = MCPServer("jev", instructions=(
@@ -37,7 +38,9 @@ async def _engine() -> Engine:
     if "engine" not in _S:
         pw = await async_playwright().start()
         browser = await pw.chromium.launch(headless=os.environ.get("JEV_HEADLESS", "1") != "0")
-        page = await (await browser.new_context(viewport={"width": 1280, "height": 900})).new_page()
+        ctx = await browser.new_context(viewport={"width": 1280, "height": 900})
+        await instrument(ctx)
+        page = await ctx.new_page()
         llm = make_llm(os.environ.get("JEV_LLM", "llamacpp"))
         skills = SkillCache(Path(os.environ.get("JEV_SKILLS", Path.home() / ".cache" / "jev_skills.json")))
         _S.update(pw=pw, browser=browser, page=page, llm=llm,

@@ -38,6 +38,12 @@ It is the only way JEV "sees" a page (no screenshots).
    (`a[href]` → link, `<select>` → combobox, `input[type=checkbox]` → checkbox, `contenteditable` → textbox,
    elements with `onclick`/`tabindex` → button). Only interactive roles are kept: button, link, textbox,
    searchbox, checkbox, radio, switch, tab, menuitem, option, combobox, slider, spinbutton, …
+   **Clickable only through JavaScript** → role `clickable`: plain `<span>`/`<div>`/SVG shapes that get a
+   click listener. An init script (`jev/hooks.js`, registered with `observer.instrument(context)` before the
+   page loads) wraps `addEventListener` and marks every element that receives a click/mousedown/pointer
+   listener; `onclick` properties count too, and so does the outermost element with a pointer cursor
+   (catches handlers delegated to a parent). Not listed: a span inside a real control (the control is listed),
+   an element that wraps real controls, and a parent that only delegates clicks to its pointer-cursor children.
 3. **Drop what a user could not interact with** (`isVisible` + occlusion check):
    zero size, `display:none`, `visibility:hidden`, `aria-hidden`, `hidden`, `inert`, a transparent
    (`opacity:0`) ancestor; a transparent control itself is kept if it is a checkbox/radio or the element that
@@ -46,11 +52,15 @@ It is the only way JEV "sees" a page (no screenshots).
    (`document.elementFromPoint`). That is how the table rows *behind* a modal disappear from the snapshot
    while the modal is open.
 4. **Compute the accessible name** (`nameOf`): `aria-label` → `aria-labelledby` → `<label for>` → wrapping
-   `<label>` → placeholder → button value → title → `name` attribute → inner text → image alt.
+   `<label>` → placeholder → button value → title → `name` attribute → inner text → image alt. An element
+   with no text at all (an icon, a coloured box, an SVG shape) is described by tag, class, colour and id,
+   e.g. `span .star color rgb(255, 215, 0)` or `circle color red #dot`.
 5. **Compute disambiguating context** (`contextOf`). This is what tells two identical "Delete" buttons apart:
    - in a table row: `row: Carol Diaz | carol@acme.io` (other cell texts in the row)
    - in a list item / article / card: `in: <its heading>`
    - inside a dialog: `dialog: Delete Carol Diaz?`; inside a fieldset: `group: Plan`; inside a menu: `menu: …`
+   - an icon with no text: `in: <text of the nearest ancestor that has text>`, so the star of the email
+     from Deva says `in: Deva Morbi. Purus…`
 6. **Read the state** (`stateOf`): disabled, checked, expanded, selected, current value, `<select>` options,
    input type.
 7. **Give each element a stable id**: the first time an element is seen it gets an attribute
@@ -59,6 +69,9 @@ It is the only way JEV "sees" a page (no screenshots).
 8. **Tag the document**: `window.__jevDoc` is a random token created once per document. A new page gets a
    new token, and the executor uses it to know whether an id still belongs to the page it was issued on.
 9. **Collect page text signals**: up to 30 headings, alerts and status messages (e.g. a toast "Settings saved").
+10. **Collect visible page text** (`content`): the text a task may need to *read* but cannot click, one entry per
+   block; table rows come out as `Language | Bengali`. Left out: hidden text, headings (already listed), text
+   inside listed elements, label text (already the control's name).
 
 Cost: one round trip, about 5–20 ms on the test pages (about 600 elements on the news page).
 
@@ -78,6 +91,9 @@ PAGE "Admin · Users" http://127.0.0.1:8765/users.html
   between the task and the element's name, context and options (×3), prefix matches (+1), a bonus for inputs
   (+1.5) and for submit-like buttons (+1), a small penalty for off-screen elements. The rest are summarised
   as `... N less relevant elements omitted`. Document order is preserved.
+- **Page text** goes under `TEXT:` before the elements. Text that only repeats an element's name or context,
+  and a block that repeats the task, are dropped. If it doesn't fit 1,200 characters / 20 blocks, the blocks
+  sharing most words with the task are kept.
 - `render_json_full` is the uncompressed form (every field as JSON). Only the *conventional baseline* uses it.
 - `diff(before, after)` compares two snapshots by semantic key (role, name, context): added, removed,
   changed elements, new texts, URL change. It goes into the `jev_act` result so the caller does not have to
@@ -269,11 +285,16 @@ jev_task('Change the role of "Dan Wu" to "Admin"', expect={"text": "Role updated
         actions revealed new controls (e.g. a tab), (b) a missing value is an option or label visible now
         (e.g. Quantity offers "2"), or (c) an untouched text field could still take it. Otherwise the value
         belongs to a later page, so commit. At most 2 audits per task.
+      - **Switch instructions count too** (`missing_toggles`): "turn off email notifications" is a to-do while
+        the "Email notifications" switch is on and nothing in the plan touches it.
+      - **Settings nobody asked to change** (`unrequested_toggles`): when the task names the switches to change,
+        a planned click on another switch is dropped (and logged) before anything runs.
       - If nothing is committed but the plan claims `done` with values missing, run it and re-plan.
    3. **Execute** the batch (Step 4). If the page changed under it (new document), the rest of the batch is
       dropped and the history says "page changed; re-plan from the new page".
    4. **Observe once** for both verification and the next plan. If the last batch succeeded but the page
-      looks identical, poll for up to 1.5 s (a UI that renders after a timer or fetch). If it still hasn't
+      looks identical, poll for up to 1.5 s (a UI that renders after a timer or fetch). Text that only
+      disappeared (a placeholder removed while the next view renders) does not count as a change. If it still hasn't
       changed, add "those actions had NO visible effect; do not repeat them" to the history.
    5. **Verify**: if the model said `done`, or the caller gave `expect`, check the expectation (or the model's
       own `success_text`). On success, finish. If the model claimed done but the check failed, tell it so in
@@ -312,7 +333,7 @@ when it doesn't know the page well enough to write semantic targets.
 | `bench/tasks.py` | The test cases: start page, task text, expectation, ground-truth check, and the semantic batch a big model would send. **This is the only hand-written part of the benchmark.** |
 | `bench/run.py` | Runs the configurations, checks ground truth, writes results JSON and (with `--trace`) one generated markdown log per run plus `INDEX.md` and `trace.jsonl`. |
 | `bench/report.py` | Turns results JSON into the tables in `RESULTS.md`. |
-| `tests/` | 44 tests: resolver, skills, audit, normalisation, typed grammar (unit); stale ids, occlusion, loading waits, custom dropdowns, idempotent checks, the guard (browser); the full MCP protocol (end to end); remembered paths on the messenger site with a scripted stand-in model (`test_skill_paths.py`); which page a path belongs to and every replay-failure fallback on `sites/portal.html` (`test_skill_cache.py`). |
+| `tests/` | 50 tests: resolver, skills, audit, normalisation, typed grammar (unit); stale ids, occlusion, loading waits, custom dropdowns, idempotent checks, the guard (browser); the full MCP protocol (end to end); remembered paths on the messenger site with a scripted stand-in model (`test_skill_paths.py`); which page a path belongs to and every replay-failure fallback on `sites/portal.html` (`test_skill_cache.py`). |
 
 ## Design rules that run through all of it
 

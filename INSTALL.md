@@ -45,7 +45,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 cd jev
 uv sync
 uv run playwright install chromium
-uv run pytest -q              # 44 tests, about 30 s, no model needed
+uv run pytest -q              # 50 tests, about 35 s, no model needed
 ```
 
 ### 3. Build llama.cpp (for the local model)

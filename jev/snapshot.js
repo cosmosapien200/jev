@@ -11,8 +11,11 @@
   const INTERACTIVE_ROLES = new Set([
     'button', 'link', 'textbox', 'searchbox', 'checkbox', 'radio', 'switch', 'tab',
     'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'combobox', 'slider',
-    'spinbutton', 'treeitem', 'listbox'
+    'spinbutton', 'treeitem', 'listbox', 'clickable'
   ]);
+  // real controls: a JS-clickable span inside one of these is the control's text, not a target
+  const CONTROL_SEL = 'a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=tab],' +
+    '[role=menuitem],[role=option],[role=checkbox],[role=radio],[role=switch],[role=treeitem],[contenteditable=true]';
 
   const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
   const trunc = (s, n = MAX_NAME) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
@@ -71,7 +74,50 @@
     }
     if (el.isContentEditable && el.getAttribute('contenteditable') !== 'false') return 'textbox';
     if (el.hasAttribute('onclick') || (el.tabIndex >= 0 && el.hasAttribute('tabindex'))) return 'button';
+    if (jsClickable(el)) return 'clickable';
     return null;
+  }
+
+  // Clickable only through JavaScript: a click-type listener bound to the element itself (marked by
+  // hooks.js), an onclick/onmousedown property, or the outermost element showing a pointer cursor
+  // (catches handlers delegated to a parent). Not listed when it sits inside a real control, or
+  // when it wraps real controls (they are listed themselves).
+  function jsClickable(el) {
+    if (el === document.body || el === document.documentElement) return false;
+    if (/^(SCRIPT|STYLE|HEAD|LABEL|OPTION|CANVAS|IFRAME|svg)$/.test(el.tagName)) return false;
+    const own = el.__jevClick || typeof el.onclick === 'function' || typeof el.onmousedown === 'function';
+    if (!own) {
+      if (getComputedStyle(el).cursor !== 'pointer') return false;
+      const pp = el.parentElement;
+      if (pp && pp !== document.body && getComputedStyle(pp).cursor === 'pointer') return false;
+    }
+    if (el.parentElement && el.parentElement.closest(CONTROL_SEL)) return false;
+    if (el.querySelector(CONTROL_SEL)) return false;
+    if (own) {
+      // a parent that handles clicks for its children (event delegation): the children, which show
+      // a pointer cursor but have no listener of their own, are the targets; the parent is not
+      const kids = el.getElementsByTagName('*');
+      for (let i = 0; i < kids.length && i < 300; i++) {
+        const k = kids[i];
+        if (!k.__jevClick && typeof k.onclick !== 'function' && getComputedStyle(k).cursor === 'pointer' &&
+            getComputedStyle(el).cursor !== 'pointer') return false;
+      }
+    }
+    return true;
+  }
+
+  // A short description for an element with no text (icon, coloured box, SVG shape).
+  function describe(el) {
+    const tag = el.tagName.toLowerCase();
+    const parts = [tag];
+    const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2) : [];
+    if (cls.length) parts.push('.' + cls.join('.'));
+    const cs = getComputedStyle(el);
+    const col = el.getAttribute('fill') || el.style.backgroundColor || el.style.background ||
+      (el instanceof SVGElement ? cs.fill : cs.backgroundColor);
+    if (col && !/^(rgba\(0, 0, 0, 0\)|transparent|none)$/.test(col)) parts.push('color ' + col);
+    if (el.id && !/^\d/.test(el.id)) parts.push('#' + el.id);
+    return parts.join(' ');
   }
 
   function textOfIds(ids) {
@@ -106,6 +152,7 @@
       if (img) n = clean(img.alt);
     }
     if (!n && el.title) n = clean(el.title);
+    if (!n && (role === 'clickable' || role === 'button' || role === 'link')) n = describe(el);
     return n;
   }
 
@@ -124,6 +171,14 @@
         const h = item.querySelector('h1,h2,h3,h4,h5,h6,[role=heading],strong,b');
         const t = h ? clean(h.innerText) : clean(item.innerText).slice(0, 40);
         if (t && t !== nameOf(el)) parts.push('in: ' + trunc(t, 50));
+      }
+    }
+    if (!parts.length && !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !clean(el.innerText || el.textContent)) {
+      // an icon with no text of its own ("star", "trash"): say which item it belongs to
+      let a = el.parentElement;
+      for (let i = 0; a && a !== document.body && i < 5; i++, a = a.parentElement) {
+        const t = clean(a.innerText);
+        if (t) { parts.push('in: ' + trunc(t, 50)); break; }
       }
     }
     const dlg = el.closest('dialog,[role=dialog],[role=alertdialog]');
@@ -158,6 +213,7 @@
 
   const out = [];
   const seen = new Set();
+  const captured = new Set();
   function walk(root) {
     const all = root.querySelectorAll('*');
     for (const el of all) {
@@ -181,6 +237,7 @@
           }
         }
       }
+      captured.add(el);
       let id = el.getAttribute('data-jev-id');
       if (!id) { id = 'e' + (++W.__jevSeq); el.setAttribute('data-jev-id', id); }
       const name = trunc(nameOf(el, role));
@@ -196,6 +253,55 @@
   }
   walk(document);
 
+  // Visible non-interactive text (table rows, paragraphs, labels of a problem), so the model can
+  // read what the page says, not just what it can click. One entry per block; table cells joined
+  // with " | ". Text inside listed elements and headings is left out (already shown).
+  function pageText() {
+    const vc = new Map(), dc = new Map();
+    const style = (e) => { let s = dc.get(e); if (!s) { s = getComputedStyle(e); dc.set(e, s); } return s; };
+    const shown = (e) => {
+      if (!e || e.nodeType !== 1) return true;
+      if (vc.has(e)) return vc.get(e);
+      const cs = style(e);
+      const v = !(cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0' || e.hidden ||
+                  e.getAttribute('aria-hidden') === 'true') && shown(e.parentElement);
+      vc.set(e, v); return v;
+    };
+    const inListed = (e) => { for (; e && e !== document.body; e = e.parentElement) if (captured.has(e)) return true; return false; };
+    const blockOf = (e) => {
+      while (e && e !== document.body && /^(inline|inline-block|inline-flex|contents)$/.test(style(e).display)) e = e.parentElement;
+      return e || document.body;
+    };
+    const blocks = new Map(), order = [];
+    const tw = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+    let n, budget = 4000;
+    while ((n = tw.nextNode()) && budget-- > 0) {
+      const t = clean(n.nodeValue);
+      if (!t) continue;
+      const p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION|TEXTAREA|SELECT)$/.test(p.tagName)) continue;
+      if (p.closest('h1,h2,h3,[role=heading],[role=alert],[role=status],.toast,output')) continue;
+      if (inListed(p) || !shown(p)) continue;
+      const lab = p.closest('label');  // a label's text is already its control's name
+      if (lab && (lab.control ? captured.has(lab.control) : true)) continue;
+      const r = p.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      const cell = p.closest('td,th,[role=cell],[role=gridcell],[role=columnheader]');
+      const block = cell ? (cell.closest('tr,[role=row]') || cell) : blockOf(p);
+      let b = blocks.get(block);
+      if (!b) { b = { parts: [], cell: null }; blocks.set(block, b); order.push(block); }
+      if (b.parts.length && cell && b.cell !== cell) b.parts.push('|');
+      b.cell = cell; b.parts.push(t);
+    }
+    const res = [];
+    for (const bl of order) {
+      const t = trunc(clean(blocks.get(bl).parts.join(' ')), 200);
+      if (t && !res.includes(t)) res.push(t);
+      if (res.length >= 120) break;
+    }
+    return res;
+  }
+
   // page-level text signals: headings, alerts/status, dialogs (for context + verification)
   const texts = [];
   for (const h of document.querySelectorAll('h1,h2,h3,[role=heading],[role=alert],[role=status],.toast,output')) {
@@ -205,7 +311,7 @@
   }
   return {
     url: location.href, title: document.title, doc: W.__jevDoc,
-    elements: out, texts: [...new Set(texts)].slice(0, 30),
+    elements: out, texts: [...new Set(texts)].slice(0, 30), content: pageText(),
     scroll: { y: Math.round(scrollY), h: document.documentElement.scrollHeight, vh: innerHeight },
   };
 }

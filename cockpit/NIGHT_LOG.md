@@ -84,3 +84,9 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   archive it). Chosen from the batch for reliability: 4/4 passes (5.3–6.5 s learning, 0.9 s on autopilot). If the task
   ever disappears from jev's demo_tasks.py, the tour skips the step. Ran the full 6-step tour live: all green.
 - Offline copy: demo recordings capped (≤4 clean wins per app) → 42 flights, 8.2 MB.
+- **04:38 · gpt-oss-120b comparison: half-done.** Captain + JEV on the shop chore: done, 17.0K frontier tokens, verified.
+  The no-JEV run then hit Groq's daily cap after 2.4K tokens; retry later. That captain run also exposed a **fairness
+  bug**: the captain called jev_task before opening the page, so JEV worked on the page the previous flight left open
+  (Mailpost) and burned 8 model calls there. Now every captain flight (both arms) starts with its start page already
+  open, like a user who has the site in front of them. Verified with gpt-oss-20b (2.9 s, done). The 17K figure above
+  includes that detour, so it is not used in the scorecard.

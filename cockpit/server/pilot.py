@@ -393,6 +393,10 @@ class Cockpit:
 
     async def _captain(self, cap: Captain, kind: str, task, expect, url, guard) -> dict:
         srv = await self.server(kind, guard)
+        # both arms start with the start page already open, like a user who has the site in front of them;
+        # otherwise a captain that skips the open call works on whatever page the previous flight left behind
+        if not self.browser.page.url.split("?")[0].split("#")[0] == url.split("?")[0]:
+            await self.browser.goto(url)
         tools = [t for t in srv.tools if t.name not in SKIP_TOOLS]
         oa_tools = [{"type": "function", "function": {"name": t.name, "description": (t.description or "")[:1500],
                                                       "parameters": t.input_schema}} for t in tools]

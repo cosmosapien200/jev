@@ -1,5 +1,47 @@
 [
  {
+  "id": "20261213-043749-change-a-user-s-role",
+  "mode": "captain",
+  "title": "Change a user's role",
+  "task": "Change the role of \"Dan Wu\" to \"Viewer\"",
+  "app": "users",
+  "site": "http://127.0.0.1:8777/sites/users.html",
+  "status": "done",
+  "route": "direct",
+  "ms": 2855,
+  "local_calls": 0,
+  "frontier_tokens": 5722,
+  "recorded": "2026-12-13 04:37"
+ },
+ {
+  "id": "20261213-043656-search-and-add-to-cart",
+  "mode": "baseline",
+  "title": "Search and add to cart",
+  "task": "Search for \"keyboard\", open the product, and add \"1\" of them in color \"White\" to the cart",
+  "app": "shop",
+  "site": "http://127.0.0.1:8777/sites/shop/index.html",
+  "status": "fail",
+  "route": "none",
+  "ms": 14904,
+  "local_calls": 0,
+  "frontier_tokens": 2409,
+  "recorded": "2026-12-13 04:37"
+ },
+ {
+  "id": "20261213-043538-search-and-add-to-cart",
+  "mode": "captain",
+  "title": "Search and add to cart",
+  "task": "Search for \"keyboard\", open the product, and add \"1\" of them in color \"White\" to the cart",
+  "app": "shop",
+  "site": "http://127.0.0.1:8777/sites/shop/index.html",
+  "status": "done",
+  "route": "direct",
+  "ms": 76790,
+  "local_calls": 9,
+  "frontier_tokens": 17034,
+  "recorded": "2026-12-13 04:36"
+ },
+ {
   "id": "20261213-043419-open-the-email-your-flight-to-lisbon-is-",
   "mode": "direct",
   "title": "Open the email \"Your flight to Lisbon is confirmed\" and\u2026",

@@ -1,4 +1,4 @@
-# news_noisy · batch · rep 2: **PASS** (1.82 s, 1 model calls)
+# news_noisy · batch · rep 2: **PASS** (1.76 s, 1 model calls)
 
 - **Task:** Open the article about "quantum batteries"
 - **Start page:** /news.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"opened": "qb"}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (1618 ms, 1939 prompt tokens of which 278 reused from cache, 77 output tokens)
+## Step 1: model call (1527 ms, 1976 prompt tokens of which 315 reused from cache, 78 output tokens)
 
 ### Input (user message sent to the model)
 

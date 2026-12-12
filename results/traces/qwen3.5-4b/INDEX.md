@@ -11,84 +11,102 @@ Run types (in the file name):
 
 | run | type | result | seconds | model calls | prompt tokens |
 |---|---|---|---|---|---|
-| [chat_send__batch__rep0](chat_send__batch__rep0.md) | JEV | PASS | 2.77 | 2 | 871 |
-| [chat_send__batch__rep1](chat_send__batch__rep1.md) | JEV | PASS | 2.70 | 2 | 871 |
-| [chat_send__batch__rep2](chat_send__batch__rep2.md) | JEV | PASS | 2.74 | 2 | 871 |
-| [chat_send__cache__rep0](chat_send__cache__rep0.md) | JEV cache | PASS | 0.62 | 0 | 0 |
-| [chat_send__cache__rep1](chat_send__cache__rep1.md) | JEV cache | PASS | 0.60 | 0 | 0 |
-| [chat_send__cache__rep2](chat_send__cache__rep2.md) | JEV cache | PASS | 0.56 | 0 | 0 |
-| [chat_send__step_full__rep0](chat_send__step_full__rep0.md) | conventional | PASS | 3.01 | 3 | 2111 |
-| [chat_send__step_full__rep1](chat_send__step_full__rep1.md) | conventional | PASS | 2.91 | 3 | 2111 |
-| [chat_send__step_full__rep2](chat_send__step_full__rep2.md) | conventional | PASS | 2.73 | 3 | 2111 |
-| [flights_combobox__batch__rep0](flights_combobox__batch__rep0.md) | JEV | PASS | 4.97 | 2 | 1026 |
-| [flights_combobox__batch__rep1](flights_combobox__batch__rep1.md) | JEV | PASS | 4.94 | 2 | 1026 |
-| [flights_combobox__batch__rep2](flights_combobox__batch__rep2.md) | JEV | PASS | 5.07 | 2 | 1026 |
-| [flights_combobox__cache__rep0](flights_combobox__cache__rep0.md) | JEV cache | PASS | 1.62 | 0 | 0 |
-| [flights_combobox__cache__rep1](flights_combobox__cache__rep1.md) | JEV cache | PASS | 1.58 | 0 | 0 |
-| [flights_combobox__cache__rep2](flights_combobox__cache__rep2.md) | JEV cache | PASS | 1.42 | 0 | 0 |
-| [flights_combobox__step_full__rep0](flights_combobox__step_full__rep0.md) | conventional | PASS | 8.60 | 5 | 3568 |
-| [flights_combobox__step_full__rep1](flights_combobox__step_full__rep1.md) | conventional | PASS | 7.91 | 5 | 3568 |
-| [flights_combobox__step_full__rep2](flights_combobox__step_full__rep2.md) | conventional | PASS | 8.00 | 5 | 3568 |
-| [news_noisy__batch__rep0](news_noisy__batch__rep0.md) | JEV | PASS | 1.77 | 1 | 1939 |
-| [news_noisy__batch__rep1](news_noisy__batch__rep1.md) | JEV | PASS | 1.26 | 1 | 1939 |
-| [news_noisy__batch__rep2](news_noisy__batch__rep2.md) | JEV | PASS | 1.82 | 1 | 1939 |
-| [news_noisy__cache__rep0](news_noisy__cache__rep0.md) | JEV cache | PASS | 0.18 | 0 | 0 |
-| [news_noisy__cache__rep1](news_noisy__cache__rep1.md) | JEV cache | PASS | 0.17 | 0 | 0 |
-| [news_noisy__cache__rep2](news_noisy__cache__rep2.md) | JEV cache | PASS | 0.18 | 0 | 0 |
+| [chat_send__batch__rep0](chat_send__batch__rep0.md) | JEV | PASS | 2.78 | 2 | 945 |
+| [chat_send__batch__rep1](chat_send__batch__rep1.md) | JEV | PASS | 2.67 | 2 | 945 |
+| [chat_send__batch__rep2](chat_send__batch__rep2.md) | JEV | PASS | 2.67 | 2 | 945 |
+| [chat_send__cache__rep0](chat_send__cache__rep0.md) | JEV cache | PASS | 0.63 | 0 | 0 |
+| [chat_send__cache__rep1](chat_send__cache__rep1.md) | JEV cache | PASS | 0.62 | 0 | 0 |
+| [chat_send__cache__rep2](chat_send__cache__rep2.md) | JEV cache | PASS | 0.59 | 0 | 0 |
+| [chat_send__step_full__rep0](chat_send__step_full__rep0.md) | conventional | PASS | 2.99 | 3 | 2191 |
+| [chat_send__step_full__rep1](chat_send__step_full__rep1.md) | conventional | PASS | 2.89 | 3 | 2191 |
+| [chat_send__step_full__rep2](chat_send__step_full__rep2.md) | conventional | PASS | 2.48 | 3 | 2191 |
+| [flights_combobox__batch__rep0](flights_combobox__batch__rep0.md) | JEV | PASS | 4.57 | 1 | 518 |
+| [flights_combobox__batch__rep1](flights_combobox__batch__rep1.md) | JEV | PASS | 4.54 | 1 | 518 |
+| [flights_combobox__batch__rep2](flights_combobox__batch__rep2.md) | JEV | PASS | 4.60 | 1 | 518 |
+| [flights_combobox__cache__rep0](flights_combobox__cache__rep0.md) | JEV cache | PASS | 1.74 | 0 | 0 |
+| [flights_combobox__cache__rep1](flights_combobox__cache__rep1.md) | JEV cache | PASS | 1.71 | 0 | 0 |
+| [flights_combobox__cache__rep2](flights_combobox__cache__rep2.md) | JEV cache | PASS | 1.71 | 0 | 0 |
+| [flights_combobox__step_full__rep0](flights_combobox__step_full__rep0.md) | conventional | PASS | 8.51 | 5 | 3753 |
+| [flights_combobox__step_full__rep1](flights_combobox__step_full__rep1.md) | conventional | PASS | 8.17 | 5 | 3753 |
+| [flights_combobox__step_full__rep2](flights_combobox__step_full__rep2.md) | conventional | PASS | 8.54 | 5 | 3753 |
+| [messenger_listed__batch__rep0](messenger_listed__batch__rep0.md) | JEV | PASS | 5.96 | 3 | 1546 |
+| [messenger_listed__batch__rep1](messenger_listed__batch__rep1.md) | JEV | PASS | 6.04 | 3 | 1546 |
+| [messenger_listed__batch__rep2](messenger_listed__batch__rep2.md) | JEV | PASS | 6.06 | 3 | 1546 |
+| [messenger_listed__cache__rep0](messenger_listed__cache__rep0.md) | JEV cache | PASS | 8.20 | 4 | 2065 |
+| [messenger_listed__cache__rep1](messenger_listed__cache__rep1.md) | JEV cache | PASS | 8.32 | 4 | 2065 |
+| [messenger_listed__cache__rep2](messenger_listed__cache__rep2.md) | JEV cache | PASS | 8.27 | 4 | 2065 |
+| [messenger_listed__step_full__rep0](messenger_listed__step_full__rep0.md) | conventional | PASS | 2.88 | 3 | 2228 |
+| [messenger_listed__step_full__rep1](messenger_listed__step_full__rep1.md) | conventional | PASS | 2.89 | 3 | 2228 |
+| [messenger_listed__step_full__rep2](messenger_listed__step_full__rep2.md) | conventional | PASS | 2.73 | 3 | 2228 |
+| [messenger_search__batch__rep0](messenger_search__batch__rep0.md) | JEV | PASS | 5.14 | 4 | 2074 |
+| [messenger_search__batch__rep1](messenger_search__batch__rep1.md) | JEV | PASS | 5.11 | 4 | 2074 |
+| [messenger_search__batch__rep2](messenger_search__batch__rep2.md) | JEV | PASS | 5.16 | 4 | 2074 |
+| [messenger_search__cache__rep0](messenger_search__cache__rep0.md) | JEV cache | PASS | 0.84 | 0 | 0 |
+| [messenger_search__cache__rep1](messenger_search__cache__rep1.md) | JEV cache | PASS | 0.84 | 0 | 0 |
+| [messenger_search__cache__rep2](messenger_search__cache__rep2.md) | JEV cache | PASS | 0.83 | 0 | 0 |
+| [messenger_search__step_full__rep0](messenger_search__step_full__rep0.md) | conventional | PASS | 4.51 | 5 | 3503 |
+| [messenger_search__step_full__rep1](messenger_search__step_full__rep1.md) | conventional | PASS | 4.21 | 5 | 3503 |
+| [messenger_search__step_full__rep2](messenger_search__step_full__rep2.md) | conventional | PASS | 4.54 | 5 | 3503 |
+| [news_noisy__batch__rep0](news_noisy__batch__rep0.md) | JEV | PASS | 1.74 | 1 | 1976 |
+| [news_noisy__batch__rep1](news_noisy__batch__rep1.md) | JEV | PASS | 1.25 | 1 | 1976 |
+| [news_noisy__batch__rep2](news_noisy__batch__rep2.md) | JEV | PASS | 1.76 | 1 | 1976 |
+| [news_noisy__cache__rep0](news_noisy__cache__rep0.md) | JEV cache | PASS | 0.22 | 0 | 0 |
+| [news_noisy__cache__rep1](news_noisy__cache__rep1.md) | JEV cache | PASS | 0.19 | 0 | 0 |
+| [news_noisy__cache__rep2](news_noisy__cache__rep2.md) | JEV cache | PASS | 0.17 | 0 | 0 |
 | [news_noisy__step_full__rep0](news_noisy__step_full__rep0.md) | conventional | FAIL | 0.07 | 0 | 0 |
-| [news_noisy__step_full__rep1](news_noisy__step_full__rep1.md) | conventional | FAIL | 0.10 | 0 | 0 |
-| [news_noisy__step_full__rep2](news_noisy__step_full__rep2.md) | conventional | FAIL | 0.08 | 0 | 0 |
-| [settings_tabs__batch__rep0](settings_tabs__batch__rep0.md) | JEV | PASS | 3.48 | 2 | 1042 |
-| [settings_tabs__batch__rep1](settings_tabs__batch__rep1.md) | JEV | PASS | 3.46 | 2 | 1042 |
-| [settings_tabs__batch__rep2](settings_tabs__batch__rep2.md) | JEV | PASS | 3.45 | 2 | 1042 |
-| [settings_tabs__cache__rep0](settings_tabs__cache__rep0.md) | JEV cache | PASS | 0.62 | 0 | 0 |
-| [settings_tabs__cache__rep1](settings_tabs__cache__rep1.md) | JEV cache | PASS | 0.68 | 0 | 0 |
-| [settings_tabs__cache__rep2](settings_tabs__cache__rep2.md) | JEV cache | PASS | 0.65 | 0 | 0 |
-| [settings_tabs__step_full__rep0](settings_tabs__step_full__rep0.md) | conventional | PASS | 4.67 | 5 | 3946 |
-| [settings_tabs__step_full__rep1](settings_tabs__step_full__rep1.md) | conventional | PASS | 3.76 | 5 | 3946 |
-| [settings_tabs__step_full__rep2](settings_tabs__step_full__rep2.md) | conventional | PASS | 3.80 | 5 | 3946 |
-| [shop_multipage__batch__rep0](shop_multipage__batch__rep0.md) | JEV | PASS | 4.85 | 3 | 1588 |
-| [shop_multipage__batch__rep1](shop_multipage__batch__rep1.md) | JEV | PASS | 5.01 | 3 | 1588 |
-| [shop_multipage__batch__rep2](shop_multipage__batch__rep2.md) | JEV | PASS | 5.12 | 3 | 1588 |
-| [shop_multipage__cache__rep0](shop_multipage__cache__rep0.md) | JEV cache | PASS | 1.08 | 0 | 0 |
-| [shop_multipage__cache__rep1](shop_multipage__cache__rep1.md) | JEV cache | PASS | 1.01 | 0 | 0 |
-| [shop_multipage__cache__rep2](shop_multipage__cache__rep2.md) | JEV cache | PASS | 1.04 | 0 | 0 |
-| [shop_multipage__step_full__rep0](shop_multipage__step_full__rep0.md) | conventional | PASS | 7.14 | 7 | 6109 |
-| [shop_multipage__step_full__rep1](shop_multipage__step_full__rep1.md) | conventional | PASS | 7.06 | 7 | 6109 |
-| [shop_multipage__step_full__rep2](shop_multipage__step_full__rep2.md) | conventional | PASS | 5.84 | 7 | 6109 |
-| [signup_form__batch__rep0](signup_form__batch__rep0.md) | JEV | PASS | 4.04 | 1 | 673 |
-| [signup_form__batch__rep1](signup_form__batch__rep1.md) | JEV | PASS | 4.07 | 1 | 673 |
-| [signup_form__batch__rep2](signup_form__batch__rep2.md) | JEV | PASS | 4.08 | 1 | 673 |
-| [signup_form__cache__rep0](signup_form__cache__rep0.md) | JEV cache | PASS | 1.07 | 0 | 0 |
-| [signup_form__cache__rep1](signup_form__cache__rep1.md) | JEV cache | PASS | 1.14 | 0 | 0 |
-| [signup_form__cache__rep2](signup_form__cache__rep2.md) | JEV cache | PASS | 1.08 | 0 | 0 |
-| [signup_form__step_full__rep0](signup_form__step_full__rep0.md) | conventional | PASS | 11.16 | 9 | 10048 |
-| [signup_form__step_full__rep1](signup_form__step_full__rep1.md) | conventional | PASS | 8.74 | 9 | 10048 |
-| [signup_form__step_full__rep2](signup_form__step_full__rep2.md) | conventional | PASS | 8.77 | 9 | 10048 |
-| [table_delete__batch__rep0](table_delete__batch__rep0.md) | JEV | PASS | 2.18 | 2 | 1234 |
-| [table_delete__batch__rep1](table_delete__batch__rep1.md) | JEV | PASS | 2.23 | 2 | 1234 |
-| [table_delete__batch__rep2](table_delete__batch__rep2.md) | JEV | PASS | 2.20 | 2 | 1234 |
-| [table_delete__cache__rep0](table_delete__cache__rep0.md) | JEV cache | PASS | 0.29 | 0 | 0 |
-| [table_delete__cache__rep1](table_delete__cache__rep1.md) | JEV cache | PASS | 0.30 | 0 | 0 |
+| [news_noisy__step_full__rep1](news_noisy__step_full__rep1.md) | conventional | FAIL | 0.08 | 0 | 0 |
+| [news_noisy__step_full__rep2](news_noisy__step_full__rep2.md) | conventional | FAIL | 0.07 | 0 | 0 |
+| [settings_tabs__batch__rep0](settings_tabs__batch__rep0.md) | JEV | PASS | 3.38 | 2 | 1116 |
+| [settings_tabs__batch__rep1](settings_tabs__batch__rep1.md) | JEV | PASS | 3.38 | 2 | 1116 |
+| [settings_tabs__batch__rep2](settings_tabs__batch__rep2.md) | JEV | PASS | 3.38 | 2 | 1116 |
+| [settings_tabs__cache__rep0](settings_tabs__cache__rep0.md) | JEV cache | PASS | 0.68 | 0 | 0 |
+| [settings_tabs__cache__rep1](settings_tabs__cache__rep1.md) | JEV cache | PASS | 0.67 | 0 | 0 |
+| [settings_tabs__cache__rep2](settings_tabs__cache__rep2.md) | JEV cache | PASS | 0.60 | 0 | 0 |
+| [settings_tabs__step_full__rep0](settings_tabs__step_full__rep0.md) | conventional | PASS | 4.79 | 5 | 4135 |
+| [settings_tabs__step_full__rep1](settings_tabs__step_full__rep1.md) | conventional | PASS | 3.94 | 5 | 4135 |
+| [settings_tabs__step_full__rep2](settings_tabs__step_full__rep2.md) | conventional | PASS | 4.88 | 5 | 4135 |
+| [shop_multipage__batch__rep0](shop_multipage__batch__rep0.md) | JEV | PASS | 4.79 | 3 | 1863 |
+| [shop_multipage__batch__rep1](shop_multipage__batch__rep1.md) | JEV | PASS | 4.88 | 3 | 1863 |
+| [shop_multipage__batch__rep2](shop_multipage__batch__rep2.md) | JEV | PASS | 4.91 | 3 | 1863 |
+| [shop_multipage__cache__rep0](shop_multipage__cache__rep0.md) | JEV cache | PASS | 1.07 | 0 | 0 |
+| [shop_multipage__cache__rep1](shop_multipage__cache__rep1.md) | JEV cache | PASS | 1.06 | 0 | 0 |
+| [shop_multipage__cache__rep2](shop_multipage__cache__rep2.md) | JEV cache | PASS | 0.99 | 0 | 0 |
+| [shop_multipage__step_full__rep0](shop_multipage__step_full__rep0.md) | conventional | PASS | 6.32 | 6 | 5626 |
+| [shop_multipage__step_full__rep1](shop_multipage__step_full__rep1.md) | conventional | PASS | 5.65 | 6 | 5626 |
+| [shop_multipage__step_full__rep2](shop_multipage__step_full__rep2.md) | conventional | PASS | 6.32 | 6 | 5626 |
+| [signup_form__batch__rep0](signup_form__batch__rep0.md) | JEV | PASS | 3.96 | 1 | 710 |
+| [signup_form__batch__rep1](signup_form__batch__rep1.md) | JEV | PASS | 3.98 | 1 | 710 |
+| [signup_form__batch__rep2](signup_form__batch__rep2.md) | JEV | PASS | 4.01 | 1 | 710 |
+| [signup_form__cache__rep0](signup_form__cache__rep0.md) | JEV cache | PASS | 1.13 | 0 | 0 |
+| [signup_form__cache__rep1](signup_form__cache__rep1.md) | JEV cache | PASS | 1.12 | 0 | 0 |
+| [signup_form__cache__rep2](signup_form__cache__rep2.md) | JEV cache | PASS | 1.14 | 0 | 0 |
+| [signup_form__step_full__rep0](signup_form__step_full__rep0.md) | conventional | PASS | 10.91 | 9 | 10381 |
+| [signup_form__step_full__rep1](signup_form__step_full__rep1.md) | conventional | PASS | 10.69 | 9 | 10381 |
+| [signup_form__step_full__rep2](signup_form__step_full__rep2.md) | conventional | PASS | 8.65 | 9 | 10381 |
+| [table_delete__batch__rep0](table_delete__batch__rep0.md) | JEV | PASS | 2.23 | 2 | 1308 |
+| [table_delete__batch__rep1](table_delete__batch__rep1.md) | JEV | PASS | 2.24 | 2 | 1308 |
+| [table_delete__batch__rep2](table_delete__batch__rep2.md) | JEV | PASS | 2.26 | 2 | 1308 |
+| [table_delete__cache__rep0](table_delete__cache__rep0.md) | JEV cache | PASS | 0.30 | 0 | 0 |
+| [table_delete__cache__rep1](table_delete__cache__rep1.md) | JEV cache | PASS | 0.29 | 0 | 0 |
 | [table_delete__cache__rep2](table_delete__cache__rep2.md) | JEV cache | PASS | 0.28 | 0 | 0 |
-| [table_delete__step_full__rep0](table_delete__step_full__rep0.md) | conventional | PASS | 1.97 | 2 | 1960 |
-| [table_delete__step_full__rep1](table_delete__step_full__rep1.md) | conventional | PASS | 1.60 | 2 | 1960 |
-| [table_delete__step_full__rep2](table_delete__step_full__rep2.md) | conventional | PASS | 1.53 | 2 | 1960 |
-| [table_role__batch__rep0](table_role__batch__rep0.md) | JEV | PASS | 2.15 | 1 | 849 |
-| [table_role__batch__rep1](table_role__batch__rep1.md) | JEV | PASS | 2.18 | 1 | 849 |
-| [table_role__batch__rep2](table_role__batch__rep2.md) | JEV | PASS | 2.27 | 1 | 849 |
-| [table_role__cache__rep0](table_role__cache__rep0.md) | JEV cache | PASS | 0.41 | 0 | 0 |
-| [table_role__cache__rep1](table_role__cache__rep1.md) | JEV cache | PASS | 0.39 | 0 | 0 |
-| [table_role__cache__rep2](table_role__cache__rep2.md) | JEV cache | PASS | 0.39 | 0 | 0 |
-| [table_role__step_full__rep0](table_role__step_full__rep0.md) | conventional | PASS | 12.08 | 5 | 7909 |
-| [table_role__step_full__rep1](table_role__step_full__rep1.md) | conventional | PASS | 9.92 | 5 | 7909 |
-| [table_role__step_full__rep2](table_role__step_full__rep2.md) | conventional | PASS | 10.03 | 5 | 7909 |
-| [wizard_multistep__batch__rep0](wizard_multistep__batch__rep0.md) | JEV | PASS | 6.74 | 4 | 1995 |
-| [wizard_multistep__batch__rep1](wizard_multistep__batch__rep1.md) | JEV | PASS | 6.76 | 4 | 1995 |
-| [wizard_multistep__batch__rep2](wizard_multistep__batch__rep2.md) | JEV | PASS | 6.72 | 4 | 1995 |
-| [wizard_multistep__cache__rep0](wizard_multistep__cache__rep0.md) | JEV cache | PASS | 1.25 | 0 | 0 |
-| [wizard_multistep__cache__rep1](wizard_multistep__cache__rep1.md) | JEV cache | PASS | 1.23 | 0 | 0 |
-| [wizard_multistep__cache__rep2](wizard_multistep__cache__rep2.md) | JEV cache | PASS | 1.20 | 0 | 0 |
-| [wizard_multistep__step_full__rep0](wizard_multistep__step_full__rep0.md) | conventional | PASS | 12.40 | 10 | 6488 |
-| [wizard_multistep__step_full__rep1](wizard_multistep__step_full__rep1.md) | conventional | PASS | 12.60 | 10 | 6488 |
-| [wizard_multistep__step_full__rep2](wizard_multistep__step_full__rep2.md) | conventional | PASS | 12.30 | 10 | 6488 |
+| [table_delete__step_full__rep0](table_delete__step_full__rep0.md) | conventional | PASS | 1.99 | 2 | 2034 |
+| [table_delete__step_full__rep1](table_delete__step_full__rep1.md) | conventional | PASS | 1.60 | 2 | 2034 |
+| [table_delete__step_full__rep2](table_delete__step_full__rep2.md) | conventional | PASS | 1.54 | 2 | 2034 |
+| [table_role__batch__rep0](table_role__batch__rep0.md) | JEV | PASS | 7.22 | 3 | 2764 |
+| [table_role__batch__rep1](table_role__batch__rep1.md) | JEV | PASS | 7.28 | 3 | 2764 |
+| [table_role__batch__rep2](table_role__batch__rep2.md) | JEV | PASS | 7.24 | 3 | 2764 |
+| [table_role__cache__rep0](table_role__cache__rep0.md) | JEV cache | PASS | 0.54 | 0 | 0 |
+| [table_role__cache__rep1](table_role__cache__rep1.md) | JEV cache | PASS | 0.54 | 0 | 0 |
+| [table_role__cache__rep2](table_role__cache__rep2.md) | JEV cache | PASS | 0.54 | 0 | 0 |
+| [table_role__step_full__rep0](table_role__step_full__rep0.md) | conventional | PASS | 3.81 | 2 | 3144 |
+| [table_role__step_full__rep1](table_role__step_full__rep1.md) | conventional | PASS | 3.02 | 2 | 3144 |
+| [table_role__step_full__rep2](table_role__step_full__rep2.md) | conventional | PASS | 3.40 | 2 | 3144 |
+| [wizard_multistep__batch__rep0](wizard_multistep__batch__rep0.md) | JEV | PASS | 5.55 | 3 | 1566 |
+| [wizard_multistep__batch__rep1](wizard_multistep__batch__rep1.md) | JEV | PASS | 5.59 | 3 | 1566 |
+| [wizard_multistep__batch__rep2](wizard_multistep__batch__rep2.md) | JEV | PASS | 5.61 | 3 | 1566 |
+| [wizard_multistep__cache__rep0](wizard_multistep__cache__rep0.md) | JEV cache | PASS | 0.99 | 0 | 0 |
+| [wizard_multistep__cache__rep1](wizard_multistep__cache__rep1.md) | JEV cache | PASS | 1.00 | 0 | 0 |
+| [wizard_multistep__cache__rep2](wizard_multistep__cache__rep2.md) | JEV cache | PASS | 0.95 | 0 | 0 |
+| [wizard_multistep__step_full__rep0](wizard_multistep__step_full__rep0.md) | conventional | PASS | 12.05 | 10 | 6858 |
+| [wizard_multistep__step_full__rep1](wizard_multistep__step_full__rep1.md) | conventional | PASS | 12.22 | 10 | 6858 |
+| [wizard_multistep__step_full__rep2](wizard_multistep__step_full__rep2.md) | conventional | PASS | 12.15 | 10 | 6858 |

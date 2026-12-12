@@ -13,7 +13,7 @@ import re
 import time
 from dataclasses import dataclass, field
 
-from .executor import BatchResult, Executor, canonicalize, check_expect
+from .executor import RISKY, BatchResult, Executor, canonicalize, check_expect
 from .observer import Snapshot, approx_tokens, diff, render
 from .planner import plan
 from .skills import SkillCache, template
@@ -50,6 +50,8 @@ def _fmt_step(s) -> str:
         tgt = f'{tgt} ({s.key[0]} "{s.key[1]}")' if a.get("id") else tgt
     v = f' "{a.get("value")}"' if a.get("value") else ""
     r = f" -> {s.resolved}" if s.resolved and s.resolved != a.get("id") else ""
+    if s.op == "skipped":
+        return f'{a["op"]} {tgt}{v}: {s.error}'
     return f'{a["op"]} {tgt}{v}{r}: {"ok" if s.ok else "FAILED " + s.error}'
 
 
@@ -105,9 +107,29 @@ def dedupe_consecutive(steps: list[dict]) -> list[dict]:
     return out
 
 
+def drop_misplaced_fills(steps: list[dict]) -> list[dict]:
+    """A value typed into one field and later typed into a different field was a mistake the first
+    time (e.g. a message typed into the search box): drop that fill and an Enter pressed right after it."""
+    out, skip_press_on = [], None
+    for i, s in enumerate(steps):
+        if skip_press_on is not None:
+            if s["op"] == "press" and s.get("key") == skip_press_on:
+                continue
+            skip_press_on = None
+        if s["op"] == "fill" and s.get("value") and any(
+                t["op"] == "fill" and t.get("value") == s["value"] and t.get("key") != s.get("key")
+                for t in steps[i + 1:]):
+            skip_press_on = s.get("key")
+            continue
+        out.append(s)
+    return out
+
+
 def clean_trajectory(steps: list[dict]) -> list[dict]:
     """Keep only the final attempt of a run before caching it as a skill: drop everything
-    before the last restart (last re-occurrence of the first step) and consecutive repeats."""
+    before the last restart (last re-occurrence of the first step), consecutive repeats and
+    values first typed into the wrong field."""
+    steps = drop_misplaced_fills(steps)
     if not steps:
         return steps
     first = (steps[0]["op"], steps[0].get("key"), steps[0].get("value"))
@@ -118,6 +140,49 @@ def clean_trajectory(steps: list[dict]) -> list[dict]:
             continue
         out.append(s)
     return out
+
+
+def _mark_optional(steps: list[dict]) -> list[dict]:
+    """A remembered plain click inside a dialog (e.g. "Got it" on a one-time tip) may not be needed
+    next time. Mark it optional so replay skips it when that dialog is absent. Never for the last
+    step or for buttons that commit or destroy something: skipping those would change the outcome."""
+    for i, s in enumerate(steps):
+        k = s.get("key")
+        if (s["op"] == "click" and k and re.search(r"(^|; )dialog:", k[2] or "") and i < len(steps) - 1
+                and not COMMIT.search(k[1] or "") and not RISKY.search(k[1] or "")):
+            s["optional"] = True
+    return steps
+
+
+SEARCH_NAME = re.compile(r"search|find|filter|look ?up", re.I)
+
+
+def _looks_like_name(v: str) -> bool:
+    words = v.split()
+    return (0 < len(words) <= 5 and v[-1:] not in "?!.,"
+            and all(w[0].isupper() or w[0].isdigit() for w in words if w[0].isalpha() or w[0].isdigit()))
+
+
+def search_hint(task: str, snap: Snapshot, done_steps: list[dict]) -> str:
+    """Deterministic hint: quoted task values that appear nowhere on the page, when the page has a
+    search box. Small models otherwise pick a visible look-alike (another contact) instead of searching."""
+    boxes = [e for e in snap.elements if e["role"] == "searchbox"
+             or (e["role"] in ("textbox", "combobox") and SEARCH_NAME.search(e["name"] or ""))]
+    if not boxes:
+        return ""
+    _, vals = template(task)
+    used = {str(d.get("value", "")).lower() for d in done_steps}
+    hay = " ".join([" ".join([e["name"] or "", e.get("ctx") or "", str((e.get("state") or {}).get("value", ""))])
+                    for e in snap.elements] + list(snap.texts)).lower()
+    # only values that look like a name/title ("Priya Nair", "Hotel Aurora") are things to find;
+    # free text such as a message body is naturally absent and must not be searched for
+    absent = [v for v in vals if v.lower() not in hay and v.lower() not in used and _looks_like_name(v)]
+    if not absent:
+        return ""
+    b = boxes[0]
+    return (f"NOTE: not on this page: {', '.join(chr(34) + v + chr(34) for v in absent)}. If one of them is "
+            f"something to find (a person, item, record), do not pick a different one: type it into "
+            f"[{b['id']}] {b['role']} \"{b['name']}\" first and wait for the results.\n")
 
 
 def _on_page(lit: str, snap: Snapshot) -> bool:
@@ -161,18 +226,36 @@ class Engine:
         start_url = self.page.url
         done_steps = []  # executed steps (with semantic keys) for the skill cache
 
-        # 1. skill cache replay: zero inference
-        if use_cache and self.skills and (cached := self.skills.lookup(start_url, task)):
-            br = await self.ex.run(cached, stop_on_page_change=False)
-            rep.actions += ["[cache] " + _fmt_step(s) for s in br.steps]
-            rep.trace.append({"step": 0, "kind": "cache replay", "executed": list(rep.actions)})
-            ok, why = await check_expect(self.page, expect) if expect else (br.ok and not br.stopped_reason, "")
-            if br.ok and not br.stopped_reason and ok:
-                rep.status, rep.reason, rep.used_cache = "done", "replayed cached skill", True
-                return self._finish(rep, t0, n_calls0)
-            rep.actions.append(f"[cache] replay failed ({br.stopped_reason or why}); falling back to planner")
+        # 1. skill cache replay: zero inference. Try each remembered path in turn. A path that
+        # fails before doing anything left the page untouched, so the next one can be tried. A
+        # path that fails partway has changed the page: keep what it did (the model continues
+        # from there, and the saved skill must include those steps).
+        replayed: list[str] = []
+        if use_cache and self.skills:
+            variants = [_mark_optional(v) for v in self.skills.lookup_all(start_url, task)]
+            for vi, cached in enumerate(variants):
+                br = await self.ex.run(cached, stop_on_page_change=False)
+                lines = [_fmt_step(s) for s in br.steps]
+                rep.actions += [f"[cache {vi + 1}/{len(variants)}] " + l for l in lines]
+                rep.trace.append({"step": 0, "kind": "cache replay", "variant": vi + 1,
+                                  "executed": [f"[path {vi + 1}/{len(variants)}] " + l for l in lines]})
+                ok, why = await check_expect(self.page, expect) if expect else (br.ok and not br.stopped_reason, "")
+                if br.ok and not br.stopped_reason and ok:
+                    rep.status, rep.reason, rep.used_cache = "done", f"replayed cached skill (path {vi + 1})", True
+                    self.skills.promote(start_url, task, vi)
+                    return self._finish(rep, t0, n_calls0)
+                did = [s for s in br.steps if s.ok and s.op != "skipped"]
+                rep.actions.append(f"[cache {vi + 1}/{len(variants)}] replay failed ({br.stopped_reason or why}) "
+                                   f"after {len(did)} of {len(cached)} steps")
+                if did:
+                    done_steps = [{"op": s.op or s.action["op"], "value": s.action.get("value", ""), "key": s.key}
+                                  for s in did]
+                    replayed = [_fmt_step(s) for s in did]
+                    break
+            if variants:
+                rep.actions.append("[cache] falling back to the planner")
 
-        history: list[str] = []
+        history: list[str] = (["(already done, by replaying a remembered path:)"] + replayed) if replayed else []
         note = ""
         audits = 0
         snap = await self.ex.observe()
@@ -181,7 +264,8 @@ class Engine:
             try:
                 try:
                     out, call, page_txt = await plan(self.llm, task, snap, history, mode=self.mode,
-                                                     compress=self.compress, max_elements=self.max_elements, note=note)
+                                                     compress=self.compress, max_elements=self.max_elements,
+                                                     note=note + search_hint(task, snap, done_steps))
                 except Exception as ex:  # model server error, e.g. prompt larger than the context window
                     up = getattr(ex, "user_prompt", "")
                     rep.trace.append({"step": step + 1, "kind": "plan", "user_prompt": up,

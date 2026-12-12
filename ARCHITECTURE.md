@@ -196,8 +196,16 @@ The batch stops at the first error, at a page change (for id-based actions), or 
 - **Stored steps** keep each element's semantic key (role, name, context) and value, with slots substituted.
   A context that mentions a parameter is reduced to that parameter (`row: {0} | dan@acme.io` → `{0}`), so the
   old row's details don't leak into the replay.
+- **Several paths per task** (up to 3), most recently successful first. Example: "click the contact" (when
+  listed) and "search, then click the contact" (when not).
 - **Lookup** fills the slots with the new values: `Send "yo" to "Ann Lee"` replays with
   `("button", "Ann Lee", "")` and value `"yo"`.
+- **Replay never guesses**: a remembered step must find an element with exactly the remembered name (only the
+  context may differ). "Omar Wu" never falls back to "Dan Wu".
+- **Optional popup steps**: a remembered plain click inside a dialog ("Got it" on a one-time tip) is skipped
+  when that dialog isn't there. Never for the last step or for delete/send/confirm-type buttons.
+- **Cleaning before saving**: only the final attempt is kept, repeats are removed, and a value first typed
+  into the wrong field (a message typed into the search box) is dropped.
 
 ---
 
@@ -230,11 +238,17 @@ deliberately mislabelled scenario needed repairs).
 jev_task('Change the role of "Dan Wu" to "Admin"', expect={"text": "Role updated"})
 ```
 
-1. **Skill cache.** If a skill matches (Step 6), replay it with the executor. If replay succeeds and `expect`
-   holds, return `done`: **zero model calls**. Otherwise note the failure and fall through to planning.
+1. **Skill cache.** Try each remembered path (Step 6) in order. If one succeeds and `expect` holds, return
+   `done`: **zero model calls**. A path that fails *before doing anything* left the page untouched, so the
+   next path is tried. A path that fails *partway* has changed the page: its done steps are kept, the model is
+   told "(already done, by replaying a remembered path: …)", and when the task succeeds the saved path is
+   those steps plus the model's, so it is complete.
 2. **Observe** the page (Step 1).
 3. **Loop**, up to `max_steps` (8):
-   1. **Plan** (Step 5): one model call returns a batch.
+   1. **Plan** (Step 5): one model call returns a batch. Before the call, code adds a **search hint** when a
+      quoted task value that looks like a name (Capitalised Words) appears nowhere on the page and the page has a
+      search box: "not on this page: "Priya Nair" … type it into [e3] searchbox "Search contacts" first". Without
+      it the 4B model clicked a visible look-alike contact instead of searching.
    2. **Audit the plan** (deterministic, before anything runs):
       - Find the first *commit* click in the plan (save, submit, send, create, confirm, apply, add to cart,
         place order, book, pay, finish, done, update, register, sign up, search).
@@ -285,11 +299,11 @@ when it doesn't know the page well enough to write semantic targets.
 | `jev/mcp_server.py` | MCP tools `jev_open`, `jev_observe`, `jev_act`, `jev_task`, `jev_confirm`. Owns one browser page, one engine, the skill cache file (`~/.cache/jev_skills.json`) and the pending guarded action. |
 | `jev/serve_model.py` | Starts `llama-server` with a tuned preset per model (all layers on GPU for dense models; experts on CPU with a GPU expert cache for the 35B MoE). |
 | `jev/llm.py` | llama.cpp and Ollama clients with the same interface. |
-| `sites/` | The controlled test website: chat, signup form, admin table with a confirm modal, 4-page shop, tabbed settings with switches, flight search with an async custom dropdown, a 300-link news page, a 3-step wizard. Each app records what happened in `localStorage`; that is the ground truth. |
+| `sites/` | The controlled test website: chat, signup form, admin table with a confirm modal, 4-page shop, tabbed settings with switches, flight search with an async custom dropdown, a 300-link news page, a 3-step wizard, a messenger where only 4 contacts are listed and the rest must be searched (`?tip=1` adds a one-time popup). Each app records what happened in `localStorage`; that is the ground truth. |
 | `bench/tasks.py` | The test cases: start page, task text, expectation, ground-truth check, and the semantic batch a big model would send. **This is the only hand-written part of the benchmark.** |
 | `bench/run.py` | Runs the configurations, checks ground truth, writes results JSON and (with `--trace`) one generated markdown log per run plus `INDEX.md` and `trace.jsonl`. |
 | `bench/report.py` | Turns results JSON into the tables in `RESULTS.md`. |
-| `tests/` | 28 tests: resolver, skills, audit, normalisation, typed grammar (unit); stale ids, occlusion, loading waits, custom dropdowns, idempotent checks, the guard (browser); the full MCP protocol (end to end). |
+| `tests/` | 33 tests: resolver, skills, audit, normalisation, typed grammar (unit); stale ids, occlusion, loading waits, custom dropdowns, idempotent checks, the guard (browser); the full MCP protocol (end to end); remembered paths on the messenger site with a scripted stand-in model (`test_skill_paths.py`). |
 
 ## Design rules that run through all of it
 

@@ -267,6 +267,11 @@ class Executor:
                         res.stopped_reason, res.remaining = "page_changed", actions[i:]
                         break
                     eid, snap, err = await self._find(snap, a, dirty)
+                    if not eid and a.get("optional"):
+                        # a remembered popup step whose popup did not appear this time
+                        res.steps.append(StepResult(a, True, (time.perf_counter() - t0) * 1000,
+                                                    "skipped: not on the page (optional popup step)", op="skipped"))
+                        continue
                     if not eid:
                         res.steps.append(StepResult(a, False, (time.perf_counter() - t0) * 1000, err))
                         res.stopped_reason = "page_changed" if (a.get("id") and stop_on_page_change) else "error"

@@ -176,3 +176,34 @@ def test_cache_keeps_full_run_when_trim_loses_a_value():
     empty = Snapshot("", "", [], [], {})
     assert missing_values(task, clean_trajectory(steps), [], empty) == ["1850"]
     assert missing_values(task, dedupe_consecutive(steps), [], empty) == []
+
+
+def test_partial_name_overlap_is_not_a_match():
+    from jev.resolver import resolve, resolve_key
+    els = [{"id": f"e{i}", "role": "button", "name": n, "ctx": "", "state": {}, "inView": True}
+           for i, n in enumerate(["Alice Chen", "Bob Kumar", "Dan Wu"])]
+    snap = Snapshot("u", "t", els, [], {})
+    assert resolve(snap, 'button "Omar Wu"').id is None          # shares only "Wu" with Dan Wu
+    assert resolve_key(snap, ("button", "Omar Wu", "")) is None   # replay waits instead of guessing
+    assert resolve_key(snap, ("button", "Dan Wu", "in: Recent")) == "e2"  # context may differ, name may not
+
+
+def test_search_hint_names_absent_values_only_when_a_search_box_exists():
+    from jev.engine import search_hint
+    el = lambda i, role, name: {"id": i, "role": role, "name": name, "ctx": "", "state": {}, "inView": True}
+    task = 'Send the message "hi" to "Priya Nair"'
+    with_box = Snapshot("u", "t", [el("e1", "searchbox", "Search contacts"), el("e2", "button", "Bob Kumar")], [], {})
+    h = search_hint(task, with_box, [])
+    assert '"Priya Nair"' in h and "[e1] searchbox" in h and '"hi"' not in h  # message text is not searched for
+    assert search_hint(task, Snapshot("u", "t", [el("e2", "button", "Bob Kumar")], [], {}), []) == ""
+    listed = Snapshot("u", "t", [el("e1", "searchbox", "Search contacts"), el("e2", "button", "Priya Nair")], [], {})
+    assert '"Priya Nair"' not in search_hint(task, listed, [])
+
+
+def test_value_typed_into_the_wrong_field_is_not_remembered():
+    from jev.engine import clean_trajectory
+    sb, box = ("searchbox", "Search contacts", ""), ("textbox", "Write a message", "")
+    steps = [{"op": "click", "value": "", "key": ("button", "Bob Kumar", "")},
+             {"op": "fill", "value": "On my way", "key": sb}, {"op": "press", "value": "Enter", "key": sb},
+             {"op": "fill", "value": "On my way", "key": box}, {"op": "press", "value": "Enter", "key": box}]
+    assert [s["key"][1] for s in clean_trajectory(steps)] == ["Bob Kumar", "Write a message", "Write a message"]

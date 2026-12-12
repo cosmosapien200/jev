@@ -1,17 +1,17 @@
 qwen3.5-4b loaded in 1.0s
-  [step_full] chat_send: OK  3.01s llm=3 ptok=2111 status=done expectation met
+  [step_full] chat_send: OK  2.99s llm=3 ptok=2191 status=done expectation met
        click e4 (button "Bob Kumar"): ok
        fill e7 (textbox "Write a message") "Running 10 minutes late": ok
        click e8 (button "Send message"): ok
-  [batch] chat_send: OK  2.77s llm=2 ptok=871 status=done expectation met
+  [batch] chat_send: OK  2.78s llm=2 ptok=945 status=done expectation met
        click e4 (button "Bob Kumar"): ok
        fill e7 (textbox "Write a message") "Running 10 minutes late": ok
        press e8 (button "Send message") "Enter": ok
-  [cache] chat_send: OK  0.62s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Alice Chen') -> e3: ok
-       [cache] fill ('textbox', 'Write a message') "See you at 5" -> e7: ok
-       [cache] press ('button', 'Send message') "Enter" -> e8: ok
-  [step_full] signup_form: OK  11.16s llm=9 ptok=10048 status=done expectation met
+  [cache] chat_send: OK  0.63s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Alice Chen') -> e3: ok
+       [cache 1/2] fill ('textbox', 'Write a message') "See you at 5" -> e7: ok
+       [cache 1/2] press ('button', 'Send message') "Enter" -> e8: ok
+  [step_full] signup_form: OK  10.91s llm=9 ptok=10381 status=done expectation met
        fill e1 (textbox "First name") "Priya": ok
        fill e2 (textbox "Last name") "Sharma": ok
        fill e3 (textbox "Work email") "priya@example.com": ok
@@ -21,115 +21,114 @@ qwen3.5-4b loaded in 1.0s
        uncheck e9 (checkbox "Send me product news") "Send me product news": ok
        click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
        click e11 (button "Create account") "Create account": ok
-  [batch] signup_form: OK  4.04s llm=1 ptok=673 status=done expectation met
+  [batch] signup_form: OK  3.96s llm=1 ptok=710 status=done expectation met
        fill e1 (textbox "First name") "Priya": ok
        fill e2 (textbox "Last name") "Sharma": ok
        fill e3 (textbox "Work email") "priya@example.com": ok
        select e4 (combobox "Country") "India": ok
        select e5 (combobox "Team size") "11-50": ok
        click e7 (radio "Pro") "Pro": ok
-       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       click e9 (checkbox "Send me product news") "Send me product news": ok
        click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
        click e11 (button "Create account") "Create account": ok
-  [cache] signup_form: OK  1.07s llm=0 ptok=0 status=done replayed cached skill
-       [cache] fill ('textbox', 'First name') "Priya" -> e1: ok
-       [cache] fill ('textbox', 'Last name') "Sharma" -> e2: ok
-       [cache] fill ('textbox', 'Work email') "priya@example.com" -> e3: ok
-       [cache] select ('combobox', 'Country') "India" -> e4: ok
-       [cache] select ('combobox', 'Team size') "11-50" -> e5: ok
-       [cache] click ('radio', 'Pro') "Pro" -> e7: ok
-       [cache] uncheck ('checkbox', 'Send me product news') "Send me product news" -> e9: ok
-       [cache] click ('checkbox', 'I agree to the Terms of Service') "I agree to the Terms of Service" -> e10: ok
-       [cache] click ('button', 'Create account') "Create account" -> e11: ok
-  [step_full] table_delete: OK  1.97s llm=2 ptok=1960 status=done expectation met
+  [cache] signup_form: OK  1.13s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] fill ('textbox', 'First name') "Priya" -> e1: ok
+       [cache 1/2] fill ('textbox', 'Last name') "Sharma" -> e2: ok
+       [cache 1/2] fill ('textbox', 'Work email') "priya@example.com" -> e3: ok
+       [cache 1/2] select ('combobox', 'Country') "India" -> e4: ok
+       [cache 1/2] select ('combobox', 'Team size') "11-50" -> e5: ok
+       [cache 1/2] click ('radio', 'Pro') "Pro" -> e7: ok
+       [cache 1/2] click ('checkbox', 'Send me product news') "Send me product news" -> e9: ok
+       [cache 1/2] click ('checkbox', 'I agree to the Terms of Service') "I agree to the Terms of Service" -> e10: ok
+       [cache 1/2] click ('button', 'Create account') "Create account" -> e11: ok
+  [step_full] table_delete: OK  1.99s llm=2 ptok=2034 status=done expectation met
        click e13 (button "Delete"): ok
        click e24 (button "Yes, delete") "Yes, delete": ok
-  [batch] table_delete: OK  2.18s llm=2 ptok=1234 status=done expectation met
+  [batch] table_delete: OK  2.23s llm=2 ptok=1308 status=done expectation met
        click e13 (button "Delete") "Delete": ok
        click e24 (button "Yes, delete") "Yes, delete": ok
-  [cache] table_delete: OK  0.29s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Delete') "Delete" -> e22: ok
-       [cache] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok
-  [step_full] table_role: OK  12.08s llm=5 ptok=7909 status=done expectation met
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
+  [cache] table_delete: OK  0.30s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Delete') "Delete" -> e22: ok
+       [cache 1/2] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok
+  [step_full] table_role: OK  3.81s llm=2 ptok=3144 status=done expectation met
        click e15 (button "Edit"): ok
        select e14 (combobox "Role") "Admin": ok
-  [batch] table_role: OK  2.15s llm=1 ptok=849 status=done expectation met
+  [batch] table_role: OK  7.22s llm=3 ptok=2764 status=done expectation met
        click e15 (button "Edit"): ok
+       click e15 (button "Edit") "button "Edit" <row: Dan Wu | dan@acme.io>": ok
        select e14 (combobox "Role") "Admin": ok
        press e15 (button "Edit") "Enter": ok
-  [cache] table_role: OK  0.41s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Edit') -> e18: ok
-       [cache] select ('combobox', 'Role') "Editor" -> e17: ok
-       [cache] press ('button', 'Edit') "Enter" -> e18: ok
-  [step_full] shop_multipage: OK  7.14s llm=7 ptok=6109 status=done expectation met
-       fill e2 (searchbox "Search products") "earbuds": ok
-       click e3 (button "Search"): ok
-       click e5 (link "View details") "View details": ok
-       select e6 (combobox "Color") "White": ok
-       [audit] values ['2'] not entered yet; commit held back, re-planning
-       select e5 (combobox "Quantity") "2": ok
-       click e7 (button "Add to cart") "Add to cart": ok
-  [batch] shop_multipage: OK  4.85s llm=3 ptok=1588 status=done expectation met
+  [cache] table_role: OK  0.54s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Edit') -> e18: ok
+       [cache 1/2] click ('button', 'Edit') "button "Edit" <row: Eve Moss | dan@acme.io>" -> e18: ok
+       [cache 1/2] select ('combobox', 'Role') "Editor" -> e17: ok
+       [cache 1/2] press ('button', 'Edit') "Enter" -> e18: ok
+  [step_full] shop_multipage: OK  6.32s llm=6 ptok=5626 status=done expectation met
        fill e2 (searchbox "Search products") "earbuds": ok
        press e2 (searchbox "Search products") "Enter": ok
        click e5 (link "View details") "View details": ok
        select e5 (combobox "Quantity") "2": ok
        select e6 (combobox "Color") "White": ok
        click e7 (button "Add to cart") "Add to cart": ok
-  [cache] shop_multipage: OK  1.08s llm=0 ptok=0 status=done replayed cached skill
-       [cache] fill ('searchbox', 'Search products') "earbuds" -> e2: ok
-       [cache] press ('searchbox', 'Search products') "Enter" -> e2: ok
-       [cache] click ('link', 'View details') "View details" -> e5: ok
-       [cache] select ('combobox', 'Quantity') "2" -> e5: ok
-       [cache] select ('combobox', 'Color') "White" -> e6: ok
-       [cache] click ('button', 'Add to cart') "Add to cart" -> e7: ok
-  [step_full] settings_tabs: OK  4.68s llm=5 ptok=3946 status=done expectation met
+  [batch] shop_multipage: OK  4.79s llm=3 ptok=1863 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart") "Add to cart": ok
+  [cache] shop_multipage: OK  1.07s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] fill ('searchbox', 'Search products') "earbuds" -> e2: ok
+       [cache 1/2] press ('button', 'Search') "Enter" -> e3: ok
+       [cache 1/2] click ('link', 'View details') "View details" -> e5: ok
+       [cache 1/2] select ('combobox', 'Quantity') "2" -> e5: ok
+       [cache 1/2] select ('combobox', 'Color') "White" -> e6: ok
+       [cache 1/2] click ('button', 'Add to cart') "Add to cart" -> e7: ok
+  [step_full] settings_tabs: OK  4.80s llm=5 ptok=4135 status=done expectation met
        click e2 (tab "Notifications"): ok
        click e8 (switch "Email notifications"): ok
        select e11 (combobox "Digest day") "Friday": ok
-       click e9 (switch "Push notifications"): ok
+       click e9 (switch "Push notifications") "Push notifications": ok
        click e6 (button "Save changes") "Save changes": ok
-  [batch] settings_tabs: OK  3.48s llm=2 ptok=1042 status=done expectation met
+  [batch] settings_tabs: OK  3.38s llm=2 ptok=1116 status=done expectation met
        click e2 (tab "Notifications") "Notifications": ok
        [audit] values ['Friday'] not entered yet; commit held back, re-planning
        click e9 (switch "Push notifications") "Push notifications": ok
        click e8 (switch "Email notifications") "Email notifications": ok
        click e11 (combobox "Digest day") "Friday": ok
        click e6 (button "Save changes") "Save changes": ok
-  [cache] settings_tabs: OK  0.62s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('tab', 'Notifications') "Notifications" -> e2: ok
-       [cache] click ('switch', 'Push notifications') "Push notifications" -> e9: ok
-       [cache] click ('switch', 'Email notifications') "Email notifications" -> e8: ok
-       [cache] select ('combobox', 'Digest day') "Friday" -> e11: ok
-       [cache] click ('button', 'Save changes') "Save changes" -> e6: ok
-  [step_full] flights_combobox: OK  8.60s llm=5 ptok=3568 status=done expectation met
+  [cache] settings_tabs: OK  0.68s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('tab', 'Notifications') "Notifications" -> e2: ok
+       [cache 1/2] click ('switch', 'Push notifications') "Push notifications" -> e9: ok
+       [cache 1/2] click ('switch', 'Email notifications') "Email notifications" -> e8: ok
+       [cache 1/2] select ('combobox', 'Digest day') "Friday" -> e11: ok
+       [cache 1/2] click ('button', 'Save changes') "Save changes" -> e6: ok
+  [step_full] flights_combobox: OK  8.51s llm=5 ptok=3753 status=done expectation met
        fill e1 (combobox "From") "Bengaluru": ok
        fill e2 (combobox "To") "Tokyo": ok
        click e5 (checkbox "Nonstop only"): ok
        fill e4 (spinbutton "Passengers") "2": ok
        click e6 (button "Search flights"): ok
-  [batch] flights_combobox: OK  4.97s llm=2 ptok=1026 status=done expectation met
+  [batch] flights_combobox: OK  4.57s llm=1 ptok=518 status=done expectation met
        fill e1 (combobox "From") "Bengaluru": ok
        fill e2 (combobox "To") "Tokyo": ok
-       click e5 (checkbox "Nonstop only"): ok
-       [audit] values ['2'] not entered yet; commit held back, re-planning
-       fill e4 (spinbutton "Passengers") "2": ok
+       fill e3 (textbox "Departure date") "2023-10-01": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "Nonstop only": ok
        click e6 (button "Search flights") "Search flights": ok
-  [cache] flights_combobox: OK  1.62s llm=0 ptok=0 status=done replayed cached skill
-       [cache] select ('combobox', 'From') "Bengaluru" -> e1: ok
-       [cache] select ('combobox', 'To') "Tokyo" -> e2: ok
-       [cache] click ('checkbox', 'Nonstop only') -> e5: ok
-       [cache] fill ('spinbutton', 'Passengers') "2" -> e4: ok
-       [cache] click ('button', 'Search flights') "Search flights" -> e6: ok
+  [cache] flights_combobox: OK  1.74s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] select ('combobox', 'From') "Bengaluru" -> e1: ok
+       [cache 1/2] select ('combobox', 'To') "Tokyo" -> e2: ok
+       [cache 1/2] fill ('textbox', 'Departure date') "2023-10-01" -> e3: ok
+       [cache 1/2] fill ('spinbutton', 'Passengers') "2" -> e4: ok
+       [cache 1/2] click ('checkbox', 'Nonstop only') "Nonstop only" -> e5: ok
+       [cache 1/2] click ('button', 'Search flights') "Search flights" -> e6: ok
   [step_full] news_noisy: FAIL 0.07s llm=0 ptok=0 status=fail model call failed: llama-server rejected request: {"error":{"code":400,"message":"request 
-  [batch] news_noisy: OK  1.77s llm=1 ptok=1939 status=done expectation met
+  [batch] news_noisy: OK  1.74s llm=1 ptok=1976 status=done expectation met
        click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
-  [cache] news_noisy: OK  0.18s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('link', 'Quantum batteries charge faster than expected, researchers say') "Quantum batteries charge faster than expected, researchers say" -> e34
-  [step_full] wizard_multistep: OK  12.40s llm=10 ptok=6488 status=done expectation met
+  [cache] news_noisy: OK  0.22s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/1] click ('link', 'Quantum batteries charge faster than expected, researchers say') "Quantum batteries charge faster than expected, researchers say" ->
+  [step_full] wizard_multistep: OK  12.05s llm=10 ptok=6858 status=done expectation met
        fill e1 (spinbutton "Amount (₹)") "1850": ok
        select e2 (combobox "Category") "Meals": ok
        fill e1 (spinbutton "Amount (₹)") "1850": ok
@@ -140,204 +139,79 @@ qwen3.5-4b loaded in 1.0s
        click e7 (button "Next") "Next": ok
        check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
        click e10 (button "Submit claim") "Submit claim": ok
-  [batch] wizard_multistep: OK  6.74s llm=4 ptok=1995 status=done expectation met
-       fill e2 (combobox "Category") "Meals": ok
-       click e3 (button "Next") "Next": ok
-       fill e1 (spinbutton "Amount (₹)") "1850": ok
-       fill e2 (combobox "Category") "Meals": ok
-       click e3 (button "Next") "Next": ok
-       fill e4 (textbox "Description") "Team lunch with client": ok
-       fill e5 (textbox "Project code") "PRJ-204": ok
-       click e7 (button "Next") "Next": ok
-       check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
-       click e10 (button "Submit claim") "Submit claim": ok
-  [cache] wizard_multistep: OK  1.25s llm=0 ptok=0 status=done replayed cached skill
-       [cache] select ('combobox', 'Category') "Meals" -> e2: ok
-       [cache] click ('button', 'Next') "Next" -> e3: ok
-       [cache] fill ('spinbutton', 'Amount (₹)') "1850" -> e1: ok
-       [cache] select ('combobox', 'Category') "Meals" -> e2: ok
-       [cache] click ('button', 'Next') "Next" -> e3: ok
-       [cache] fill ('textbox', 'Description') "Team lunch with client" -> e4: ok
-       [cache] fill ('textbox', 'Project code') "PRJ-204" -> e5: ok
-       [cache] click ('button', 'Next') "Next" -> e7: ok
-       [cache] check ('checkbox', 'I certify this expense is accurate') "I certify this expense is accurate" -> e8: ok
-       [cache] click ('button', 'Submit claim') "Submit claim" -> e10: ok
-  [step_full] chat_send: OK  2.91s llm=3 ptok=2111 status=done expectation met
-       click e4 (button "Bob Kumar"): ok
-       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
-       click e8 (button "Send message"): ok
-  [batch] chat_send: OK  2.70s llm=2 ptok=871 status=done expectation met
-       click e4 (button "Bob Kumar"): ok
-       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
-       press e8 (button "Send message") "Enter": ok
-  [cache] chat_send: OK  0.60s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Alice Chen') -> e3: ok
-       [cache] fill ('textbox', 'Write a message') "See you at 5" -> e7: ok
-       [cache] press ('button', 'Send message') "Enter" -> e8: ok
-  [step_full] signup_form: OK  8.74s llm=9 ptok=10048 status=done expectation met
-       fill e1 (textbox "First name") "Priya": ok
-       fill e2 (textbox "Last name") "Sharma": ok
-       fill e3 (textbox "Work email") "priya@example.com": ok
-       select e4 (combobox "Country") "India": ok
-       select e5 (combobox "Team size") "11-50": ok
-       click e7 (radio "Pro") "Pro": ok
-       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
-       click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
-       click e11 (button "Create account") "Create account": ok
-  [batch] signup_form: OK  4.07s llm=1 ptok=673 status=done expectation met
-       fill e1 (textbox "First name") "Priya": ok
-       fill e2 (textbox "Last name") "Sharma": ok
-       fill e3 (textbox "Work email") "priya@example.com": ok
-       select e4 (combobox "Country") "India": ok
-       select e5 (combobox "Team size") "11-50": ok
-       click e7 (radio "Pro") "Pro": ok
-       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
-       click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
-       click e11 (button "Create account") "Create account": ok
-  [cache] signup_form: OK  1.14s llm=0 ptok=0 status=done replayed cached skill
-       [cache] fill ('textbox', 'First name') "Priya" -> e1: ok
-       [cache] fill ('textbox', 'Last name') "Sharma" -> e2: ok
-       [cache] fill ('textbox', 'Work email') "priya@example.com" -> e3: ok
-       [cache] select ('combobox', 'Country') "India" -> e4: ok
-       [cache] select ('combobox', 'Team size') "11-50" -> e5: ok
-       [cache] click ('radio', 'Pro') "Pro" -> e7: ok
-       [cache] uncheck ('checkbox', 'Send me product news') "Send me product news" -> e9: ok
-       [cache] click ('checkbox', 'I agree to the Terms of Service') "I agree to the Terms of Service" -> e10: ok
-       [cache] click ('button', 'Create account') "Create account" -> e11: ok
-  [step_full] table_delete: OK  1.60s llm=2 ptok=1960 status=done expectation met
-       click e13 (button "Delete"): ok
-       click e24 (button "Yes, delete") "Yes, delete": ok
-  [batch] table_delete: OK  2.23s llm=2 ptok=1234 status=done expectation met
-       click e13 (button "Delete") "Delete": ok
-       click e24 (button "Yes, delete") "Yes, delete": ok
-  [cache] table_delete: OK  0.30s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Delete') "Delete" -> e22: ok
-       [cache] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok
-  [step_full] table_role: OK  9.92s llm=5 ptok=7909 status=done expectation met
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
-       select e14 (combobox "Role") "Admin": ok
-  [batch] table_role: OK  2.18s llm=1 ptok=849 status=done expectation met
-       click e15 (button "Edit"): ok
-       select e14 (combobox "Role") "Admin": ok
-       press e15 (button "Edit") "Enter": ok
-  [cache] table_role: OK  0.39s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Edit') -> e18: ok
-       [cache] select ('combobox', 'Role') "Editor" -> e17: ok
-       [cache] press ('button', 'Edit') "Enter" -> e18: ok
-  [step_full] shop_multipage: OK  7.06s llm=7 ptok=6109 status=done expectation met
-       fill e2 (searchbox "Search products") "earbuds": ok
-       click e3 (button "Search"): ok
-       click e5 (link "View details") "View details": ok
-       select e6 (combobox "Color") "White": ok
-       [audit] values ['2'] not entered yet; commit held back, re-planning
-       select e5 (combobox "Quantity") "2": ok
-       click e7 (button "Add to cart") "Add to cart": ok
-  [batch] shop_multipage: OK  5.01s llm=3 ptok=1588 status=done expectation met
-       fill e2 (searchbox "Search products") "earbuds": ok
-       press e2 (searchbox "Search products") "Enter": ok
-       click e5 (link "View details") "View details": ok
-       select e5 (combobox "Quantity") "2": ok
-       select e6 (combobox "Color") "White": ok
-       click e7 (button "Add to cart") "Add to cart": ok
-  [cache] shop_multipage: OK  1.01s llm=0 ptok=0 status=done replayed cached skill
-       [cache] fill ('searchbox', 'Search products') "earbuds" -> e2: ok
-       [cache] press ('searchbox', 'Search products') "Enter" -> e2: ok
-       [cache] click ('link', 'View details') "View details" -> e5: ok
-       [cache] select ('combobox', 'Quantity') "2" -> e5: ok
-       [cache] select ('combobox', 'Color') "White" -> e6: ok
-       [cache] click ('button', 'Add to cart') "Add to cart" -> e7: ok
-  [step_full] settings_tabs: OK  3.76s llm=5 ptok=3946 status=done expectation met
-       click e2 (tab "Notifications"): ok
-       click e8 (switch "Email notifications"): ok
-       select e11 (combobox "Digest day") "Friday": ok
-       click e9 (switch "Push notifications"): ok
-       click e6 (button "Save changes") "Save changes": ok
-  [batch] settings_tabs: OK  3.46s llm=2 ptok=1042 status=done expectation met
-       click e2 (tab "Notifications") "Notifications": ok
-       [audit] values ['Friday'] not entered yet; commit held back, re-planning
-       click e9 (switch "Push notifications") "Push notifications": ok
-       click e8 (switch "Email notifications") "Email notifications": ok
-       click e11 (combobox "Digest day") "Friday": ok
-       click e6 (button "Save changes") "Save changes": ok
-  [cache] settings_tabs: OK  0.68s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('tab', 'Notifications') "Notifications" -> e2: ok
-       [cache] click ('switch', 'Push notifications') "Push notifications" -> e9: ok
-       [cache] click ('switch', 'Email notifications') "Email notifications" -> e8: ok
-       [cache] select ('combobox', 'Digest day') "Friday" -> e11: ok
-       [cache] click ('button', 'Save changes') "Save changes" -> e6: ok
-  [step_full] flights_combobox: OK  7.91s llm=5 ptok=3568 status=done expectation met
-       fill e1 (combobox "From") "Bengaluru": ok
-       fill e2 (combobox "To") "Tokyo": ok
-       click e5 (checkbox "Nonstop only"): ok
-       fill e4 (spinbutton "Passengers") "2": ok
-       click e6 (button "Search flights"): ok
-  [batch] flights_combobox: OK  4.94s llm=2 ptok=1026 status=done expectation met
-       fill e1 (combobox "From") "Bengaluru": ok
-       fill e2 (combobox "To") "Tokyo": ok
-       click e5 (checkbox "Nonstop only"): ok
-       [audit] values ['2'] not entered yet; commit held back, re-planning
-       fill e4 (spinbutton "Passengers") "2": ok
-       click e6 (button "Search flights") "Search flights": ok
-  [cache] flights_combobox: OK  1.58s llm=0 ptok=0 status=done replayed cached skill
-       [cache] select ('combobox', 'From') "Bengaluru" -> e1: ok
-       [cache] select ('combobox', 'To') "Tokyo" -> e2: ok
-       [cache] click ('checkbox', 'Nonstop only') -> e5: ok
-       [cache] fill ('spinbutton', 'Passengers') "2" -> e4: ok
-       [cache] click ('button', 'Search flights') "Search flights" -> e6: ok
-  [step_full] news_noisy: FAIL 0.10s llm=0 ptok=0 status=fail model call failed: llama-server rejected request: {"error":{"code":400,"message":"request 
-  [batch] news_noisy: OK  1.26s llm=1 ptok=1939 status=done expectation met
-       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
-  [cache] news_noisy: OK  0.17s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('link', 'Quantum batteries charge faster than expected, researchers say') "Quantum batteries charge faster than expected, researchers say" -> e34
-  [step_full] wizard_multistep: OK  12.60s llm=10 ptok=6488 status=done expectation met
-       fill e1 (spinbutton "Amount (₹)") "1850": ok
+  [batch] wizard_multistep: OK  5.55s llm=3 ptok=1566 status=done expectation met
        select e2 (combobox "Category") "Meals": ok
        fill e1 (spinbutton "Amount (₹)") "1850": ok
-       fill e1 (spinbutton "Amount (₹)") "1850": ok
        click e3 (button "Next") "Next": ok
        fill e4 (textbox "Description") "Team lunch with client": ok
        fill e5 (textbox "Project code") "PRJ-204": ok
        click e7 (button "Next") "Next": ok
        check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
        click e10 (button "Submit claim") "Submit claim": ok
-  [batch] wizard_multistep: OK  6.76s llm=4 ptok=1995 status=done expectation met
-       fill e2 (combobox "Category") "Meals": ok
-       click e3 (button "Next") "Next": ok
-       fill e1 (spinbutton "Amount (₹)") "1850": ok
-       fill e2 (combobox "Category") "Meals": ok
-       click e3 (button "Next") "Next": ok
-       fill e4 (textbox "Description") "Team lunch with client": ok
-       fill e5 (textbox "Project code") "PRJ-204": ok
-       click e7 (button "Next") "Next": ok
-       check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
-       click e10 (button "Submit claim") "Submit claim": ok
-  [cache] wizard_multistep: OK  1.23s llm=0 ptok=0 status=done replayed cached skill
-       [cache] select ('combobox', 'Category') "Meals" -> e2: ok
-       [cache] click ('button', 'Next') "Next" -> e3: ok
-       [cache] fill ('spinbutton', 'Amount (₹)') "1850" -> e1: ok
-       [cache] select ('combobox', 'Category') "Meals" -> e2: ok
-       [cache] click ('button', 'Next') "Next" -> e3: ok
-       [cache] fill ('textbox', 'Description') "Team lunch with client" -> e4: ok
-       [cache] fill ('textbox', 'Project code') "PRJ-204" -> e5: ok
-       [cache] click ('button', 'Next') "Next" -> e7: ok
-       [cache] check ('checkbox', 'I certify this expense is accurate') "I certify this expense is accurate" -> e8: ok
-       [cache] click ('button', 'Submit claim') "Submit claim" -> e10: ok
-  [step_full] chat_send: OK  2.73s llm=3 ptok=2111 status=done expectation met
+  [cache] wizard_multistep: OK  0.99s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] select ('combobox', 'Category') "Meals" -> e2: ok
+       [cache 1/2] fill ('spinbutton', 'Amount (₹)') "1850" -> e1: ok
+       [cache 1/2] click ('button', 'Next') "Next" -> e3: ok
+       [cache 1/2] fill ('textbox', 'Description') "Team lunch with client" -> e4: ok
+       [cache 1/2] fill ('textbox', 'Project code') "PRJ-204" -> e5: ok
+       [cache 1/2] click ('button', 'Next') "Next" -> e7: ok
+       [cache 1/2] check ('checkbox', 'I certify this expense is accurate') "I certify this expense is accurate" -> e8: ok
+       [cache 1/2] click ('button', 'Submit claim') "Submit claim" -> e10: ok
+  [step_full] messenger_listed: OK  2.88s llm=3 ptok=2228 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_listed: OK  5.97s llm=3 ptok=1546 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e9 (button "Send message") "Send message": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "Enter": ok
+  [cache] messenger_listed: OK  8.20s llm=4 ptok=2065 status=done expectation met
+       [cache 1/2] click ('button', 'Tara Silva'): FAILED cached element ('button', 'Tara Silva', '') not found
+       [cache 1/2] replay failed (error) after 0 of 4 steps
+       [cache 2/2] click ('button', 'Tara Silva'): FAILED cached element ('button', 'Tara Silva', '') not found
+       [cache 2/2] replay failed (error) after 0 of 3 steps
+       [cache] falling back to the planner
+       fill e3 (searchbox "Search contacts") "Tara Silva": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Tara Silva") "Tara Silva": ok
+       fill e9 (textbox "Write a message") "Lunch at 1?": ok
+       click e10 (button "Send message") "Send message": ok
+  [step_full] messenger_search: OK  4.51s llm=5 ptok=3503 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+  [batch] messenger_search: OK  5.14s llm=4 ptok=2074 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       press e10 (button "Send message") "Enter": ok
+  [cache] messenger_search: OK  0.84s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/3] fill ('searchbox', 'Search contacts') "Alice Chen" -> e3: ok
+       [cache 1/3] press ('searchbox', 'Search contacts') "Enter" -> e3: ok
+       [cache 1/3] click ('button', 'Alice Chen') "Alice Chen" -> e4: ok
+       [cache 1/3] fill ('textbox', 'Write a message') "Thanks!" -> e9: ok
+       [cache 1/3] press ('button', 'Send message') "Enter" -> e10: ok
+  [step_full] chat_send: OK  2.89s llm=3 ptok=2191 status=done expectation met
        click e4 (button "Bob Kumar"): ok
        fill e7 (textbox "Write a message") "Running 10 minutes late": ok
        click e8 (button "Send message"): ok
-  [batch] chat_send: OK  2.74s llm=2 ptok=871 status=done expectation met
+  [batch] chat_send: OK  2.67s llm=2 ptok=945 status=done expectation met
        click e4 (button "Bob Kumar"): ok
        fill e7 (textbox "Write a message") "Running 10 minutes late": ok
        press e8 (button "Send message") "Enter": ok
-  [cache] chat_send: OK  0.56s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Alice Chen') -> e3: ok
-       [cache] fill ('textbox', 'Write a message') "See you at 5" -> e7: ok
-       [cache] press ('button', 'Send message') "Enter" -> e8: ok
-  [step_full] signup_form: OK  8.77s llm=9 ptok=10048 status=done expectation met
+  [cache] chat_send: OK  0.62s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Alice Chen') -> e3: ok
+       [cache 1/2] fill ('textbox', 'Write a message') "See you at 5" -> e7: ok
+       [cache 1/2] press ('button', 'Send message') "Enter" -> e8: ok
+  [step_full] signup_form: OK  10.69s llm=9 ptok=10381 status=done expectation met
        fill e1 (textbox "First name") "Priya": ok
        fill e2 (textbox "Last name") "Sharma": ok
        fill e3 (textbox "Work email") "priya@example.com": ok
@@ -347,115 +221,114 @@ qwen3.5-4b loaded in 1.0s
        uncheck e9 (checkbox "Send me product news") "Send me product news": ok
        click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
        click e11 (button "Create account") "Create account": ok
-  [batch] signup_form: OK  4.08s llm=1 ptok=673 status=done expectation met
+  [batch] signup_form: OK  3.98s llm=1 ptok=710 status=done expectation met
        fill e1 (textbox "First name") "Priya": ok
        fill e2 (textbox "Last name") "Sharma": ok
        fill e3 (textbox "Work email") "priya@example.com": ok
        select e4 (combobox "Country") "India": ok
        select e5 (combobox "Team size") "11-50": ok
        click e7 (radio "Pro") "Pro": ok
-       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       click e9 (checkbox "Send me product news") "Send me product news": ok
        click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
        click e11 (button "Create account") "Create account": ok
-  [cache] signup_form: OK  1.08s llm=0 ptok=0 status=done replayed cached skill
-       [cache] fill ('textbox', 'First name') "Priya" -> e1: ok
-       [cache] fill ('textbox', 'Last name') "Sharma" -> e2: ok
-       [cache] fill ('textbox', 'Work email') "priya@example.com" -> e3: ok
-       [cache] select ('combobox', 'Country') "India" -> e4: ok
-       [cache] select ('combobox', 'Team size') "11-50" -> e5: ok
-       [cache] click ('radio', 'Pro') "Pro" -> e7: ok
-       [cache] uncheck ('checkbox', 'Send me product news') "Send me product news" -> e9: ok
-       [cache] click ('checkbox', 'I agree to the Terms of Service') "I agree to the Terms of Service" -> e10: ok
-       [cache] click ('button', 'Create account') "Create account" -> e11: ok
-  [step_full] table_delete: OK  1.53s llm=2 ptok=1960 status=done expectation met
+  [cache] signup_form: OK  1.12s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] fill ('textbox', 'First name') "Priya" -> e1: ok
+       [cache 1/2] fill ('textbox', 'Last name') "Sharma" -> e2: ok
+       [cache 1/2] fill ('textbox', 'Work email') "priya@example.com" -> e3: ok
+       [cache 1/2] select ('combobox', 'Country') "India" -> e4: ok
+       [cache 1/2] select ('combobox', 'Team size') "11-50" -> e5: ok
+       [cache 1/2] click ('radio', 'Pro') "Pro" -> e7: ok
+       [cache 1/2] click ('checkbox', 'Send me product news') "Send me product news" -> e9: ok
+       [cache 1/2] click ('checkbox', 'I agree to the Terms of Service') "I agree to the Terms of Service" -> e10: ok
+       [cache 1/2] click ('button', 'Create account') "Create account" -> e11: ok
+  [step_full] table_delete: OK  1.60s llm=2 ptok=2034 status=done expectation met
        click e13 (button "Delete"): ok
        click e24 (button "Yes, delete") "Yes, delete": ok
-  [batch] table_delete: OK  2.20s llm=2 ptok=1234 status=done expectation met
+  [batch] table_delete: OK  2.24s llm=2 ptok=1308 status=done expectation met
        click e13 (button "Delete") "Delete": ok
        click e24 (button "Yes, delete") "Yes, delete": ok
-  [cache] table_delete: OK  0.28s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Delete') "Delete" -> e22: ok
-       [cache] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok
-  [step_full] table_role: OK  10.03s llm=5 ptok=7909 status=done expectation met
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
-       click e15 (button "Edit"): ok
+  [cache] table_delete: OK  0.29s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Delete') "Delete" -> e22: ok
+       [cache 1/2] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok
+  [step_full] table_role: OK  3.02s llm=2 ptok=3144 status=done expectation met
        click e15 (button "Edit"): ok
        select e14 (combobox "Role") "Admin": ok
-  [batch] table_role: OK  2.26s llm=1 ptok=849 status=done expectation met
+  [batch] table_role: OK  7.28s llm=3 ptok=2764 status=done expectation met
        click e15 (button "Edit"): ok
+       click e15 (button "Edit") "button "Edit" <row: Dan Wu | dan@acme.io>": ok
        select e14 (combobox "Role") "Admin": ok
        press e15 (button "Edit") "Enter": ok
-  [cache] table_role: OK  0.39s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('button', 'Edit') -> e18: ok
-       [cache] select ('combobox', 'Role') "Editor" -> e17: ok
-       [cache] press ('button', 'Edit') "Enter" -> e18: ok
-  [step_full] shop_multipage: OK  5.84s llm=7 ptok=6109 status=done expectation met
-       fill e2 (searchbox "Search products") "earbuds": ok
-       click e3 (button "Search"): ok
-       click e5 (link "View details") "View details": ok
-       select e6 (combobox "Color") "White": ok
-       [audit] values ['2'] not entered yet; commit held back, re-planning
-       select e5 (combobox "Quantity") "2": ok
-       click e7 (button "Add to cart") "Add to cart": ok
-  [batch] shop_multipage: OK  5.12s llm=3 ptok=1588 status=done expectation met
+  [cache] table_role: OK  0.54s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Edit') -> e18: ok
+       [cache 1/2] click ('button', 'Edit') "button "Edit" <row: Eve Moss | dan@acme.io>" -> e18: ok
+       [cache 1/2] select ('combobox', 'Role') "Editor" -> e17: ok
+       [cache 1/2] press ('button', 'Edit') "Enter" -> e18: ok
+  [step_full] shop_multipage: OK  5.65s llm=6 ptok=5626 status=done expectation met
        fill e2 (searchbox "Search products") "earbuds": ok
        press e2 (searchbox "Search products") "Enter": ok
        click e5 (link "View details") "View details": ok
        select e5 (combobox "Quantity") "2": ok
        select e6 (combobox "Color") "White": ok
        click e7 (button "Add to cart") "Add to cart": ok
-  [cache] shop_multipage: OK  1.04s llm=0 ptok=0 status=done replayed cached skill
-       [cache] fill ('searchbox', 'Search products') "earbuds" -> e2: ok
-       [cache] press ('searchbox', 'Search products') "Enter" -> e2: ok
-       [cache] click ('link', 'View details') "View details" -> e5: ok
-       [cache] select ('combobox', 'Quantity') "2" -> e5: ok
-       [cache] select ('combobox', 'Color') "White" -> e6: ok
-       [cache] click ('button', 'Add to cart') "Add to cart" -> e7: ok
-  [step_full] settings_tabs: OK  3.80s llm=5 ptok=3946 status=done expectation met
+  [batch] shop_multipage: OK  4.88s llm=3 ptok=1863 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart") "Add to cart": ok
+  [cache] shop_multipage: OK  1.06s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] fill ('searchbox', 'Search products') "earbuds" -> e2: ok
+       [cache 1/2] press ('button', 'Search') "Enter" -> e3: ok
+       [cache 1/2] click ('link', 'View details') "View details" -> e5: ok
+       [cache 1/2] select ('combobox', 'Quantity') "2" -> e5: ok
+       [cache 1/2] select ('combobox', 'Color') "White" -> e6: ok
+       [cache 1/2] click ('button', 'Add to cart') "Add to cart" -> e7: ok
+  [step_full] settings_tabs: OK  3.94s llm=5 ptok=4135 status=done expectation met
        click e2 (tab "Notifications"): ok
        click e8 (switch "Email notifications"): ok
        select e11 (combobox "Digest day") "Friday": ok
-       click e9 (switch "Push notifications"): ok
+       click e9 (switch "Push notifications") "Push notifications": ok
        click e6 (button "Save changes") "Save changes": ok
-  [batch] settings_tabs: OK  3.45s llm=2 ptok=1042 status=done expectation met
+  [batch] settings_tabs: OK  3.38s llm=2 ptok=1116 status=done expectation met
        click e2 (tab "Notifications") "Notifications": ok
        [audit] values ['Friday'] not entered yet; commit held back, re-planning
        click e9 (switch "Push notifications") "Push notifications": ok
        click e8 (switch "Email notifications") "Email notifications": ok
        click e11 (combobox "Digest day") "Friday": ok
        click e6 (button "Save changes") "Save changes": ok
-  [cache] settings_tabs: OK  0.65s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('tab', 'Notifications') "Notifications" -> e2: ok
-       [cache] click ('switch', 'Push notifications') "Push notifications" -> e9: ok
-       [cache] click ('switch', 'Email notifications') "Email notifications" -> e8: ok
-       [cache] select ('combobox', 'Digest day') "Friday" -> e11: ok
-       [cache] click ('button', 'Save changes') "Save changes" -> e6: ok
-  [step_full] flights_combobox: OK  8.00s llm=5 ptok=3568 status=done expectation met
+  [cache] settings_tabs: OK  0.67s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('tab', 'Notifications') "Notifications" -> e2: ok
+       [cache 1/2] click ('switch', 'Push notifications') "Push notifications" -> e9: ok
+       [cache 1/2] click ('switch', 'Email notifications') "Email notifications" -> e8: ok
+       [cache 1/2] select ('combobox', 'Digest day') "Friday" -> e11: ok
+       [cache 1/2] click ('button', 'Save changes') "Save changes" -> e6: ok
+  [step_full] flights_combobox: OK  8.17s llm=5 ptok=3753 status=done expectation met
        fill e1 (combobox "From") "Bengaluru": ok
        fill e2 (combobox "To") "Tokyo": ok
        click e5 (checkbox "Nonstop only"): ok
        fill e4 (spinbutton "Passengers") "2": ok
        click e6 (button "Search flights"): ok
-  [batch] flights_combobox: OK  5.07s llm=2 ptok=1026 status=done expectation met
+  [batch] flights_combobox: OK  4.55s llm=1 ptok=518 status=done expectation met
        fill e1 (combobox "From") "Bengaluru": ok
        fill e2 (combobox "To") "Tokyo": ok
-       click e5 (checkbox "Nonstop only"): ok
-       [audit] values ['2'] not entered yet; commit held back, re-planning
-       fill e4 (spinbutton "Passengers") "2": ok
+       fill e3 (textbox "Departure date") "2023-10-01": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "Nonstop only": ok
        click e6 (button "Search flights") "Search flights": ok
-  [cache] flights_combobox: OK  1.42s llm=0 ptok=0 status=done replayed cached skill
-       [cache] select ('combobox', 'From') "Bengaluru" -> e1: ok
-       [cache] select ('combobox', 'To') "Tokyo" -> e2: ok
-       [cache] click ('checkbox', 'Nonstop only') -> e5: ok
-       [cache] fill ('spinbutton', 'Passengers') "2" -> e4: ok
-       [cache] click ('button', 'Search flights') "Search flights" -> e6: ok
+  [cache] flights_combobox: OK  1.71s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] select ('combobox', 'From') "Bengaluru" -> e1: ok
+       [cache 1/2] select ('combobox', 'To') "Tokyo" -> e2: ok
+       [cache 1/2] fill ('textbox', 'Departure date') "2023-10-01" -> e3: ok
+       [cache 1/2] fill ('spinbutton', 'Passengers') "2" -> e4: ok
+       [cache 1/2] click ('checkbox', 'Nonstop only') "Nonstop only" -> e5: ok
+       [cache 1/2] click ('button', 'Search flights') "Search flights" -> e6: ok
   [step_full] news_noisy: FAIL 0.08s llm=0 ptok=0 status=fail model call failed: llama-server rejected request: {"error":{"code":400,"message":"request 
-  [batch] news_noisy: OK  1.82s llm=1 ptok=1939 status=done expectation met
+  [batch] news_noisy: OK  1.25s llm=1 ptok=1976 status=done expectation met
        click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
-  [cache] news_noisy: OK  0.18s llm=0 ptok=0 status=done replayed cached skill
-       [cache] click ('link', 'Quantum batteries charge faster than expected, researchers say') "Quantum batteries charge faster than expected, researchers say" -> e34
-  [step_full] wizard_multistep: OK  12.30s llm=10 ptok=6488 status=done expectation met
+  [cache] news_noisy: OK  0.19s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/1] click ('link', 'Quantum batteries charge faster than expected, researchers say') "Quantum batteries charge faster than expected, researchers say" ->
+  [step_full] wizard_multistep: OK  12.23s llm=10 ptok=6858 status=done expectation met
        fill e1 (spinbutton "Amount (₹)") "1850": ok
        select e2 (combobox "Category") "Meals": ok
        fill e1 (spinbutton "Amount (₹)") "1850": ok
@@ -466,38 +339,276 @@ qwen3.5-4b loaded in 1.0s
        click e7 (button "Next") "Next": ok
        check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
        click e10 (button "Submit claim") "Submit claim": ok
-  [batch] wizard_multistep: OK  6.73s llm=4 ptok=1995 status=done expectation met
-       fill e2 (combobox "Category") "Meals": ok
-       click e3 (button "Next") "Next": ok
+  [batch] wizard_multistep: OK  5.59s llm=3 ptok=1566 status=done expectation met
+       select e2 (combobox "Category") "Meals": ok
        fill e1 (spinbutton "Amount (₹)") "1850": ok
-       fill e2 (combobox "Category") "Meals": ok
        click e3 (button "Next") "Next": ok
        fill e4 (textbox "Description") "Team lunch with client": ok
        fill e5 (textbox "Project code") "PRJ-204": ok
        click e7 (button "Next") "Next": ok
        check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
        click e10 (button "Submit claim") "Submit claim": ok
-  [cache] wizard_multistep: OK  1.20s llm=0 ptok=0 status=done replayed cached skill
-       [cache] select ('combobox', 'Category') "Meals" -> e2: ok
-       [cache] click ('button', 'Next') "Next" -> e3: ok
-       [cache] fill ('spinbutton', 'Amount (₹)') "1850" -> e1: ok
-       [cache] select ('combobox', 'Category') "Meals" -> e2: ok
-       [cache] click ('button', 'Next') "Next" -> e3: ok
-       [cache] fill ('textbox', 'Description') "Team lunch with client" -> e4: ok
-       [cache] fill ('textbox', 'Project code') "PRJ-204" -> e5: ok
-       [cache] click ('button', 'Next') "Next" -> e7: ok
-       [cache] check ('checkbox', 'I certify this expense is accurate') "I certify this expense is accurate" -> e8: ok
-       [cache] click ('button', 'Submit claim') "Submit claim" -> e10: ok
+  [cache] wizard_multistep: OK  1.00s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] select ('combobox', 'Category') "Meals" -> e2: ok
+       [cache 1/2] fill ('spinbutton', 'Amount (₹)') "1850" -> e1: ok
+       [cache 1/2] click ('button', 'Next') "Next" -> e3: ok
+       [cache 1/2] fill ('textbox', 'Description') "Team lunch with client" -> e4: ok
+       [cache 1/2] fill ('textbox', 'Project code') "PRJ-204" -> e5: ok
+       [cache 1/2] click ('button', 'Next') "Next" -> e7: ok
+       [cache 1/2] check ('checkbox', 'I certify this expense is accurate') "I certify this expense is accurate" -> e8: ok
+       [cache 1/2] click ('button', 'Submit claim') "Submit claim" -> e10: ok
+  [step_full] messenger_listed: OK  2.89s llm=3 ptok=2228 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_listed: OK  6.04s llm=3 ptok=1546 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e9 (button "Send message") "Send message": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "Enter": ok
+  [cache] messenger_listed: OK  8.32s llm=4 ptok=2065 status=done expectation met
+       [cache 1/2] click ('button', 'Tara Silva'): FAILED cached element ('button', 'Tara Silva', '') not found
+       [cache 1/2] replay failed (error) after 0 of 4 steps
+       [cache 2/2] click ('button', 'Tara Silva'): FAILED cached element ('button', 'Tara Silva', '') not found
+       [cache 2/2] replay failed (error) after 0 of 3 steps
+       [cache] falling back to the planner
+       fill e3 (searchbox "Search contacts") "Tara Silva": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Tara Silva") "Tara Silva": ok
+       fill e9 (textbox "Write a message") "Lunch at 1?": ok
+       click e10 (button "Send message") "Send message": ok
+  [step_full] messenger_search: OK  4.21s llm=5 ptok=3503 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+  [batch] messenger_search: OK  5.11s llm=4 ptok=2074 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       press e10 (button "Send message") "Enter": ok
+  [cache] messenger_search: OK  0.85s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/3] fill ('searchbox', 'Search contacts') "Alice Chen" -> e3: ok
+       [cache 1/3] press ('searchbox', 'Search contacts') "Enter" -> e3: ok
+       [cache 1/3] click ('button', 'Alice Chen') "Alice Chen" -> e4: ok
+       [cache 1/3] fill ('textbox', 'Write a message') "Thanks!" -> e9: ok
+       [cache 1/3] press ('button', 'Send message') "Enter" -> e10: ok
+  [step_full] chat_send: OK  2.48s llm=3 ptok=2191 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       click e8 (button "Send message"): ok
+  [batch] chat_send: OK  2.67s llm=2 ptok=945 status=done expectation met
+       click e4 (button "Bob Kumar"): ok
+       fill e7 (textbox "Write a message") "Running 10 minutes late": ok
+       press e8 (button "Send message") "Enter": ok
+  [cache] chat_send: OK  0.59s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Alice Chen') -> e3: ok
+       [cache 1/2] fill ('textbox', 'Write a message') "See you at 5" -> e7: ok
+       [cache 1/2] press ('button', 'Send message') "Enter" -> e8: ok
+  [step_full] signup_form: OK  8.65s llm=9 ptok=10381 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       uncheck e9 (checkbox "Send me product news") "Send me product news": ok
+       click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [batch] signup_form: OK  4.01s llm=1 ptok=710 status=done expectation met
+       fill e1 (textbox "First name") "Priya": ok
+       fill e2 (textbox "Last name") "Sharma": ok
+       fill e3 (textbox "Work email") "priya@example.com": ok
+       select e4 (combobox "Country") "India": ok
+       select e5 (combobox "Team size") "11-50": ok
+       click e7 (radio "Pro") "Pro": ok
+       click e9 (checkbox "Send me product news") "Send me product news": ok
+       click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok
+       click e11 (button "Create account") "Create account": ok
+  [cache] signup_form: OK  1.14s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] fill ('textbox', 'First name') "Priya" -> e1: ok
+       [cache 1/2] fill ('textbox', 'Last name') "Sharma" -> e2: ok
+       [cache 1/2] fill ('textbox', 'Work email') "priya@example.com" -> e3: ok
+       [cache 1/2] select ('combobox', 'Country') "India" -> e4: ok
+       [cache 1/2] select ('combobox', 'Team size') "11-50" -> e5: ok
+       [cache 1/2] click ('radio', 'Pro') "Pro" -> e7: ok
+       [cache 1/2] click ('checkbox', 'Send me product news') "Send me product news" -> e9: ok
+       [cache 1/2] click ('checkbox', 'I agree to the Terms of Service') "I agree to the Terms of Service" -> e10: ok
+       [cache 1/2] click ('button', 'Create account') "Create account" -> e11: ok
+  [step_full] table_delete: OK  1.54s llm=2 ptok=2034 status=done expectation met
+       click e13 (button "Delete"): ok
+       click e24 (button "Yes, delete") "Yes, delete": ok
+  [batch] table_delete: OK  2.26s llm=2 ptok=1308 status=done expectation met
+       click e13 (button "Delete") "Delete": ok
+       click e24 (button "Yes, delete") "Yes, delete": ok
+  [cache] table_delete: OK  0.28s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Delete') "Delete" -> e22: ok
+       [cache 1/2] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok
+  [step_full] table_role: OK  3.40s llm=2 ptok=3144 status=done expectation met
+       click e15 (button "Edit"): ok
+       select e14 (combobox "Role") "Admin": ok
+  [batch] table_role: OK  7.24s llm=3 ptok=2764 status=done expectation met
+       click e15 (button "Edit"): ok
+       click e15 (button "Edit") "button "Edit" <row: Dan Wu | dan@acme.io>": ok
+       select e14 (combobox "Role") "Admin": ok
+       press e15 (button "Edit") "Enter": ok
+  [cache] table_role: OK  0.53s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('button', 'Edit') -> e18: ok
+       [cache 1/2] click ('button', 'Edit') "button "Edit" <row: Eve Moss | dan@acme.io>" -> e18: ok
+       [cache 1/2] select ('combobox', 'Role') "Editor" -> e17: ok
+       [cache 1/2] press ('button', 'Edit') "Enter" -> e18: ok
+  [step_full] shop_multipage: OK  6.32s llm=6 ptok=5626 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e2 (searchbox "Search products") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart") "Add to cart": ok
+  [batch] shop_multipage: OK  4.91s llm=3 ptok=1863 status=done expectation met
+       fill e2 (searchbox "Search products") "earbuds": ok
+       press e3 (button "Search") "Enter": ok
+       click e5 (link "View details") "View details": ok
+       select e5 (combobox "Quantity") "2": ok
+       select e6 (combobox "Color") "White": ok
+       click e7 (button "Add to cart") "Add to cart": ok
+  [cache] shop_multipage: OK  0.99s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] fill ('searchbox', 'Search products') "earbuds" -> e2: ok
+       [cache 1/2] press ('button', 'Search') "Enter" -> e3: ok
+       [cache 1/2] click ('link', 'View details') "View details" -> e5: ok
+       [cache 1/2] select ('combobox', 'Quantity') "2" -> e5: ok
+       [cache 1/2] select ('combobox', 'Color') "White" -> e6: ok
+       [cache 1/2] click ('button', 'Add to cart') "Add to cart" -> e7: ok
+  [step_full] settings_tabs: OK  4.88s llm=5 ptok=4135 status=done expectation met
+       click e2 (tab "Notifications"): ok
+       click e8 (switch "Email notifications"): ok
+       select e11 (combobox "Digest day") "Friday": ok
+       click e9 (switch "Push notifications") "Push notifications": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [batch] settings_tabs: OK  3.38s llm=2 ptok=1116 status=done expectation met
+       click e2 (tab "Notifications") "Notifications": ok
+       [audit] values ['Friday'] not entered yet; commit held back, re-planning
+       click e9 (switch "Push notifications") "Push notifications": ok
+       click e8 (switch "Email notifications") "Email notifications": ok
+       click e11 (combobox "Digest day") "Friday": ok
+       click e6 (button "Save changes") "Save changes": ok
+  [cache] settings_tabs: OK  0.60s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] click ('tab', 'Notifications') "Notifications" -> e2: ok
+       [cache 1/2] click ('switch', 'Push notifications') "Push notifications" -> e9: ok
+       [cache 1/2] click ('switch', 'Email notifications') "Email notifications" -> e8: ok
+       [cache 1/2] select ('combobox', 'Digest day') "Friday" -> e11: ok
+       [cache 1/2] click ('button', 'Save changes') "Save changes" -> e6: ok
+  [step_full] flights_combobox: OK  8.54s llm=5 ptok=3753 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       click e5 (checkbox "Nonstop only"): ok
+       fill e4 (spinbutton "Passengers") "2": ok
+       click e6 (button "Search flights"): ok
+  [batch] flights_combobox: OK  4.60s llm=1 ptok=518 status=done expectation met
+       fill e1 (combobox "From") "Bengaluru": ok
+       fill e2 (combobox "To") "Tokyo": ok
+       fill e3 (textbox "Departure date") "2023-10-01": ok
+       click e4 (spinbutton "Passengers") "2": ok
+       click e5 (checkbox "Nonstop only") "Nonstop only": ok
+       click e6 (button "Search flights") "Search flights": ok
+  [cache] flights_combobox: OK  1.71s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] select ('combobox', 'From') "Bengaluru" -> e1: ok
+       [cache 1/2] select ('combobox', 'To') "Tokyo" -> e2: ok
+       [cache 1/2] fill ('textbox', 'Departure date') "2023-10-01" -> e3: ok
+       [cache 1/2] fill ('spinbutton', 'Passengers') "2" -> e4: ok
+       [cache 1/2] click ('checkbox', 'Nonstop only') "Nonstop only" -> e5: ok
+       [cache 1/2] click ('button', 'Search flights') "Search flights" -> e6: ok
+  [step_full] news_noisy: FAIL 0.08s llm=0 ptok=0 status=fail model call failed: llama-server rejected request: {"error":{"code":400,"message":"request 
+  [batch] news_noisy: OK  1.76s llm=1 ptok=1976 status=done expectation met
+       click e348 (link "Quantum batteries charge faster than expected, researchers say") "Quantum batteries charge faster than expected, researchers say": ok
+  [cache] news_noisy: OK  0.17s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/1] click ('link', 'Quantum batteries charge faster than expected, researchers say') "Quantum batteries charge faster than expected, researchers say" ->
+  [step_full] wizard_multistep: OK  12.15s llm=10 ptok=6858 status=done expectation met
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       select e2 (combobox "Category") "Meals": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       click e3 (button "Next") "Next": ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
+       click e10 (button "Submit claim") "Submit claim": ok
+  [batch] wizard_multistep: OK  5.61s llm=3 ptok=1566 status=done expectation met
+       select e2 (combobox "Category") "Meals": ok
+       fill e1 (spinbutton "Amount (₹)") "1850": ok
+       click e3 (button "Next") "Next": ok
+       fill e4 (textbox "Description") "Team lunch with client": ok
+       fill e5 (textbox "Project code") "PRJ-204": ok
+       click e7 (button "Next") "Next": ok
+       check e8 (checkbox "I certify this expense is accurate") "I certify this expense is accurate": ok
+       click e10 (button "Submit claim") "Submit claim": ok
+  [cache] wizard_multistep: OK  0.95s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/2] select ('combobox', 'Category') "Meals" -> e2: ok
+       [cache 1/2] fill ('spinbutton', 'Amount (₹)') "1850" -> e1: ok
+       [cache 1/2] click ('button', 'Next') "Next" -> e3: ok
+       [cache 1/2] fill ('textbox', 'Description') "Team lunch with client" -> e4: ok
+       [cache 1/2] fill ('textbox', 'Project code') "PRJ-204" -> e5: ok
+       [cache 1/2] click ('button', 'Next') "Next" -> e7: ok
+       [cache 1/2] check ('checkbox', 'I certify this expense is accurate') "I certify this expense is accurate" -> e8: ok
+       [cache 1/2] click ('button', 'Submit claim') "Submit claim" -> e10: ok
+  [step_full] messenger_listed: OK  2.73s llm=3 ptok=2228 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       click e9 (button "Send message"): ok
+  [batch] messenger_listed: OK  6.06s llm=3 ptok=1546 status=done expectation met
+       click e5 (button "Bob Kumar"): ok
+       fill e3 (searchbox "Search contacts") "On my way": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e9 (button "Send message") "Send message": ok
+       fill e8 (textbox "Write a message") "On my way": ok
+       press e8 (textbox "Write a message") "Enter": ok
+  [cache] messenger_listed: OK  8.27s llm=4 ptok=2065 status=done expectation met
+       [cache 1/2] click ('button', 'Tara Silva'): FAILED cached element ('button', 'Tara Silva', '') not found
+       [cache 1/2] replay failed (error) after 0 of 4 steps
+       [cache 2/2] click ('button', 'Tara Silva'): FAILED cached element ('button', 'Tara Silva', '') not found
+       [cache 2/2] replay failed (error) after 0 of 3 steps
+       [cache] falling back to the planner
+       fill e3 (searchbox "Search contacts") "Tara Silva": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Tara Silva") "Tara Silva": ok
+       fill e9 (textbox "Write a message") "Lunch at 1?": ok
+       click e10 (button "Send message") "Send message": ok
+  [step_full] messenger_search: OK  4.54s llm=5 ptok=3503 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       click e10 (button "Send message"): ok
+  [batch] messenger_search: OK  5.16s llm=4 ptok=2074 status=done expectation met
+       fill e3 (searchbox "Search contacts") "Priya Nair": ok
+       press e3 (searchbox "Search contacts") "Enter": ok
+       click e4 "Alice Chen": FAILED element e4 no longer present
+       click e8 (button "Priya Nair") "Priya Nair": ok
+       fill e9 (textbox "Write a message") "Report attached": ok
+       press e10 (button "Send message") "Enter": ok
+  [cache] messenger_search: OK  0.83s llm=0 ptok=0 status=done replayed cached skill (path 1)
+       [cache 1/3] fill ('searchbox', 'Search contacts') "Alice Chen" -> e3: ok
+       [cache 1/3] press ('searchbox', 'Search contacts') "Enter" -> e3: ok
+       [cache 1/3] click ('button', 'Alice Chen') "Alice Chen" -> e4: ok
+       [cache 1/3] fill ('textbox', 'Write a message') "Thanks!" -> e9: ok
+       [cache 1/3] press ('button', 'Send message') "Enter" -> e10: ok
 
 | config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
 |---|---|---|---|---|---|---|---|
-| step_full | 24/27 | 6.25 | 7.06 | 5.1 | 4682 | 236 | 19.2 |
-| batch | 27/27 | 3.67 | 3.46 | 2.0 | 1246 | 216 | 3.4 |
-| cache | 27/27 | 0.78 | 0.65 | 0.0 | 0 | 0 | 5.3 |
+| step_full | 30/33 | 5.14 | 4.21 | 4.5 | 3987 | 212 | 12.9 |
+| batch | 33/33 | 4.30 | 4.57 | 2.3 | 1490 | 235 | 7.8 |
+| cache | 33/33 | 1.48 | 0.84 | 0.4 | 188 | 30 | 8.5 |
 saved results/sweep/qwen3.5-4b.json
 qwen3.5-4b loaded in 1.0s
 
 | config | success | mean wall s | median wall s | LLM calls/task | prompt tok/task | output tok/task | observations/task |
 |---|---|---|---|---|---|---|---|
-| macro | 30/30 | 1.16 | 0.80 | 0.2 | 124 | 9 | 8.7 |
+| macro | 36/36 | 1.10 | 0.80 | 0.2 | 109 | 7 | 8.5 |
 saved results/sweep/macro.json

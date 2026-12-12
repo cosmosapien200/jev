@@ -1,4 +1,4 @@
-# shop_multipage · batch · rep 1: **PASS** (5.01 s, 3 model calls)
+# shop_multipage · batch · rep 1: **PASS** (4.88 s, 3 model calls)
 
 - **Task:** Search for "earbuds", open the product, and add "2" of them in color "White" to the cart
 - **Start page:** /shop/index.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"cart": [{"id": 6, "name": "Pulse Earbuds", "qty": 2, "color": "White"}]}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (1224 ms, 497 prompt tokens of which 278 reused from cache, 93 output tokens)
+## Step 1: model call (1204 ms, 588 prompt tokens of which 315 reused from cache, 93 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -16,6 +16,7 @@ TASK: Search for "earbuds", open the product, and add "2" of them in color "Whit
 
 HISTORY:
 (none)
+NOTE: not on this page: "White". If one of them is something to find (a person, item, record), do not pick a different one: type it into [e2] searchbox "Search products" first and wait for the results.
 
 PAGE:
 PAGE "GadgetHub" http://127.0.0.1:8765/shop/index.html
@@ -48,7 +49,7 @@ JSON plan:
     },
     {
       "op": "press",
-      "id": "e2",
+      "id": "e3",
       "value": "Enter"
     }
   ],
@@ -60,9 +61,9 @@ JSON plan:
 ### What the engine executed
 
 - `fill e2 (searchbox "Search products") "earbuds": ok`
-- `press e2 (searchbox "Search products") "Enter": ok`
+- `press e3 (button "Search") "Enter": ok`
 
-## Step 2: model call (929 ms, 463 prompt tokens of which 278 reused from cache, 66 output tokens)
+## Step 2: model call (909 ms, 555 prompt tokens of which 315 reused from cache, 66 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -71,7 +72,8 @@ TASK: Search for "earbuds", open the product, and add "2" of them in color "Whit
 
 HISTORY:
 fill e2 (searchbox "Search products") "earbuds": ok
-press e2 (searchbox "Search products") "Enter": ok
+press e3 (button "Search") "Enter": ok
+NOTE: not on this page: "2", "White". If one of them is something to find (a person, item, record), do not pick a different one: type it into [e2] searchbox "Search products" first and wait for the results.
 
 PAGE:
 PAGE "Search results" http://127.0.0.1:8765/shop/results.html?q=earbuds
@@ -106,7 +108,7 @@ JSON plan:
 
 - `click e5 (link "View details") "View details": ok`
 
-## Step 3: model call (1799 ms, 628 prompt tokens of which 278 reused from cache, 134 output tokens)
+## Step 3: model call (1713 ms, 720 prompt tokens of which 315 reused from cache, 134 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -115,8 +117,9 @@ TASK: Search for "earbuds", open the product, and add "2" of them in color "Whit
 
 HISTORY:
 fill e2 (searchbox "Search products") "earbuds": ok
-press e2 (searchbox "Search products") "Enter": ok
+press e3 (button "Search") "Enter": ok
 click e5 (link "View details") "View details": ok
+NOTE: not on this page: "2", "White". If one of them is something to find (a person, item, record), do not pick a different one: type it into [e2] searchbox "Search products" first and wait for the results.
 
 PAGE:
 PAGE "Pulse Earbuds" http://127.0.0.1:8765/shop/product.html?id=6
@@ -161,7 +164,7 @@ JSON plan:
       "value": "Add to cart"
     }
   ],
-  "status": "continue",
+  "status": "done",
   "success_text": "2 White Pulse Earbuds added to cart"
 }
 ```

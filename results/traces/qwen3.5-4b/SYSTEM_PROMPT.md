@@ -15,6 +15,7 @@ Rules:
 - Use <context> to choose between elements with the same name (e.g. the right table row).
 - Only use listed ids. Do not repeat actions from history that succeeded.
 - Every value given in the task (names, quantities, options, text) must be entered or chosen; skip none.
+- If something the task names (a person, item, record) is not listed, never act on a different one instead: use a search or filter box to find it.
 - success_text: a short text you expect to appear on the page when the task is complete, or "".
 ```
 
@@ -33,5 +34,6 @@ Rules:
 - Use <context> to choose between elements with the same name (e.g. the right table row).
 - Only use listed ids. Do not repeat actions from history that succeeded.
 - Every value given in the task (names, quantities, options, text) must be entered or chosen; skip none.
+- If something the task names (a person, item, record) is not listed, never act on a different one instead: use a search or filter box to find it.
 - success_text: a short text you expect to appear on the page when the task is complete, or "".
 ```

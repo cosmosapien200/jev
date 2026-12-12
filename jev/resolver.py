@@ -81,7 +81,10 @@ def _score(e: dict, t: Target) -> float:
         s = 6.0
     else:
         wt, nt = _tokens(want), _tokens(name)
-        s = 4.0 * len(wt & nt) / max(1, len(wt)) if wt else 0.0
+        frac = len(wt & nt) / max(1, len(wt)) if wt else 0.0
+        # all target words present: a decent match. Only some: much weaker, so that e.g.
+        # "Omar Wu" never resolves to "Dan Wu" just because they share a word.
+        s = 4.0 if frac == 1 else max(0.0, 4.0 * frac - 1.0)
         # value / options match (e.g. a select whose option is wanted)
         opts = [o.lower() for o in (e.get("state") or {}).get("options", [])]
         if want in opts:
@@ -132,5 +135,14 @@ def resolve_key(snap: Snapshot, key: tuple) -> str | None:
     exact = [e for e in snap.elements if (e["role"], e["name"], e.get("ctx", "")) == key]
     if len(exact) == 1:
         return exact[0]["id"]
-    r = resolve(snap, Target(role, name, ctx or None))
-    return r.id
+    # The context may legitimately differ between runs (another row, a different card), but the
+    # element's name must not: a remembered step never falls back to a similar-looking element.
+    norm = lambda x: " ".join((x or "").lower().split())
+    same = [e for e in snap.elements if norm(e["name"]) == norm(name)
+            and (e["role"] == role or e["role"] in ROLE_FAMILY.get(role, {role}))]
+    if len(same) == 1:
+        return same[0]["id"]
+    if len(same) > 1 and ctx:
+        r = resolve(Snapshot(snap.url, snap.title, same, [], {}), Target(role, name, ctx))
+        return r.id
+    return None

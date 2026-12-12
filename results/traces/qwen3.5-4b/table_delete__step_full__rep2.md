@@ -1,4 +1,4 @@
-# table_delete · step_full · rep 2: **PASS** (1.53 s, 2 model calls)
+# table_delete · step_full · rep 2: **PASS** (1.54 s, 2 model calls)
 
 - **Task:** Delete the user "Carol Diaz"
 - **Start page:** /users.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"deleted": ["Carol Diaz"]}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (595 ms, 1516 prompt tokens of which 1512 reused from cache, 36 output tokens)
+## Step 1: model call (611 ms, 1553 prompt tokens of which 1549 reused from cache, 38 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -35,7 +35,7 @@ JSON plan:
     }
   ],
   "status": "continue",
-  "success_text": ""
+  "success_text": "User deleted"
 }
 ```
 
@@ -43,7 +43,7 @@ JSON plan:
 
 - `click e13 (button "Delete"): ok`
 
-## Step 2: model call (656 ms, 444 prompt tokens of which 440 reused from cache, 43 output tokens)
+## Step 2: model call (631 ms, 481 prompt tokens of which 477 reused from cache, 43 output tokens)
 
 ### Input (user message sent to the model)
 

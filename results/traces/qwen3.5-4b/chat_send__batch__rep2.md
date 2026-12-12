@@ -1,4 +1,4 @@
-# chat_send · batch · rep 2: **PASS** (2.74 s, 2 model calls)
+# chat_send · batch · rep 2: **PASS** (2.67 s, 2 model calls)
 
 - **Task:** Send the message "Running 10 minutes late" to "Bob Kumar"
 - **Start page:** /chat.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"sent": [{"to": "Bob Kumar", "text": "Running 10 minutes late"}]}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (853 ms, 403 prompt tokens of which 278 reused from cache, 59 output tokens)
+## Step 1: model call (841 ms, 440 prompt tokens of which 315 reused from cache, 59 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -50,7 +50,7 @@ JSON plan:
 
 - `click e4 (button "Bob Kumar"): ok`
 
-## Step 2: model call (1305 ms, 468 prompt tokens of which 278 reused from cache, 98 output tokens)
+## Step 2: model call (1242 ms, 505 prompt tokens of which 315 reused from cache, 98 output tokens)
 
 ### Input (user message sent to the model)
 

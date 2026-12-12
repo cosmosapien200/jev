@@ -1,4 +1,4 @@
-# signup_form · batch · rep 0: **PASS** (4.04 s, 1 model calls)
+# signup_form · batch · rep 0: **PASS** (3.96 s, 1 model calls)
 
 - **Task:** Create an account for first name "Priya", last name "Sharma", email "priya@example.com", country "India", team size "11-50", on the Pro plan, and do not subscribe to product news
 - **Start page:** /signup.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"signup": {"first": "Priya", "last": "Sharma", "email": "priya@example.com", "country": "India", "team": "11-50", "plan": "pro", "news": false}}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (2918 ms, 673 prompt tokens of which 278 reused from cache, 243 output tokens)
+## Step 1: model call (2836 ms, 710 prompt tokens of which 315 reused from cache, 242 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -72,7 +72,7 @@ JSON plan:
       "value": "Pro"
     },
     {
-      "op": "uncheck",
+      "op": "click",
       "id": "e9",
       "value": "Send me product news"
     },
@@ -100,6 +100,6 @@ JSON plan:
 - `select e4 (combobox "Country") "India": ok`
 - `select e5 (combobox "Team size") "11-50": ok`
 - `click e7 (radio "Pro") "Pro": ok`
-- `uncheck e9 (checkbox "Send me product news") "Send me product news": ok`
+- `click e9 (checkbox "Send me product news") "Send me product news": ok`
 - `click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok`
 - `click e11 (button "Create account") "Create account": ok`

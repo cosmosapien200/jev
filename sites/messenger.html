@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset=utf-8><title>Messenger</title><link rel=stylesheet href=style.css><script src=common.js></script></head><body>
+<header><b>Messenger</b><a href="#">Profile</a><a href="#">Logout</a></header>
+<main style="display:flex;gap:20px">
+<nav aria-label="Contacts" class=card style="width:220px">
+  <input type=search aria-label="Search contacts" placeholder="Search contacts" id=q style="width:100%;margin-bottom:8px">
+  <h3 id=listtitle>Recent</h3><ul id=contacts style="list-style:none;padding:0"></ul>
+</nav>
+<section class=card style="flex:1" id=pane><p>Select a conversation.</p></section>
+</main>
+<div id=tip role=dialog aria-label="Tip" aria-modal=true style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center">
+  <div class=card style="background:#fff;max-width:320px"><h3>New: message reactions</h3><p>Long-press any message to react.</p><button class=primary id=gotit>Got it</button></div>
+</div>
+<script>
+// 40 contacts, but only 4 "recent" ones are listed. Everyone else has to be found with the search box.
+const first=['Alice','Bob','Carol','Dan','Eve','Farid','Gita','Hugo','Ines','Jon','Kira','Liam','Mona','Nico','Omar','Priya','Quinn','Rosa','Sam','Tara'];
+const last=['Chen','Kumar','Diaz','Wu','Moss','Nair','Park','Ito','Silva','Berg'];
+const people=[];for(let i=0;i<40;i++)people.push(first[i%20]+' '+last[(i*3+Math.floor(i/20))%10]);
+const recent=['Alice Chen','Bob Kumar','Carol Diaz','Dan Wu'];
+recent.forEach(r=>{if(!people.includes(r))people.push(r)});
+const msgs={};
+const ul=document.getElementById('contacts');
+// ?tip=1 shows a one-time popup over the chat the first time a conversation is opened
+let tipPending=new URLSearchParams(location.search).get('tip')==='1';
+function list(names,title){
+  document.getElementById('listtitle').textContent=title; ul.innerHTML='';
+  if(!names.length){ul.innerHTML='<li>No contacts found</li>';return}
+  names.forEach(p=>{const li=document.createElement('li');const b=document.createElement('button');b.textContent=p;b.style.width='100%';b.onclick=()=>open(p);li.appendChild(b);ul.appendChild(li);});
+}
+list(recent,'Recent');
+let t;document.getElementById('q').addEventListener('input',e=>{
+  clearTimeout(t);const v=e.target.value.trim().toLowerCase();
+  // simulated server search (300 ms)
+  t=setTimeout(()=>v?list(people.filter(p=>p.toLowerCase().includes(v)),'Search results'):list(recent,'Recent'),300);
+});
+document.getElementById('gotit').onclick=()=>{document.getElementById('tip').style.display='none'};
+function open(p){
+  const pane=document.getElementById('pane');
+  pane.innerHTML='';
+  setTimeout(()=>{
+    pane.innerHTML=`<h2>Chat with ${p}</h2><div id=log style="min-height:120px"></div>
+    <div class=row><div contenteditable=true role=textbox aria-label="Write a message" id=box style="flex:1;border:1px solid #bbb;padding:6px;border-radius:6px;min-height:20px"></div>
+    <button class=primary aria-label="Send message" id=send>➤</button></div>`;
+    const log=document.getElementById('log');(msgs[p]||[]).forEach(m=>log.insertAdjacentHTML('beforeend',`<p>You: ${m}</p>`));
+    const send=()=>{const t=document.getElementById('box').innerText.trim(); if(!t)return; (msgs[p]=msgs[p]||[]).push(t); S.push('sent',{to:p,text:t}); log.insertAdjacentHTML('beforeend',`<p>You: ${t}</p>`); document.getElementById('box').innerText='';};
+    document.getElementById('send').onclick=send;
+    document.getElementById('box').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send();}});
+    if(tipPending){tipPending=false;document.getElementById('tip').style.display='flex'}
+  },250);
+}
+</script></body></html>

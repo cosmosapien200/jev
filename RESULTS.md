@@ -21,38 +21,42 @@ Per-step logs (prompt, raw model JSON, executed actions) are in `results/traces/
 
 | model | configuration | success | mean s/task | median s | LLM calls/task | prompt tok/task | output tok/task | false 'done' |
 |---|---|---|---|---|---|---|---|---|
-| qwen3.5-4b | conventional (1 action/inference, full page JSON) | 24/27 | 6.25 | 7.06 | 5.1 | 4682 | 236 | 0 |
-| qwen3.5-4b | JEV batch (local model) | 27/27 | 3.67 | 3.46 | 2.0 | 1246 | 216 | 0 |
-| qwen3.5-4b | JEV skill-cache replay | 27/27 | 0.78 | 0.65 | 0.0 | 0 | 0 | 0 |
-| qwen3.5-4b | JEV direct (big-model semantic batch; local model only repairs) | 30/30 | 1.16 | 0.80 | 0.2 | 124 | 9 | 0 |
+| qwen3.5-4b | conventional (1 action/inference, full page JSON) | 30/33 | 5.14 | 4.21 | 4.5 | 3987 | 212 | 0 |
+| qwen3.5-4b | JEV batch (local model) | 33/33 | 4.30 | 4.57 | 2.3 | 1490 | 235 | 0 |
+| qwen3.5-4b | JEV skill-cache replay | 33/33 | 1.48 | 0.84 | 0.4 | 188 | 30 | 0 |
+| qwen3.5-4b | JEV direct (big-model semantic batch; local model only repairs) | 36/36 | 1.10 | 0.80 | 0.2 | 109 | 7 | 0 |
 
 ## Per task, JEV batch (local model) (✓ = ground-truth success, seconds)
 
 | task | qwen3.5-4b |
 |---|---|
 | chat_send | ✓ 2.7 |
-| signup_form | ✓ 4.1 |
+| signup_form | ✓ 4.0 |
 | table_delete | ✓ 2.2 |
-| table_role | ✓ 2.2 |
-| shop_multipage | ✓ 5.0 |
-| settings_tabs | ✓ 3.5 |
-| flights_combobox | ✓ 5.0 |
+| table_role | ✓ 7.2 |
+| shop_multipage | ✓ 4.9 |
+| settings_tabs | ✓ 3.4 |
+| flights_combobox | ✓ 4.6 |
 | news_noisy | ✓ 1.6 |
-| wizard_multistep | ✓ 6.7 |
+| wizard_multistep | ✓ 5.6 |
+| messenger_listed | ✓ 6.0 |
+| messenger_search | ✓ 5.1 |
 
 ## Per task, conventional (1 action/inference, full page JSON) (✓ = ground-truth success, seconds)
 
 | task | qwen3.5-4b |
 |---|---|
-| chat_send | ✓ 2.9 |
-| signup_form | ✓ 9.6 |
+| chat_send | ✓ 2.8 |
+| signup_form | ✓ 10.1 |
 | table_delete | ✓ 1.7 |
-| table_role | ✓ 10.7 |
-| shop_multipage | ✓ 6.7 |
-| settings_tabs | ✓ 4.1 |
-| flights_combobox | ✓ 8.2 |
+| table_role | ✓ 3.4 |
+| shop_multipage | ✓ 6.1 |
+| settings_tabs | ✓ 4.5 |
+| flights_combobox | ✓ 8.4 |
 | news_noisy | ✗ 0.1 |
-| wizard_multistep | ✓ 12.4 |
+| wizard_multistep | ✓ 12.1 |
+| messenger_listed | ✓ 2.8 |
+| messenger_search | ✓ 4.4 |
 
 ## What the calling big model spends per task
 
@@ -63,22 +67,24 @@ jev_task = one call delegating the goal. Tokens = text the big model reads (char
 | task | conventional calls | conventional tokens | jev_act calls | jev_act tokens | jev_task calls | jev_task tokens |
 |---|---|---|---|---|---|---|
 | chat_send | 3.0 | 773 | 1 | 140 | 1 | 84 |
-| signup_form | 9.0 | 4,665 | 1 | 413 | 1 | 184 |
+| signup_form | 9.0 | 4,665 | 1 | 413 | 1 | 183 |
 | table_delete | 2.0 | 919 | 1 | 425 | 1 | 70 |
-| table_role | 5.0 | 4,105 | 1 | 415 | 1 | 76 |
-| shop_multipage | 7.0 | 2,510 | 1 | 260 | 1 | 130 |
+| table_role | 2.0 | 1,642 | 1 | 415 | 1 | 97 |
+| shop_multipage | 6.0 | 2,088 | 1 | 260 | 1 | 127 |
 | settings_tabs | 5.0 | 1,761 | 1 | 242 | 1 | 144 |
-| flights_combobox | 5.0 | 1,208 | 1 | 234 | 1 | 125 |
+| flights_combobox | 5.0 | 1,208 | 1 | 234 | 1 | 127 |
 | news_noisy | – (no conventional run succeeded) | | | | | |
-| wizard_multistep | 10.0 | 1,521 | 1 | 229 | 1 | 190 |
+| wizard_multistep | 10.0 | 1,521 | 1 | 229 | 1 | 167 |
+| messenger_listed | 3.0 | 810 | 1 | 153 | 1 | 129 |
+| messenger_search | 5.0 | 1,047 | 1 | 171 | 1 | 135 |
 | repair_wrong_labels | – (no conventional run succeeded) | | | | | |
-| **total** | **46** | **17,462** | **8** | **2,358** | **8** | **1,003** |
+| **total** | **50** | **16,434** | **10** | **2,682** | **10** | **1,263** |
 
-At ~3 s per big-model turn, the conventional loop spends ~138 s just on turns for these tasks vs ~24 s with JEV, before any browser time.
+At ~3 s per big-model turn, the conventional loop spends ~150 s just on turns for these tasks vs ~30 s with JEV, before any browser time.
 
 ## Real public websites (direct path, no model)
 
 | scenario | result | seconds | actions in one batch | elements on start page |
 |---|---|---|---|---|
-| wikipedia_search | done | 1.27 | 2 | 264 |
-| todomvc_add_complete_filter | done | 0.93 | 8 | 4 |
+| wikipedia_search | done | 1.32 | 2 | 264 |
+| todomvc_add_complete_filter | done | 1.08 | 8 | 4 |

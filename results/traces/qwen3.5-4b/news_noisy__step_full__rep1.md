@@ -1,13 +1,13 @@
-# news_noisy · step_full · rep 1: **FAIL** (0.10 s, 0 model calls)
+# news_noisy · step_full · rep 1: **FAIL** (0.08 s, 0 model calls)
 
 - **Task:** Open the article about "quantum batteries"
 - **Start page:** /news.html
 - **Expectation checked by the engine:** `{"url": "#qb"}`
-- **Engine verdict:** fail: model call failed: llama-server rejected request: {"error":{"code":400,"message":"request (36164 tokens) exceeds the available context size (32768 tokens), try increasing it","type":"exceed_context_size_error","n_prompt
+- **Engine verdict:** fail: model call failed: llama-server rejected request: {"error":{"code":400,"message":"request (36201 tokens) exceeds the available context size (32768 tokens), try increasing it","type":"exceed_context_size_error","n_prompt
 - **Ground truth (app state after the run):** `{}` → FAIL
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call FAILED (prompt was 36,164 tokens (counted by the server))
+## Step 1: model call FAILED (prompt was 36,201 tokens (counted by the server))
 
 ### Input (user message sent to the model)
 
@@ -26,7 +26,7 @@ PAGE:
 ### Model output (raw JSON)
 
 ```json
-(no output: llama-server rejected request: {"error":{"code":400,"message":"request (36164 tokens) exceeds the available context size (32768 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":36164,"n_ctx":32768}})
+(no output: llama-server rejected request: {"error":{"code":400,"message":"request (36201 tokens) exceeds the available context size (32768 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":36201,"n_ctx":32768}})
 ```
 
 ### What the engine executed

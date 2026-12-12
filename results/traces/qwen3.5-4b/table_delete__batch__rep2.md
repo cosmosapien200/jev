@@ -1,4 +1,4 @@
-# table_delete · batch · rep 2: **PASS** (2.20 s, 2 model calls)
+# table_delete · batch · rep 2: **PASS** (2.26 s, 2 model calls)
 
 - **Task:** Delete the user "Carol Diaz"
 - **Start page:** /users.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"deleted": ["Carol Diaz"]}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (1045 ms, 844 prompt tokens of which 278 reused from cache, 64 output tokens)
+## Step 1: model call (1071 ms, 881 prompt tokens of which 315 reused from cache, 65 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -66,7 +66,7 @@ JSON plan:
 
 - `click e13 (button "Delete") "Delete": ok`
 
-## Step 2: model call (894 ms, 390 prompt tokens of which 278 reused from cache, 66 output tokens)
+## Step 2: model call (880 ms, 427 prompt tokens of which 315 reused from cache, 66 output tokens)
 
 ### Input (user message sent to the model)
 

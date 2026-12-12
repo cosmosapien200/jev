@@ -95,7 +95,7 @@ async def run_one(browser, llm, t: dict, config: str, skills: SkillCache | None,
     await ctx.close()
     row = {"task": t["name"], "config": config, "success": success, "wall_ms": round(wall),
            "error": err, "start_page_tokens_full": full_tok, "start_page_tokens_compact": compact_tok,
-           "n_elements": len(snap0.elements), "observe_ms": round(snap0.ms, 1)}
+           "n_elements": len(snap0.elements), "observe_ms": round(snap0.ms, 1), "task_text": task, "expect": expect}
     if rep:
         row.update({k: v for k, v in rep.summary().items() if k not in ("ms",)})
         if trace_dir:
@@ -177,13 +177,13 @@ def write_trace(d: Path, t: dict, task: str, config: str, rep_i: int, row: dict,
     L = [f"# {t['name']} · {config} · rep {rep_i}: **{ok}** ({row['wall_ms']/1000:.2f} s, "
          f"{row.get('llm_calls', 0)} model calls)\n",
          f"- **Task:** {task}", f"- **Start page:** /{t['page']}",
-         f"- **Expectation checked by the engine:** `{json.dumps(t['expect'])}`",
+         f"- **Expectation checked by the engine:** `{json.dumps(row.get('expect', t['expect']))}`",
          f"- **Engine verdict:** {row.get('status')}: {row.get('reason', '')}",
          f"- **Ground truth (app state after the run):** `{json.dumps(state)}` → {ok}",
          "- System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)\n"]
     for e in rep.trace:
         if e["kind"] == "cache replay":
-            L.append("## Step 0: skill-cache replay (no model call)\n")
+            L.append(f"## Step 0: skill-cache replay, remembered path {e.get('variant', 1)} (no model call)\n")
         else:
             if e["llm_ms"]:
                 L.append(f"## Step {e['step']}: model call ({e['llm_ms']} ms, {e['prompt_tokens']} prompt tokens "

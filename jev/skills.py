@@ -4,6 +4,10 @@ A skill is keyed by (site path, task template). Quoted literals in the task beco
 slots, so `Send "hi" to "Bob"` and `Send "yo" to "Ann"` share one skill. Each step
 stores the *semantic key* of its element (role, name, context) with slot placeholders,
 so replay works even though element ids differ between page loads.
+
+A task can have several remembered paths ("variants"), e.g. one that clicks a contact
+that is visible and one that searches for it first. Up to MAX_VARIANTS are kept, the
+most recently successful first.
 """
 from __future__ import annotations
 
@@ -12,6 +16,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
+MAX_VARIANTS = 3
 _Q = re.compile(r'"([^"]+)"|“([^”]+)”')
 
 
@@ -53,19 +58,42 @@ class SkillCache:
         tpl, _ = template(task)
         return f"{site_key(url)}::{tpl}"
 
-    def lookup(self, url: str, task: str) -> list[dict] | None:
-        sk = self.skills.get(self._k(url, task))
+    def _variants(self, key: str) -> list[list[dict]]:
+        sk = self.skills.get(key)
         if not sk:
-            return None
+            return []
+        return [v["steps"] for v in sk["variants"]] if "variants" in sk else [sk["steps"]]  # old format
+
+    def lookup_all(self, url: str, task: str) -> list[list[dict]]:
+        """Every remembered path for this task, most recently successful first, values filled in."""
         _, vals = template(task)
-        steps = []
-        for s in sk["steps"]:
-            st = {"op": s["op"], "value": _fill(s.get("value", ""), vals)}
-            if s.get("key"):
-                role, name, ctx = s["key"]
-                st["key"] = (role, _fill(name, vals), _fill(ctx, vals))
-            steps.append(st)
-        return steps
+        out = []
+        for raw in self._variants(self._k(url, task)):
+            steps = []
+            for s in raw:
+                st = {"op": s["op"], "value": _fill(s.get("value", ""), vals)}
+                if s.get("key"):
+                    role, name, ctx = s["key"]
+                    st["key"] = (role, _fill(name, vals), _fill(ctx, vals))
+                steps.append(st)
+            out.append(steps)
+        return out
+
+    def lookup(self, url: str, task: str) -> list[dict] | None:
+        v = self.lookup_all(url, task)
+        return v[0] if v else None
+
+    def _save(self, key: str, variants: list[list[dict]]):
+        self.skills[key] = {"variants": [{"steps": v} for v in variants[:MAX_VARIANTS]]}
+        if self.path:
+            self.path.write_text(json.dumps(self.skills, indent=1))
+
+    def promote(self, url: str, task: str, index: int):
+        """Variant `index` just worked: try it first next time."""
+        key = self._k(url, task)
+        vs = self._variants(key)
+        if 0 < index < len(vs):
+            self._save(key, [vs[index]] + vs[:index] + vs[index + 1:])
 
     def store(self, url: str, task: str, steps: list[dict]):
         _, vals = template(task)
@@ -80,6 +108,5 @@ class SkillCache:
                 # carry the rest of the old row along: keep just the parameter
                 r["key"] = [role, _slotify(name, vals), " ".join(slots) if slots else c]
             rec.append(r)
-        self.skills[self._k(url, task)] = {"steps": rec}
-        if self.path:
-            self.path.write_text(json.dumps(self.skills, indent=1))
+        key = self._k(url, task)
+        self._save(key, [rec] + [v for v in self._variants(key) if v != rec])

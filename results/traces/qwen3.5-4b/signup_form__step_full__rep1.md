@@ -1,4 +1,4 @@
-# signup_form · step_full · rep 1: **PASS** (8.74 s, 9 model calls)
+# signup_form · step_full · rep 1: **PASS** (10.69 s, 9 model calls)
 
 - **Task:** Create an account for first name "Priya", last name "Sharma", email "priya@example.com", country "India", team size "11-50", on the Pro plan, and do not subscribe to product news
 - **Start page:** /signup.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"signup": {"first": "Priya", "last": "Sharma", "email": "priya@example.com", "country": "India", "team": "11-50", "plan": "pro", "news": false}}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (818 ms, 1039 prompt tokens of which 1035 reused from cache, 62 output tokens)
+## Step 1: model call (1036 ms, 1076 prompt tokens of which 299 reused from cache, 62 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -43,7 +43,7 @@ JSON plan:
 
 - `fill e1 (textbox "First name") "Priya": ok`
 
-## Step 2: model call (830 ms, 1056 prompt tokens of which 1052 reused from cache, 62 output tokens)
+## Step 2: model call (1082 ms, 1093 prompt tokens of which 299 reused from cache, 62 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -79,7 +79,7 @@ JSON plan:
 
 - `fill e2 (textbox "Last name") "Sharma": ok`
 
-## Step 3: model call (903 ms, 1077 prompt tokens of which 1073 reused from cache, 68 output tokens)
+## Step 3: model call (1094 ms, 1114 prompt tokens of which 299 reused from cache, 64 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -108,7 +108,7 @@ JSON plan:
     }
   ],
   "status": "continue",
-  "success_text": "Account created successfully"
+  "success_text": ""
 }
 ```
 
@@ -116,7 +116,7 @@ JSON plan:
 
 - `fill e3 (textbox "Work email") "priya@example.com": ok`
 
-## Step 4: model call (846 ms, 1103 prompt tokens of which 1099 reused from cache, 61 output tokens)
+## Step 4: model call (1093 ms, 1140 prompt tokens of which 299 reused from cache, 61 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -154,7 +154,7 @@ JSON plan:
 
 - `select e4 (combobox "Country") "India": ok`
 
-## Step 5: model call (892 ms, 1116 prompt tokens of which 1112 reused from cache, 65 output tokens)
+## Step 5: model call (1126 ms, 1153 prompt tokens of which 299 reused from cache, 65 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -193,7 +193,7 @@ JSON plan:
 
 - `select e5 (combobox "Team size") "11-50": ok`
 
-## Step 6: model call (850 ms, 1139 prompt tokens of which 1135 reused from cache, 60 output tokens)
+## Step 6: model call (1148 ms, 1176 prompt tokens of which 299 reused from cache, 65 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -225,7 +225,7 @@ JSON plan:
     }
   ],
   "status": "continue",
-  "success_text": "Account created successfully"
+  "success_text": "Account created"
 }
 ```
 
@@ -233,7 +233,7 @@ JSON plan:
 
 - `click e7 (radio "Pro") "Pro": ok`
 
-## Step 7: model call (889 ms, 1152 prompt tokens of which 1148 reused from cache, 64 output tokens)
+## Step 7: model call (1134 ms, 1189 prompt tokens of which 299 reused from cache, 64 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -274,7 +274,7 @@ JSON plan:
 
 - `uncheck e9 (checkbox "Send me product news") "Send me product news": ok`
 
-## Step 8: model call (965 ms, 1172 prompt tokens of which 1168 reused from cache, 71 output tokens)
+## Step 8: model call (949 ms, 1209 prompt tokens of which 1205 reused from cache, 71 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -316,7 +316,7 @@ JSON plan:
 
 - `click e10 (checkbox "I agree to the Terms of Service") "I agree to the Terms of Service": ok`
 
-## Step 9: model call (661 ms, 1194 prompt tokens of which 1190 reused from cache, 43 output tokens)
+## Step 9: model call (981 ms, 1231 prompt tokens of which 299 reused from cache, 43 output tokens)
 
 ### Input (user message sent to the model)
 

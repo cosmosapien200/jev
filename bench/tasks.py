@@ -114,6 +114,31 @@ TASKS = [
                {"op": "click", "target": 'button "Submit claim"'}],
     ),
     # Recovery: the big model guessed wrong labels -> local model repairs only those steps
+    # Messenger: only 4 recent contacts are listed; anyone else must be found with the search box.
+    # The `cache` run uses the other kind of contact, so the remembered path does not fit as-is.
+    dict(
+        name="messenger_listed", page="messenger.html",
+        task='Send the message "On my way" to "Bob Kumar"',
+        expect={"text": "You: On my way"},
+        check=_sent("Bob Kumar", "On my way"),
+        alt=('Send the message "Lunch at 1?" to "Tara Silva"', _sent("Tara Silva", "Lunch at 1?"),
+             {"text": "You: Lunch at 1?"}),
+        macro=[{"op": "click", "target": 'button "Bob Kumar"'},
+               {"op": "fill", "target": 'textbox "Write a message"', "value": "On my way"},
+               {"op": "click", "target": 'button "Send message"'}],
+    ),
+    dict(
+        name="messenger_search", page="messenger.html",
+        task='Send the message "Report attached" to "Priya Nair"',
+        expect={"text": "You: Report attached"},
+        check=_sent("Priya Nair", "Report attached"),
+        alt=('Send the message "Thanks!" to "Alice Chen"', _sent("Alice Chen", "Thanks!"),
+             {"text": "You: Thanks!"}),
+        macro=[{"op": "fill", "target": 'searchbox "Search contacts"', "value": "Priya Nair"},
+               {"op": "click", "target": 'button "Priya Nair"'},
+               {"op": "fill", "target": 'textbox "Write a message"', "value": "Report attached"},
+               {"op": "click", "target": 'button "Send message"'}],
+    ),
     dict(
         name="repair_wrong_labels", page="users.html",
         task='Delete the user "Eve Moss"',

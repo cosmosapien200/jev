@@ -1,15 +1,15 @@
-# table_delete · cache · rep 1: **PASS** (0.30 s, 0 model calls)
+# table_delete · cache · rep 1: **PASS** (0.29 s, 0 model calls)
 
 - **Task:** Delete the user "Frank Ode"
 - **Start page:** /users.html
-- **Expectation checked by the engine:** `{"text": "Carol Diaz deleted"}`
-- **Engine verdict:** done: replayed cached skill
+- **Expectation checked by the engine:** `{"text": "Frank Ode deleted"}`
+- **Engine verdict:** done: replayed cached skill (path 1)
 - **Ground truth (app state after the run):** `{"deleted": ["Frank Ode"]}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 0: skill-cache replay (no model call)
+## Step 0: skill-cache replay, remembered path 1 (no model call)
 
 ### What the engine executed
 
-- `[cache] click ('button', 'Delete') "Delete" -> e22: ok`
-- `[cache] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok`
+- `[path 1/2] click ('button', 'Delete') "Delete" -> e22: ok`
+- `[path 1/2] click ('button', 'Yes, delete') "Yes, delete" -> e24: ok`

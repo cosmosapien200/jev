@@ -1,4 +1,4 @@
-# flights_combobox · step_full · rep 1: **PASS** (7.91 s, 5 model calls)
+# flights_combobox · step_full · rep 1: **PASS** (8.17 s, 5 model calls)
 
 - **Task:** Search flights from "Bengaluru" to "Tokyo" for "2" passengers, nonstop only
 - **Start page:** /flights.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"flight_search": {"from": "Bengaluru (BLR)", "to": "Tokyo Haneda (HND)", "date": "", "pax": 2, "nonstop": true}}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (605 ms, 657 prompt tokens of which 653 reused from cache, 40 output tokens)
+## Step 1: model call (571 ms, 694 prompt tokens of which 690 reused from cache, 40 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -43,7 +43,7 @@ JSON plan:
 
 - `fill e1 (combobox "From") "Bengaluru": ok`
 
-## Step 2: model call (581 ms, 691 prompt tokens of which 687 reused from cache, 38 output tokens)
+## Step 2: model call (563 ms, 728 prompt tokens of which 724 reused from cache, 38 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -80,7 +80,7 @@ JSON plan:
 
 - `fill e2 (combobox "To") "Tokyo": ok`
 
-## Step 3: model call (639 ms, 727 prompt tokens of which 723 reused from cache, 36 output tokens)
+## Step 3: model call (784 ms, 764 prompt tokens of which 299 reused from cache, 35 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -119,7 +119,7 @@ JSON plan:
 
 - `click e5 (checkbox "Nonstop only"): ok`
 
-## Step 4: model call (839 ms, 739 prompt tokens of which 735 reused from cache, 61 output tokens)
+## Step 4: model call (949 ms, 776 prompt tokens of which 299 reused from cache, 61 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -159,7 +159,7 @@ JSON plan:
 
 - `fill e4 (spinbutton "Passengers") "2": ok`
 
-## Step 5: model call (596 ms, 754 prompt tokens of which 750 reused from cache, 38 output tokens)
+## Step 5: model call (627 ms, 791 prompt tokens of which 787 reused from cache, 36 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -192,7 +192,7 @@ JSON plan:
     }
   ],
   "status": "continue",
-  "success_text": "Search results"
+  "success_text": ""
 }
 ```
 

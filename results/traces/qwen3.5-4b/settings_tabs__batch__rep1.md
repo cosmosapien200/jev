@@ -1,4 +1,4 @@
-# settings_tabs · batch · rep 1: **PASS** (3.46 s, 2 model calls)
+# settings_tabs · batch · rep 1: **PASS** (3.38 s, 2 model calls)
 
 - **Task:** Turn off email notifications, turn on push notifications, set the digest day to "Friday", then save
 - **Start page:** /settings.html
@@ -7,7 +7,7 @@
 - **Ground truth (app state after the run):** `{"settings": {"name": "lokesh", "tz": "UTC", "email": false, "push": true, "digest": true, "day": "Friday", "public": true, "analytics": false}}` → PASS
 - System prompt: see [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md)
 
-## Step 1: model call (1216 ms, 494 prompt tokens of which 278 reused from cache, 92 output tokens)
+## Step 1: model call (1191 ms, 531 prompt tokens of which 315 reused from cache, 92 output tokens)
 
 ### Input (user message sent to the model)
 
@@ -57,7 +57,7 @@ JSON plan:
 - `click e2 (tab "Notifications") "Notifications": ok`
 - `[audit] values ['Friday'] not entered yet; commit held back, re-planning`
 
-## Step 2: model call (1580 ms, 548 prompt tokens of which 278 reused from cache, 123 output tokens)
+## Step 2: model call (1551 ms, 585 prompt tokens of which 315 reused from cache, 123 output tokens)
 
 ### Input (user message sent to the model)
 

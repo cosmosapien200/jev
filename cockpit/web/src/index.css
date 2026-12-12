@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-ink: #060912;
+  --color-panel: #0c1120;
+  --color-line: rgba(148, 163, 255, 0.10);
+  --color-dim: #7c86a8;
+  --color-text: #dfe5ff;
+  --color-captain: #a78bfa;
+  --color-copilot: #22d3ee;
+  --color-auto: #fbbf24;
+  --color-guard: #fb7185;
+  --color-ok: #34d399;
+}
+
+html, body, #root { height: 100%; }
+body { color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+.glass {
+  background: linear-gradient(180deg, rgba(20, 27, 50, 0.72), rgba(11, 15, 30, 0.72));
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+}
+.bg-deck {
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(251, 191, 36, 0.05), transparent 60%),
+    #060912;
+}
+.grid-lines {
+  background-image: linear-gradient(rgba(148,163,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,255,.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-dim); font-weight: 600; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: rgba(148,163,255,.18) transparent; }
+.receipt-edge { mask-image: linear-gradient(180deg, #000 calc(100% - 10px), transparent); }
+.glow-auto { box-shadow: 0 0 0 1px rgba(251,191,36,.35), 0 0 28px rgba(251,191,36,.18); }
+.glow-copilot { box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 0 28px rgba(34,211,238,.16); }
+.glow-captain { box-shadow: 0 0 0 1px rgba(167,139,250,.35), 0 0 28px rgba(167,139,250,.16); }
+.glow-guard { box-shadow: 0 0 0 1px rgba(251,113,133,.45), 0 0 36px rgba(251,113,133,.22); }
+.shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+.pulse-dot { animation: pd 1.6s ease-in-out infinite; }
+@keyframes pd { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+pre.code { white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; }
+.tok-k { color: #93c5fd } .tok-s { color: #fcd34d } .tok-n { color: #f0abfc } .tok-p { color: #64748b }

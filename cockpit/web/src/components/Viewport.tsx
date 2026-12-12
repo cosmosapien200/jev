@@ -1,0 +1,81 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { useFlight, LensTag } from '../ui'
+import { useS } from '../store'
+
+const TONE: Record<string, string> = {
+  captain: 'var(--color-captain)', copilot: 'var(--color-copilot)', autopilot: 'var(--color-auto)', tool: '#94a3b8',
+  guard: 'var(--color-guard)', ok: 'var(--color-ok)', idle: '#a5b4fc', error: '#fb7185',
+}
+
+export default function Viewport() {
+  const { v, frame, replay } = useFlight()
+  const conn = useS(s => s.conn)
+  const box = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState({ w: 1, h: 1 })
+  useEffect(() => {
+    if (!box.current) return
+    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }))
+    ro.observe(box.current)
+    return () => ro.disconnect()
+  }, [])
+  // image is object-contain: compute where it actually sits
+  const fw = frame?.w || 1280, fh = frame?.h || 820
+  const scale = Math.min(size.w / fw, size.h / fh)
+  const iw = fw * scale, ih = fh * scale
+  const ox = (size.w - iw) / 2, oy = (size.h - ih) / 2
+  const ring = v.ring
+  const rs = ring ? Math.min(iw / ring.vw, ih / ring.vh) : 1
+  const url = v.url || (v.meta?.site ?? '')
+  const tone = TONE[v.narrator.tone] || '#a5b4fc'
+  const flying = v.phase === 'flying' || v.phase === 'boarding'
+
+  return (
+    <section className="glass rounded-2xl flex flex-col flex-1 min-h-0 relative overflow-hidden">
+      <LensTag text="Presentation: the real browser JEV drives, streamed live over CDP" />
+      {/* browser chrome */}
+      <div className="flex items-center gap-3 px-3.5 py-2 border-b border-white/5 shrink-0">
+        <div className="flex gap-1.5"><i className="size-2.5 rounded-full bg-rose-400/70" /><i className="size-2.5 rounded-full bg-amber-300/70" /><i className="size-2.5 rounded-full bg-emerald-400/70" /></div>
+        <div className="flex-1 min-w-0 rounded-lg bg-black/30 border border-white/5 px-3 py-1 text-[12px] text-dim num truncate">
+          {url ? url.replace(/^https?:\/\//, '') : 'about:blank'}
+        </div>
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold">
+          {replay ? <span className="text-amber-300">● REPLAY</span>
+            : conn === 'live' ? <span className="text-emerald-300 flex items-center gap-1"><i className="size-1.5 rounded-full bg-emerald-400 pulse-dot" /> LIVE</span>
+              : <span className="text-dim">○ OFFLINE</span>}
+        </div>
+      </div>
+      <div ref={box} className="relative flex-1 min-h-0 bg-[#05070e] grid-lines">
+        {frame ? (
+          <img src={`data:image/jpeg;base64,${frame.jpeg}`} className="absolute inset-0 w-full h-full object-contain select-none" draggable={false} alt="the browser JEV is driving" />
+        ) : (
+          <div className="absolute inset-0 grid place-items-center text-dim text-sm">
+            {conn === 'offline' ? 'Open a recorded flight from the logbook, or press ▶ Guided flight.' : 'Connecting to the browser…'}
+          </div>
+        )}
+        <AnimatePresence>
+          {ring && frame && (
+            <motion.div key={ring.key} initial={{ opacity: 0, scale: 1.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+              className="absolute pointer-events-none"
+              style={{ left: ox + ring.box[0] * rs - 5, top: oy + ring.box[1] * rs - 5, width: ring.box[2] * rs + 10, height: ring.box[3] * rs + 10 }}>
+              <div className="absolute inset-0 rounded-lg border-2" style={{ borderColor: tone, boxShadow: `0 0 0 4px color-mix(in oklab, ${tone} 25%, transparent), 0 0 30px ${tone}` }} />
+              <div className={`absolute -top-6 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold num ${ox + ring.box[0] * rs > size.w * 0.6 ? 'right-0' : 'left-0'}`} style={{ background: tone, color: '#0b0e1c' }}>{ring.label}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {flying && <div className="absolute inset-x-0 top-0 h-0.5 shimmer" style={{ background: `linear-gradient(90deg, transparent, ${tone}, transparent)`, backgroundSize: '200% 100%' }} />}
+      </div>
+      {/* narrator */}
+      <div className="shrink-0 border-t border-white/5 px-4 py-2.5 flex items-center gap-3 min-h-[46px]">
+        <AnimatePresence mode="wait">
+          <motion.div key={v.narrator.text} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .22 }}
+            className="flex items-center gap-3 min-w-0">
+            <span className="grid place-items-center size-7 rounded-lg text-[15px] shrink-0" style={{ background: `color-mix(in oklab, ${tone} 18%, transparent)`, border: `1px solid color-mix(in oklab, ${tone} 40%, transparent)` }}>{v.narrator.icon}</span>
+            <span className="text-[13.5px] leading-snug" style={{ color: v.narrator.tone === 'idle' ? undefined : 'white' }}>{v.narrator.text}</span>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  )
+}

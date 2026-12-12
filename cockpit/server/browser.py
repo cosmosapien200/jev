@@ -173,15 +173,14 @@ class BrowserHost:
             pass
 
     async def goto(self, url: str):
-        await self.page.goto(url, wait_until="domcontentloaded")
+        await self.page.goto(url, wait_until="load")
+        await self.poke()
 
     async def poke(self):
-        """Screencast only sends frames when something repaints: force one for a fresh client."""
+        """Screencast only sends frames when something repaints: send a still of the page now."""
         try:
-            await self.page.evaluate("document.body && (document.body.style.outline = document.body.style.outline)")
-            await self.cdp.send("Page.stopScreencast")
-            await self.cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 62, "maxWidth": self.w,
-                                                         "maxHeight": self.h, "everyNthFrame": 1})
+            shot = await self.cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 62})
+            BUS.emit("frame", jpeg=shot["data"], w=self.w, h=self.h)
         except Exception:  # noqa: BLE001
             pass
 

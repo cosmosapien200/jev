@@ -23,7 +23,10 @@ export default function Instruments() {
   // headline comparison for this flight
   let headline: React.ReactNode = <span className="text-dim">Fly a mission twice: the second time it runs on autopilot.</span>
   let headColor = '#a5b4fc'
-  if (m && m.status === 'done') {
+  if (m && m.status !== 'done' && meta?.mode === 'baseline') {
+    headline = <>Captain alone <b className="text-rose-300">did not finish</b> after {fmtMs(m.wall_ms)} and {fmtNum(m.frontier_tokens)} frontier tokens{g.captain ? <> · with JEV: <b className="text-violet-300">done in {fmtMs(g.captain.wall_ms)}</b>, {fmtNum(g.captain.frontier_tokens)} tokens</> : ''}</>
+    headColor = '#fb7185'
+  } else if (m && m.status === 'done') {
     if (m.route === 'autopilot' && learned) {
       const x = learned.wall_ms / Math.max(1, m.wall_ms)
       headline = <><b className="text-amber-300">{x.toFixed(1)}× faster</b> than when it was learned · <b className="text-amber-300">{learned.local_calls} → 0</b> model calls</>

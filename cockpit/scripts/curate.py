@@ -40,11 +40,17 @@ def shrink(events: list[dict], width: int = 1024, fps: float = 4.0) -> list[dict
     out, last_t = [], -1e9
     frames = [e for e in events if e["type"] == "frame"]
     keep_last = frames[-1] if frames else None
+    # the frame seeded at t=0 shows whatever page the previous flight left behind: drop frames before the
+    # flight's first navigation, so a replay never shows the wrong site under the right URL
+    first_nav = next((e for e in events if e["type"] == "nav"), None)
+    stale_until = first_nav["t"] if first_nav else -1
     for e in events:
         if e["type"] != "frame":
             out.append(e)
             continue
         t = e.get("t", 0)
+        if t < stale_until and e is not keep_last:
+            continue
         if t - last_t < 1000 / fps and e is not keep_last:
             continue
         last_t = t
@@ -84,7 +90,8 @@ def pick(index: list[dict], missions: dict, ids: list[str]) -> list[tuple[str, i
         key = (s.get("mission"), s.get("mode"), f.get("route"))
         # a failed run without JEV is part of the comparison: keep it
         ok = f.get("status") == "done" or s.get("mode") == "baseline"
-        if f["id"] in seen or not ok or key in by_mission or s.get("tour_step") is not None:
+        # the local 4B stand-in captain is for plumbing tests, not for the public comparison
+        if f["id"] in seen or not ok or key in by_mission or s.get("tour_step") is not None or s.get("provider") == "local" and s.get("mode") != "direct":
             continue
         by_mission.add(key)
         chosen.append((f["id"], None))
@@ -159,7 +166,10 @@ def main():
     (OUT / "index.json").write_text(json.dumps(items, indent=1))
     (OUT / "missions.json").write_text(json.dumps(missions, indent=1))
     ghosts = COCKPIT / "state" / "ghosts.json"
-    (OUT / "ghosts.json").write_text(ghosts.read_text() if ghosts.exists() else "{}")
+    g = json.loads(ghosts.read_text()) if ghosts.exists() else {}
+    # captain numbers only count when a frontier model flew: the local stand-in captain is left out
+    g = {m: {k: v for k, v in r.items() if k.startswith("direct") or v.get("provider", "local") != "local"} for m, r in g.items()}
+    (OUT / "ghosts.json").write_text(json.dumps({m: r for m, r in g.items() if r}))
     (OUT / "skills.json").write_text(json.dumps(SkillsView(COCKPIT / "state" / "skills.json").view(), indent=1))
     (PUB / "bench.json").write_text(json.dumps(bench(), indent=1))
     print(f"wrote {len(items)} flights, bench.json, skills and ghosts to {PUB}")

@@ -352,7 +352,8 @@ class Cockpit:
             return
         g = self.ghosts()
         g.setdefault(meta["mission"], {})[meta["mode"] + ("_" + metrics.get("route", "") if meta["mode"] == "direct" else "")] = {
-            k: metrics[k] for k in ("wall_ms", "local_calls", "frontier_tokens", "frontier_calls", "frontier_usd", "mcp_calls", "mcp_chars")}
+            **{k: metrics[k] for k in ("wall_ms", "local_calls", "frontier_tokens", "frontier_calls", "frontier_usd", "mcp_calls", "mcp_chars")},
+            "provider": meta.get("provider") if meta["mode"] != "direct" else None}
         self.ghosts_file.write_text(json.dumps(g, indent=1))
 
     async def stop(self):

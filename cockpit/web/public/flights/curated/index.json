@@ -99,46 +99,6 @@
   ]
  },
  {
-  "id": "20261213-005449-change-a-user-s-role",
-  "mode": "captain",
-  "title": "Change a user's role",
-  "task": "Change the role of \"Frank Ode\" to \"Viewer\"",
-  "app": "users",
-  "site": "http://127.0.0.1:8777/sites/users.html",
-  "status": "done",
-  "route": "autopilot",
-  "ms": 3395,
-  "local_calls": 0,
-  "frontier_tokens": 7787,
-  "recorded": "2026-12-13 00:54",
-  "tour_step": null,
-  "mission": "user_role",
-  "values": [
-   "Frank Ode",
-   "Viewer"
-  ]
- },
- {
-  "id": "20261213-005357-change-a-user-s-role",
-  "mode": "baseline",
-  "title": "Change a user's role",
-  "task": "Change the role of \"Frank Ode\" to \"Viewer\"",
-  "app": "users",
-  "site": "http://127.0.0.1:8777/sites/users.html",
-  "status": "fail",
-  "route": "manual",
-  "ms": 50098,
-  "local_calls": 0,
-  "frontier_tokens": 32212,
-  "recorded": "2026-12-13 00:54",
-  "tour_step": null,
-  "mission": "user_role",
-  "values": [
-   "Frank Ode",
-   "Viewer"
-  ]
- },
- {
   "id": "20261213-005355-open-an-article",
   "mode": "direct",
   "title": "Open an article",

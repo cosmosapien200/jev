@@ -31,6 +31,7 @@ type S = {
   panel: null | 'hangar' | 'logbook' | 'score' | 'about'
   inspect: null | { kind: 'plan' | 'captain' | 'mcp'; index: number }
   lens: boolean
+  tech: boolean
   tour: Tour
   turbulence: string | null
   lastUrl: string
@@ -44,7 +45,7 @@ export const useS = create<S>((set, get) => ({
   live: [], frame: null, landed: [], toasts: [],
   view: 'live', replay: null, flights: [],
   mode: 'direct', provider: 'groq', app: 'messenger', mission: 'msg_listed', values: {}, guardOn: {},
-  panel: null, inspect: null, lens: false,
+  panel: null, inspect: null, lens: false, tech: localStorage.getItem('jev-tech') === '1',
   tour: { active: false, step: 0, waiting: false, countdown: null, paused: false },
   turbulence: null,
   lastUrl: '',
@@ -231,6 +232,10 @@ export async function openReplay(f: FlightIndexItem, autoplay = true) {
   }
   const duration = Math.max(0, ...all.map(e => e.t ?? 0)) + 400
   S.set({ view: 'replay', replay: { id: f.id, meta: f, events, frames, duration, cursor: 0, playing: autoplay, speed: 1 }, panel: null })
+  // show the recording's own request in panel 1, so the left side matches what is playing
+  const start: any = events.find(e => e.type === 'mission_start')
+  const app = start?.mission && S.missions?.apps.find((a: any) => a.missions.some((m: any) => m.id === start.mission))
+  if (app) S.set(s => ({ app: app.id, mission: start.mission, values: Array.isArray(start.values) ? { ...s.values, [start.mission]: start.values } : s.values }))
 }
 
 let raf = 0

@@ -14,18 +14,21 @@ export function GuardModal() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-50 bg-black/55 backdrop-blur-[2px] grid place-items-center">
           <motion.div initial={{ scale: .9, y: 20 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}
             className="glass glow-guard rounded-3xl w-[460px] p-6" style={{ background: 'rgba(30,10,18,.95)' }}>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="size-11 rounded-2xl grid place-items-center bg-rose-400/20 text-rose-300"><ShieldAlert size={22} /></div>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="size-12 rounded-2xl grid place-items-center bg-rose-400/20 text-rose-300"><ShieldAlert size={24} /></div>
               <div>
-                <div className="text-[16px] font-bold text-white">Approval needed</div>
-                <div className="text-[12px] text-rose-200/80">JEV's guard held an irreversible click{g!.category ? <> · <span className="uppercase tracking-wide font-bold text-rose-200">{g!.category}</span></> : null}</div>
+                <div className="font-display text-[19px] font-bold text-white">May JEV do this?</div>
+                <div className="text-[12.5px] text-rose-200/80">This click can’t be undone, so JEV stopped to ask you.</div>
               </div>
             </div>
-            <div className="rounded-xl bg-black/30 border border-rose-300/20 p-3 text-[13px] text-rose-50 leading-snug mb-2">{g!.text || 'An irreversible action is waiting.'}</div>
-            <div className="text-[12px] text-dim mb-4">Task: <span className="text-white">{v.meta?.task}</span></div>
+            <div className="rounded-xl bg-black/30 border border-rose-300/20 p-3.5 mb-2">
+              <div className="text-[15px] text-white leading-snug">{plainGuard(g!.text)}</div>
+              <div className="text-[12px] text-dim mt-1.5">For the request: <span className="text-white/85">{v.meta?.task}</span></div>
+            </div>
+            <details className="text-[11.5px] text-dim mb-4"><summary className="cursor-pointer hover:text-white">What JEV reported</summary><div className="mt-1 num text-[11px] text-white/60">{g!.text}{g!.category ? ` · category: ${g!.category}` : ''}</div></details>
             <div className="flex gap-2">
-              <Btn kind="ghost" className="flex-1 py-2.5" onClick={() => api('api/confirm', { approve: false })}>Deny</Btn>
-              <Btn kind="ok" className="flex-1 py-2.5" onClick={() => api('api/confirm', { approve: true })}>Approve &amp; run it</Btn>
+              <Btn kind="ghost" className="flex-1 py-2.5" onClick={() => api('api/confirm', { approve: false })}>No, don’t</Btn>
+              <Btn kind="ok" className="flex-1 py-2.5" onClick={() => api('api/confirm', { approve: true })}>Yes, go ahead</Btn>
             </div>
           </motion.div>
         </motion.div>
@@ -74,4 +77,12 @@ export function Toasts() {
       </AnimatePresence>
     </div>
   )
+}
+
+// "held for confirmation (irreversible: confirm it): click button "Delete"" -> "Click “Delete”"
+export function plainGuard(text?: string) {
+  if (!text) return 'Do an irreversible action.'
+  const m = text.match(/(click|press|submit|select|fill)\s+(?:button|link|menuitem|tab|checkbox|e\d+)?\s*"([^"]+)"/i)
+  if (m) return <>{m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()} <b className="text-rose-200">“{m[2]}”</b></>
+  return text.replace(/^.*?:\s*/, '')
 }

@@ -35,15 +35,15 @@ export default function Viewport() {
     <section className="glass rounded-2xl flex flex-col flex-1 min-h-0 relative overflow-hidden">
       <LensTag text="Presentation: the real browser JEV drives, streamed live over CDP" />
       {/* browser chrome */}
-      <div className="flex items-center gap-3 px-3.5 py-2 border-b border-white/5 shrink-0">
-        <div className="flex gap-1.5"><i className="size-2.5 rounded-full bg-rose-400/70" /><i className="size-2.5 rounded-full bg-amber-300/70" /><i className="size-2.5 rounded-full bg-emerald-400/70" /></div>
+      <div className="flex items-center gap-3 px-4 py-2.5 border-b border-white/5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0"><span className="step-badge" style={{ background: '#67e8f9' }}>2</span><span className="font-display text-[16px] font-semibold text-white whitespace-nowrap">Watch it work</span></div>
         <div className="flex-1 min-w-0 rounded-lg bg-black/30 border border-white/5 px-3 py-1 text-[12px] text-dim num truncate">
-          {url && !url.endsWith('/welcome.html') ? url.replace(/^https?:\/\//, '') : 'standing by'}
+          {url && !url.endsWith('/welcome.html') ? url.replace(/^https?:\/\//, '') : 'waiting for a chore…'}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-          {replay ? <span className="text-amber-300">● REPLAY</span>
-            : conn === 'live' ? <span className="text-emerald-300 flex items-center gap-1"><i className="size-1.5 rounded-full bg-emerald-400 pulse-dot" /> LIVE</span>
-              : <span className="text-dim">○ OFFLINE</span>}
+        <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
+          {replay ? <span title="You are watching a recording of a real run" className="rounded-full px-2 py-0.5 bg-amber-300/15 text-amber-200">● Recording</span>
+            : conn === 'live' ? <span title="A real browser on the demo machine" className="rounded-full px-2 py-0.5 bg-emerald-400/15 text-emerald-200 flex items-center gap-1"><i className="size-1.5 rounded-full bg-emerald-400 pulse-dot" /> Live</span>
+              : <span className="text-dim">○ Offline</span>}
         </div>
       </div>
       <div ref={box} className="relative flex-1 min-h-0 bg-[#05070e] grid-lines">
@@ -51,7 +51,7 @@ export default function Viewport() {
           <img src={`data:image/jpeg;base64,${frame.jpeg}`} className="absolute inset-0 w-full h-full object-contain select-none" draggable={false} alt="the browser JEV is driving" />
         ) : (
           <div className="absolute inset-0 grid place-items-center text-dim text-sm">
-            {conn === 'offline' ? 'Open a recorded flight from the logbook, or press ▶ Guided flight.' : 'Connecting to the browser…'}
+            {conn === 'offline' ? <div className="text-center"><div className="text-[34px] mb-2">🖥️</div><div className="text-white/80 text-[14px]">The browser JEV drives appears here.</div><div className="mt-1">Pick a chore on the left, or press <b className="text-amber-300">▶ Start the 2-minute tour</b>.</div></div> : 'Connecting to the browser…'}
           </div>
         )}
         <AnimatePresence>
@@ -68,12 +68,12 @@ export default function Viewport() {
         {flying && <div className="absolute inset-x-0 top-0 h-0.5 shimmer" style={{ background: `linear-gradient(90deg, transparent, ${tone}, transparent)`, backgroundSize: '200% 100%' }} />}
       </div>
       {/* narrator */}
-      <div className="shrink-0 border-t border-white/5 px-4 py-2.5 flex items-center gap-3 min-h-[46px]">
+      <div className="shrink-0 border-t border-white/5 px-4 py-3 flex items-center gap-3 min-h-[54px] bg-black/15">
         <AnimatePresence mode="wait">
           <motion.div key={v.narrator.text} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .22 }}
             className="flex items-center gap-3 min-w-0">
             <span className="grid place-items-center size-7 rounded-lg text-[15px] shrink-0" style={{ background: `color-mix(in oklab, ${tone} 18%, transparent)`, border: `1px solid color-mix(in oklab, ${tone} 40%, transparent)` }}>{v.narrator.icon}</span>
-            <span className="text-[13.5px] leading-snug" style={{ color: v.narrator.tone === 'idle' ? undefined : 'white' }}>{v.narrator.text}</span>
+            <span className="text-[14.5px] leading-snug font-medium" style={{ color: v.narrator.tone === 'idle' ? undefined : 'white' }}>{v.narrator.text}</span>
           </motion.div>
         </AnimatePresence>
       </div>

@@ -27,14 +27,20 @@ export function useFlight(): { v: FlightView; frame: ReturnType<typeof frameAt>;
   return { v, frame, replay: view === 'replay' }
 }
 
-export function Panel({ title, right, children, className = '', lens, bodyClass = '' }: { title?: ReactNode; right?: ReactNode; children: ReactNode; className?: string; lens?: string; bodyClass?: string }) {
+export function Panel({ title, right, children, className = '', lens, bodyClass = '', step, sub, accent = '#a5b4fc' }: { title?: ReactNode; right?: ReactNode; children: ReactNode; className?: string; lens?: string; bodyClass?: string; step?: number; sub?: ReactNode; accent?: string }) {
   return (
     <section className={`glass rounded-2xl flex flex-col min-h-0 relative ${className}`}>
       {lens && <LensTag text={lens} />}
       {title && (
-        <header className="flex items-center justify-between px-4 pt-3 pb-2 shrink-0">
-          <div className="label flex items-center gap-2">{title}</div>
-          <div className="flex items-center gap-2">{right}</div>
+        <header className="flex items-start justify-between gap-2 px-4 pt-3.5 pb-2.5 shrink-0">
+          <div className="flex items-start gap-2.5 min-w-0">
+            {step != null && <span className="step-badge mt-0.5 shrink-0" style={{ background: accent }}>{step}</span>}
+            <div className="min-w-0">
+              <div className="font-display text-[16px] font-semibold text-white leading-tight flex items-center gap-2">{title}</div>
+              {sub && <div className="text-[12px] text-dim leading-snug mt-0.5">{sub}</div>}
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">{right}</div>
         </header>
       )}
       <div className={`min-h-0 flex-1 ${bodyClass}`}>{children}</div>

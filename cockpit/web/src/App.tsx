@@ -23,6 +23,7 @@ function useNarrow(px = 1100) {
 
 export default function App() {
   const narrow = useNarrow()
+  const tech = useS(s => s.tech)
   useEffect(() => {
     connect()
     startClock()
@@ -54,7 +55,7 @@ export default function App() {
           <ReplayBar />
           <div className="h-[70vh] min-h-[420px] flex flex-col"><Receipt /></div>
           <div className="h-[80vh] min-h-[480px] flex flex-col"><Missions /></div>
-          <Strip />
+          {tech && <Strip />}
           <Instruments />
         </main>
       ) : (
@@ -63,7 +64,7 @@ export default function App() {
         <div className="flex flex-col gap-3 min-h-0">
           <Viewport />
           <ReplayBar />
-          <Strip />
+          {tech && <Strip />}
         </div>
         <Receipt />
         <div className="col-span-3"><Instruments /></div>

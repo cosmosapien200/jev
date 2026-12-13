@@ -3,11 +3,12 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --color-ink: #060912;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --color-ink: #070b16;
   --color-panel: #0c1120;
   --color-line: rgba(148, 163, 255, 0.10);
-  --color-dim: #7c86a8;
-  --color-text: #dfe5ff;
+  --color-dim: #8f9abd;
+  --color-text: #e8ecfb;
   --color-captain: #a78bfa;
   --color-copilot: #22d3ee;
   --color-auto: #fbbf24;
@@ -16,12 +17,13 @@
 }
 
 html, body, #root { height: 100%; }
-body { color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+body { color: var(--color-text); font-family: var(--font-sans); font-size: 14px; -webkit-font-smoothing: antialiased; overflow: hidden; font-feature-settings: "cv11", "ss01"; }
+.font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
 
 .glass {
-  background: linear-gradient(180deg, rgba(20, 27, 50, 0.72), rgba(11, 15, 30, 0.72));
-  border: 1px solid var(--color-line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, rgba(24, 32, 58, 0.78), rgba(14, 19, 37, 0.78));
+  border: 1px solid rgba(160, 175, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 50px -12px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(14px);
 }
 .bg-deck {
@@ -35,7 +37,9 @@ body { color: var(--color-text); font-family: var(--font-sans); -webkit-font-smo
   background-image: linear-gradient(rgba(148,163,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,255,.04) 1px, transparent 1px);
   background-size: 32px 32px;
 }
-.label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-dim); font-weight: 600; }
+.label { font-size: 12px; letter-spacing: .01em; color: var(--color-dim); font-weight: 600; }
+.step-badge { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #0b0e1c; font-family: var(--font-display); }
+.soft-card { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .scroll-thin { scrollbar-width: thin; scrollbar-color: rgba(148,163,255,.18) transparent; }
 .receipt-edge { mask-image: linear-gradient(180deg, #000 calc(100% - 10px), transparent); }

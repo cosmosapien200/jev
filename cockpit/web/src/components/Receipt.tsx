@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Eye, GitBranch, Save, ShieldAlert, CheckCircle2, XCircle } from 'lucide-react'
 import type { Step, FlightView } from '../derive'
 import { downloadFlightJson, flightLink, useS } from '../store'
-import { Chip, Panel, ROLE, fmtMs, fmtNum, useFlight } from '../ui'
+import { Panel, ROLE, fmtMs, fmtNum, useFlight } from '../ui'
+import Story from './Story'
 
 function StateIcon({ s, color }: { s: Step['state']; color: string }) {
   if (s === 'ok') return <span className="text-emerald-400">✓</span>
@@ -94,14 +95,20 @@ export default function Receipt() {
   const meta = v.meta
   const task = v.mcp.find(m => m.tool === 'jev_task')
   const lastCaptain = v.captain.length - 1
+  const tech = useS(s => s.tech)
 
   return (
-    <Panel title={<>🧾 Action receipt</>} lens="Technical execution: every MCP call, model prompt and executed step is shown as evidence"
-      right={meta && <span className="flex items-center gap-1.5"><ReceiptTools /><span className={`text-[10.5px] font-bold rounded-full px-2 py-0.5 ${v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'bg-emerald-400/15 text-emerald-300' : v.metrics?.status === 'unverified' ? 'bg-amber-400/15 text-amber-300' : 'bg-rose-400/15 text-rose-300') : 'bg-white/5 text-dim'}`}>
-        {v.phase === 'landed' ? (v.metrics?.status === 'done' ? 'LANDED ✓' : v.metrics?.status === 'unverified' ? 'RAN · NOT VERIFIED' : v.metrics?.status === 'denied' ? 'DENIED BY YOU' : 'NOT DONE') : v.phase === 'guard' ? 'HELD' : 'IN FLIGHT'}</span></span>}
+    <Panel step={3} title="What happened" accent="#6ee7b7"
+      sub={tech ? 'Every tool call, model prompt and step, as evidence.' : 'In plain words. Switch to Technical for the raw evidence.'}
+      lens="Technical execution: every MCP call, model prompt and executed step is shown as evidence"
+      right={<div className="flex rounded-lg bg-black/30 p-0.5 text-[11.5px] font-semibold">
+        {([false, true] as const).map(t => <button key={String(t)} onClick={() => { localStorage.setItem('jev-tech', t ? '1' : '0'); set({ tech: t }) }}
+          className={`px-2 py-0.5 rounded-md transition ${tech === t ? 'bg-white/12 text-white' : 'text-dim hover:text-white'}`}>{t ? 'Technical' : 'Story'}</button>)}
+      </div>}
       bodyClass="overflow-y-auto scroll-thin px-3 pb-3">
-      {!meta ? <Legend /> : (
+      {!meta ? <Legend /> : !tech ? <Story v={v} /> : (
         <div className="space-y-2.5">
+          <div className="flex justify-end gap-1.5 -mt-1"><ReceiptTools /></div>
           {/* the request */}
           <div className="rounded-xl bg-white/[0.03] border border-white/5 px-3 py-2">
             <div className="label mb-1">{meta.mode === 'direct' ? 'Chore sent to JEV' : 'Task given to the captain'}</div>
@@ -228,18 +235,23 @@ function shortArgs(a: string) {
 }
 
 function Legend() {
-  const rows: [keyof typeof ROLE, string][] = [
-    ['captain', 'The frontier model. Understands you, then hands the chore to JEV in ONE MCP call.'],
-    ['copilot', 'Qwen3.5-4B on a local GPU. Plans a batch of clicks from a compact page snapshot.'],
-    ['autopilot', 'The skill cache. A chore done before is replayed with new values and no model at all.'],
-    ['guard', 'Send, delete, pay… wait for a human to approve.'],
-    ['ok', 'Success is checked on the page itself, not judged by a model.'],
+  const rows: [string, string, string, string][] = [
+    ['🧑‍✈️', 'var(--color-captain)', 'A big AI model', 'understands you, then hands the whole chore to JEV in one go.'],
+    ['🧠', 'var(--color-copilot)', 'A small AI model', 'on this machine works out the clicks the first time. Free.'],
+    ['⚡', 'var(--color-auto)', 'Memory', 'replays a chore JEV has done before, with new values, no AI at all.'],
+    ['🛡', 'var(--color-guard)', 'Safety', 'send, delete and pay wait for a human to approve.'],
+    ['✅', 'var(--color-ok)', 'Proof', 'the result is checked on the page, not guessed.'],
   ]
   return (
-    <div className="space-y-3 pt-1">
-      <p className="text-[13px] text-white/90 leading-relaxed">Every flight prints a receipt here: the MCP call, who flew each step, what the model was asked and answered, and how the result was verified.</p>
-      <div className="space-y-2">
-        {rows.map(([r, t]) => <div key={r} className="flex items-start gap-2.5"><Chip role={r} /><span className="text-[12px] text-dim leading-snug">{t}</span></div>)}
+    <div className="space-y-4 pt-1">
+      <div className="soft-card px-3.5 py-3 text-[13.5px] text-white/85 leading-relaxed">Nothing has run yet. Run a chore and this panel tells you, step by step, <b className="text-white">who did what</b> and <b className="text-white">how we know it worked</b>.</div>
+      <div className="space-y-2.5">
+        {rows.map(([i, c, t, d]) => (
+          <div key={t} className="flex items-start gap-3">
+            <span className="size-8 shrink-0 grid place-items-center rounded-full text-[15px]" style={{ background: `color-mix(in oklab, ${c} 18%, #0e1325)`, border: `1px solid color-mix(in oklab, ${c} 50%, transparent)` }}>{i}</span>
+            <span className="text-[13px] leading-snug pt-1"><b style={{ color: c }}>{t}</b> <span className="text-white/70">{d}</span></span>
+          </div>
+        ))}
       </div>
     </div>
   )

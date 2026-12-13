@@ -103,3 +103,16 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   (3) whether to show the 44/77 tile to judges or only the clean subsets.
 - Nothing in `jev/` was modified. Everything is on branch `demo` of the jev-demo clone.
 - **05:12 · Published (owner approved):** https://cosmosapien200.github.io/jev-flight-deck/ (public repo cosmosapien200/jev-flight-deck, gh-pages; 44 recordings, replay only). Secret scan passed; the commit uses the GitHub no-reply address. Checked the live site: a deep link plays to the end. Note: two settings recordings show the test page's default display name "lokesh" (from jev/sites/settings.html).
+
+## UI/UX redesign (owner's request: "human friendly, understandable at first sight")
+- **Welcome screen:** one headline ("Teach an AI a browser chore once…"), a 4-step animated how-it-works strip
+  (first time ↔ next time), three measured proof numbers read from bench.json, one primary button (2-minute tour).
+- **The screen reads left to right as ① Pick a chore → ② Watch it work → ③ What happened** (numbered headers).
+- **"What happened" tells the run as a short story** in plain words (who did what, how we know it worked, what was
+  learned). The old receipt is one click away under **Technical**, unchanged; the flight strip only shows there.
+- Plain words everywhere a judge looks first: "JEV on its own / Big AI + JEV / Big AI alone", "Memory", "Past runs",
+  "For judges", narrator lines, tour texts, approval card ("May JEV do this? Click “Delete”"; "No, don't" / "Yes, go ahead").
+- Results bar: plain labels plus comparison bars (first time vs now; without JEV vs with JEV).
+- Request card is pinned at the bottom of panel ① so Run is always visible; opening a recording fills in its own request.
+- Display font Space Grotesk for headings; larger base type; no all-caps labels.
+- Checked live: the 6-step tour (approve), a guarded delete (deny), the recordings site, the Technical view, phone size.

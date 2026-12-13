@@ -207,7 +207,7 @@ function About() {
 
 export function Drawer() {
   const { panel, set } = useS()
-  const titles: Record<string, string> = { hangar: '🛩 Hangar · skill cache', logbook: '📒 Logbook · recorded flights', score: "⚖ Judge's scorecard", about: 'ℹ What am I looking at?' }
+  const titles: Record<string, string> = { hangar: '⚡ Memory · chores JEV has learned', logbook: '📒 Past runs · every run is recorded', score: '⚖ For judges · how JEV meets each criterion', about: 'ℹ What am I looking at?' }
   return (
     <AnimatePresence>
       {panel && (

@@ -19,6 +19,7 @@ from .bus import BUS
 from .mcp_proc import McpProc
 from .report_parse import parse_act_report, parse_task_report
 from .skills_view import SkillsView
+from .keys import POOL, keys_for
 
 PROVIDERS = {
     "groq": {"base": "https://api.groq.com/openai/v1", "env": "GROQ_API_KEY", "model": "openai/gpt-oss-120b",
@@ -37,25 +38,6 @@ PROVIDERS = {
               "extra": {"chat_template_kwargs": {"enable_thinking": False}}},
 }
 
-# provider -> (epoch seconds when its daily quota is expected back, short reason). Filled when a provider answers
-# "daily quota used up", read by /api/health so the UI can steer judges to a captain that still works.
-QUOTA_OUT: dict[str, tuple[float, str]] = {}
-_QUOTA_FILE = Path(__file__).resolve().parent.parent / "state" / "quota.json"
-try:  # survive cockpit restarts
-    QUOTA_OUT.update({k: tuple(v) for k, v in json.loads(_QUOTA_FILE.read_text()).items() if v[0] > time.time()})
-except (OSError, ValueError):
-    pass
-
-
-def mark_quota_out(key: str, seconds: float) -> None:
-    QUOTA_OUT[key] = (time.time() + seconds, "daily quota")
-    try:
-        _QUOTA_FILE.parent.mkdir(parents=True, exist_ok=True)
-        _QUOTA_FILE.write_text(json.dumps(QUOTA_OUT))
-    except OSError:
-        pass
-
-
 def _retry_seconds(text: str) -> float:
     """'try again in 4m26.9s' (Groq) or '"retryDelay": "44190s"' (Google) -> seconds; 1 h when unknown."""
     m = re.search(r"try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?", text)
@@ -66,15 +48,24 @@ def _retry_seconds(text: str) -> float:
     return float(m.group(1)) if m else 3600.0
 
 
+def _is_daily(text: str) -> bool:
+    low = text.lower()
+    return "per day" in low or "perday" in low or "tokens per day" in low or "requests per day" in low
+
+
 def provider_status(key: str) -> dict:
+    """Ready when at least one of the provider's keys is usable now (several keys rotate: see keys.py)."""
     p = PROVIDERS[key]
-    has_key = (not p["env"]) or bool(os.environ.get(p["env"]))
-    out = QUOTA_OUT.get(key)
-    if out and out[0] <= time.time():
-        QUOTA_OUT.pop(key, None)
-        out = None
-    return {"label": p["label"], "model": p["model"], "ready": has_key and not out,
-            "note": ("no key" if not has_key else f"daily quota used up, back in ~{max(1, round((out[0] - time.time()) / 60))} min" if out else "")}
+    if not p["env"]:
+        return {"label": p["label"], "model": p["model"], "ready": True, "note": "", "keys": 0, "keys_ready": 0}
+    st = POOL.status(p["env"], p["model"])
+    back = max(1, round(st["back_in_s"] / 60))
+    note = ("no key" if not st["total"] else
+            f"daily quota used up on all {st['total']} keys, back in ~{back} min" if st["out_today"] == st["total"] else
+            f"all {st['total']} keys busy, back in ~{st['back_in_s']} s" if not st["ready"] else
+            f"{st['ready']}/{st['total']} keys ready" if st["total"] > 1 else "")
+    return {"label": p["label"], "model": p["model"], "ready": st["out_today"] < st["total"], "note": note,
+            "keys": st["total"], "keys_ready": st["ready"]}
 
 
 def guard_category(head: str) -> str:
@@ -84,21 +75,19 @@ def guard_category(head: str) -> str:
 
 
 async def probe_quotas(keys=("groq", "groq20")) -> None:
-    """One 1-token request per provider, so a spent daily quota is known before a judge's first flight.
-    Gemini Flash is not probed: its free tier allows only 20 requests a day."""
+    """One 1-token request per key and model, so a spent daily quota (or a bad key) is known before a judge's
+    first flight. Gemini Flash is not probed: its free tier allows only 20 requests a day."""
     async with httpx.AsyncClient(timeout=15) as c:
         for k in keys:
             p = PROVIDERS[k]
-            key = os.environ.get(p["env"] or "")
-            if not key:
-                continue
-            try:
-                r = await c.post(p["base"] + "/chat/completions", headers={"Authorization": f"Bearer {key}"},
-                                 json={"model": p["model"], "messages": [{"role": "user", "content": "ok"}], "max_tokens": 1})
-            except httpx.HTTPError:
-                continue
-            if r.status_code == 429 and "per day" in r.text.lower():
-                mark_quota_out(k, _retry_seconds(r.text))
+            for key in keys_for(p["env"]):
+                try:
+                    r = await c.post(p["base"] + "/chat/completions", headers={"Authorization": f"Bearer {key}"},
+                                     json={"model": p["model"], "messages": [{"role": "user", "content": "ok"}], "max_tokens": 1})
+                except httpx.HTTPError:
+                    continue
+                if r.status_code in (401, 403) or (r.status_code == 429 and _is_daily(r.text)):
+                    POOL.refused(key, p["model"], r.status_code, _retry_seconds(r.text), daily=r.status_code == 429)
 
 
 CAPTAIN_SYSTEM = """You are a browser agent. You control a real web browser through the tools you are given.
@@ -128,29 +117,44 @@ class Captain:
     def __init__(self, provider: str):
         p = PROVIDERS[provider]
         self.provider = provider
-        key = os.environ.get(p["env"]) if p["env"] else "none"
-        if not key:
+        if p["env"] and not keys_for(p["env"]):
             raise RuntimeError(f"no {p['env']} set for the cockpit server")
         self.p, self.model = p, p["model"]
-        self.http = httpx.AsyncClient(timeout=180, headers={"Authorization": f"Bearer {key}"})
+        self.http = httpx.AsyncClient(timeout=180)
         self.calls = self.prompt_tokens = self.completion_tokens = 0
         self.wait_ms = 0.0
+        self.key_switches = 0
+
+    def _key(self) -> str | None:
+        return POOL.pick(self.p["env"], self.model) if self.p["env"] else "none"
 
     async def __call__(self, messages, tools) -> tuple[dict, dict]:
         body = {"model": self.model, "messages": messages, "tools": tools, **self.p.get("extra", {})}
-        for attempt in range(6):
+        waits = 0
+        for attempt in range(40):
+            key = self._key()
+            if key is None:  # every key is resting
+                st = POOL.status(self.p["env"], self.model)
+                if st["out_today"] >= st["total"]:
+                    raise RuntimeError(f"{self.p['label']} has used up its free daily quota on all {st['total']} keys. "
+                                       "Pick another captain in the top bar, or fly JEV direct (no frontier model needed).")
+                wait = min(30, max(1, st["back_in_s"]))
+                if waits >= 6:
+                    break
+                waits += 1
+                BUS.emit("captain_wait", why=f"all {st['total']} keys at their per-minute limit", seconds=wait)
+                self.wait_ms += wait * 1000
+                await asyncio.sleep(wait)
+                continue
             t0 = time.perf_counter()
             try:
-                r = await self.http.post(self.p["base"] + "/chat/completions", json=body)
+                r = await self.http.post(self.p["base"] + "/chat/completions", json=body,
+                                         headers={"Authorization": f"Bearer {key}"})
             except httpx.HTTPError as ex:
                 BUS.emit("captain_wait", why=f"network {type(ex).__name__}", seconds=3)
                 await asyncio.sleep(3)
                 continue
-            if r.status_code in (429, 500, 503):
-                wait = min(30, 3 * 2 ** attempt)
-                ra = r.headers.get("retry-after")
-                if ra and ra.replace(".", "").isdigit():
-                    wait = min(30, float(ra) + 0.5)
+            if r.status_code in (401, 403, 429):
                 try:
                     j = r.json()
                     j = j[0] if isinstance(j, list) and j else j
@@ -158,12 +162,20 @@ class Captain:
                 except (ValueError, AttributeError):
                     detail = r.text[:240]
                 self.last_error = f"{r.status_code}: {detail}"
-                low = (detail + r.text[:2000]).lower()
-                if r.status_code == 429 and ("per day" in low or "perday" in low or "tokens per day" in low):
-                    mark_quota_out(self.provider, _retry_seconds(r.text))
-                    raise RuntimeError(f"{self.p['label']} has used up its free daily quota. "
-                                       "Pick another captain in the top bar, or fly JEV direct (no frontier model needed).")
-                BUS.emit("captain_wait", why=f"provider answered {r.status_code}", detail=detail, seconds=wait)
+                daily = r.status_code == 429 and _is_daily(detail + r.text[:2000])
+                ra = r.headers.get("retry-after")
+                secs = float(ra) if ra and ra.replace(".", "").isdigit() else _retry_seconds(detail + r.text[:2000])
+                if self.p["env"]:
+                    POOL.refused(key, self.model, r.status_code, secs if r.status_code == 429 else 0, daily)
+                    self.key_switches += 1
+                    BUS.emit("captain_wait", why=("key out for today" if daily else "key at its limit" if r.status_code == 429
+                                                  else "key rejected") + ", switching to the next key", detail=detail, seconds=0)
+                    continue
+                if r.status_code != 429:
+                    raise RuntimeError(f"{r.status_code}: {detail}")
+            if r.status_code in (429, 500, 503):
+                wait = min(30, 3 * 2 ** min(attempt, 3))
+                BUS.emit("captain_wait", why=f"provider answered {r.status_code}", seconds=wait)
                 self.wait_ms += wait * 1000
                 await asyncio.sleep(wait)
                 continue

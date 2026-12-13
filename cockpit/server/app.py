@@ -59,8 +59,8 @@ async def lifespan(app):
         BUS.emit("system", text=f"cockpit ready; engine at {JEV_ROOT}")
     asyncio.create_task(first_page())
 
-    # one 1-token probe per Groq model at startup catches a fully spent daily quota; a quota that runs out
-    # mid-demo is caught by the first refused request (pilot.QUOTA_OUT), which steers the UI to another captain
+    # one 1-token probe per Groq key and model at startup catches spent daily quotas and bad keys; a quota that runs out
+    # mid-demo makes the pool (keys.py) move on to the next key; only when all keys are out is the captain unavailable
     asyncio.create_task(probe_quotas())
     try:
         yield

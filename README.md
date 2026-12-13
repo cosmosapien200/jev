@@ -1,8 +1,41 @@
-# JEV: Lightweight Browser Execution Engine (prototype)
+# WebErrand: a local second brain for web chores
 
-JEV is an execution layer that lets a big model (such as Claude) drive a browser with **one coarse tool call per
-task** instead of one tool call per click. Routine work runs locally: deterministic resolution first, a small local
-model only when needed, and cached skills that replay with no inference at all.
+**Your agent plans, WebErrand clicks.** A frontier model (Claude, GPT, Gemini…) hands a browser chore to WebErrand
+in **one MCP tool call** instead of one call per click. WebErrand finishes it with the cheapest path that works: a
+saved skill replayed with no AI at all, the big model's own semantic steps resolved deterministically, or a small
+**Qwen3.5-4B running on a consumer GPU**. Every result is checked against the real page, not the model's word.
+
+Built in 48 hours for **Agent Stack 48** (lablab.ai):
+[submission page](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/cosmosapiens/weberrandmcp-local-second-brain-for-web-chores)
+
+> **Name note.** WebErrand (submitted as *WebErrandMCP*) was code-named **JEV** while we built it, so the Python
+> package is `jev/`, the MCP tools are `jev_task`, `jev_act` and so on, and some pages still say JEV.
+
+## Try it in 2 minutes
+
+| | |
+|---|---|
+| **Demo website** | **https://cosmosapien200.github.io/jev-flight-deck/** — press **"Take the 2-minute tour"**: six real recorded runs, step by step |
+| **Live, on our GPU** | When our PC is online, the demo website shows a green **"On air now · try it live"** button. It opens the real system: run the example chores or **type your own**, in three modes (WebErrand alone · Cloud AI + WebErrand · Cloud AI alone, for comparison) |
+| **Demo cockpit code** | the [`demo` branch](https://github.com/cosmosapien200/jev/tree/demo/cockpit): FastAPI + React, drives this engine as an ordinary MCP client |
+
+## Results
+
+All numbers come from code (`bench/`), with ground-truth checks and full per-step traces. Details in
+[RESULTS.md](RESULTS.md).
+
+| Measure | Result |
+|---|---|
+| Test chores done by the local 4B model (batch planning) | **33/33** (one-action-per-call loop: 30/33) |
+| Prompt tokens per chore, vs. the usual one-action-per-call loop | **1,490 vs 3,987 (−63%)** |
+| Repeating a learned chore with new values (skill cache) | **33/33, 0.84 s median, 0.4 model calls per chore** |
+| Big model sends semantic steps, WebErrand resolves them | **36/36, 0.80 s median** |
+| What the calling big model spends on the 11 test chores (tool calls · tokens read) | **50 → 10 calls · 16,434 → 2,682 tokens** (with `jev_act`; 1,263 with `jev_task`) |
+| MiniWoB++ (public benchmark), actionable tasks, 4B model | **55.9%** |
+
+Hardware: one RTX 3060 (12 GB), llama.cpp, headless Chromium.
+
+## How it works
 
 ```
  big model ──(1 call)──► jev_act  [semantic batch: button "Send" near "Bob"] ──► resolver ──► Playwright
@@ -12,9 +45,16 @@ model only when needed, and cached skills that replay with no inference at all.
                                                                   └── audit + deterministic verify
 ```
 
-Results are in [RESULTS.md](RESULTS.md) (generated from `results/`). A step-by-step walkthrough of the engine is in
-[ARCHITECTURE.md](ARCHITECTURE.md). Per-step logs of every Qwen3.5-4B run (prompt in, JSON out, what executed) are in
-[results/traces/qwen3.5-4b/INDEX.md](results/traces/qwen3.5-4b/INDEX.md). Recommended executor model: **Qwen3.5-4B**.
+1. **Memory first:** a chore done before is replayed from the skill cache with the new values. No AI call.
+2. **Big model's own steps:** semantic targets (`button "Send" near "Bob"`) are resolved deterministically.
+3. **Local model last:** Qwen3.5-4B reads a compact page snapshot and plans a batch of actions. Grammar-constrained
+   decoding makes invented element ids impossible.
+4. **Checked, and safe:** success is checked on the page; a plan audit holds back submit clicks until every
+   requested value is entered; send / delete / pay can wait for human approval.
+
+A step-by-step walkthrough is in [ARCHITECTURE.md](ARCHITECTURE.md) (and as a PDF:
+[docs/JEV_step_by_step.pdf](docs/JEV_step_by_step.pdf)). Per-step logs of every Qwen3.5-4B run (prompt in, JSON out,
+what executed) are in [results/traces/qwen3.5-4b/INDEX.md](results/traces/qwen3.5-4b/INDEX.md).
 
 ## What changed from the original proposal, and why
 
@@ -28,8 +68,8 @@ Results are in [RESULTS.md](RESULTS.md) (generated from `results/`). A step-by-s
 | — | **Plan audit**: every quoted value in the task must be used before a commit button (save/submit/send/add to cart…) is clicked; if not, the commit is held back and the model re-plans | Catches "forgot the quantity field" before the irreversible click, not after |
 | Conditional re-observation | Event-driven **settle** (MutationObserver quiet window), navigation tracking, **loading-indicator wait**, "page unchanged? wait before re-planning" | No fixed sleeps; no inference wasted on a page that is still loading |
 | Low-level action vocabulary | High-level **`select` macro** works on native *and* custom ARIA dropdowns; obvious model slips are normalized (`click checkbox "checked"` → idempotent `check`) | Moves work from the model into deterministic code |
-| Authorization for sensitive operations | **Irreversible-action guard** (send/delete/pay/…): blocked until `jev_confirm` | Safe default for an agent tool |
-| — | **MCP server** (`jev_open / jev_observe / jev_act / jev_task / jev_confirm`) | Any MCP agent can use JEV directly |
+| Authorization for sensitive operations | **Irreversible-action guard**: send / delete / pay steps are held and reported as `needs_confirmation` until the caller approves with `jev_confirm`; every step is audited | Safe default for an agent tool |
+| — | **MCP server**: `jev_open / jev_observe / jev_find / jev_read / jev_act / jev_task / jev_confirm / jev_wait / jev_screenshot / jev_tabs`; every result is a report with STATUS, per-step outcome, evidence and the page state for the next step | Any MCP agent can use JEV directly, in few calls |
 
 ## Layout
 
@@ -43,13 +83,15 @@ jev/engine.py       run_task (delegated goal) and run_actions (semantic batch + 
 jev/skills.py       parameterized skill cache
 jev/llm.py          llama.cpp (OpenAI API + json_schema) and Ollama clients
 jev/serve_model.py  llama.cpp launcher with tuned presets for each candidate model
-jev/mcp_server.py   MCP server
+jev/mcp_server.py   MCP server: 10 tools, with model-facing instructions
+jev/session.py      browser session for the MCP server: tabs, dialogs, popups, CDP attach, local-model health
+jev/report.py       what tools send back: STATUS / STEPS / CHECK / FALLBACK / NEXT / EVIDENCE / PAGE
 sites/              controlled test website (8 apps); bench/tasks.py: 10 scenarios with ground-truth checks
 bench/run.py        benchmark harness; bench/sweep.sh: all models; bench/report.py: tables
 tests/              unit, browser and MCP end-to-end tests
 ```
 
-## Run it
+## Run it yourself
 
 Full installation guide (llama.cpp, model download, troubleshooting): [INSTALL.md](INSTALL.md).
 Short version: `./scripts/setup.sh`
@@ -81,7 +123,7 @@ Look at the test site yourself: `cd sites && python3 -m http.server 8765`, then 
 uv run python -m jev.serve_model qwen3.5-4b           # executor model on :8190 (keep running)
 claude mcp add jev -- uv run --directory /path/to/jev python -m jev.mcp_server
 ```
-Env vars: `JEV_HEADLESS=0` shows the browser, `JEV_GUARD=allow` disables the confirmation guard, and
+Env vars: `JEV_HEADLESS=0` shows the browser, `JEV_GUARD=allow` disables the guardrails, and
 `JEV_LLM=llamacpp:<url>` or `ollama:<model>` picks the backend.
 
 ## Known limitations

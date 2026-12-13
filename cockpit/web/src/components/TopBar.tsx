@@ -1,4 +1,5 @@
-import { BookOpen, Scale, Warehouse, PlayCircle, Info, Wind } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { BookOpen, Scale, Warehouse, PlayCircle, Info, Wind, Radio } from 'lucide-react'
 import { api, useS, type Mode } from '../store'
 import { startTour } from './Tour'
 
@@ -8,8 +9,31 @@ const MODES: { id: Mode; label: string; sub: string; color: string }[] = [
   { id: 'baseline', label: 'Cloud AI alone', sub: 'For comparison: the same cloud AI with an ordinary browser tool, one call per click.', color: '#94a3b8' },
 ]
 
+// On the public replay site: live.json (written by scripts/go_live.sh) names the tunnel to the team's PC.
+// When that PC answers, offer the live demo.
+function useOnAir(offline: boolean) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    if (!offline) return
+    let stop = false
+    const check = async () => {
+      try {
+        const j = await fetch('live.json', { cache: 'no-store' }).then(r => r.json())
+        if (!j?.url) { setUrl(null); return }
+        const ok = await fetch(j.url.replace(/\/$/, '') + '/api/health', { signal: AbortSignal.timeout(5000) }).then(r => r.ok)
+        if (!stop) setUrl(ok ? j.url : null)
+      } catch { if (!stop) setUrl(null) }
+    }
+    check()
+    const t = setInterval(check, 30000)
+    return () => { stop = true; clearInterval(t) }
+  }, [offline])
+  return url
+}
+
 export default function TopBar() {
   const { mode, set, health, provider, skills, flights, lens, panel, conn, busy, turbulence, tour } = useS()
+  const onAir = useOnAir(conn === 'offline')
   const providers = health?.providers || {}
   const capReady = providers[provider]?.ready
   const nSkills = skills.length
@@ -45,6 +69,9 @@ export default function TopBar() {
       <div className="flex items-center gap-3 ml-2 text-[11px]">
         <Light ok={conn === 'live'} label={conn === 'live' ? 'Live' : conn === 'offline' ? 'Recordings' : 'Connecting'} />
         {conn === 'live' && <Light ok={!!health?.copilot} label={health?.copilot ? 'Local AI ready' : 'Local AI offline'} />}
+        {onAir && <a href={onAir} className="flex items-center gap-1.5 rounded-full bg-emerald-600 text-white font-semibold px-3 py-1 shadow-sm hover:bg-emerald-700 transition"
+          title="The team's PC is online: run chores for real on the local AI">
+          <Radio size={13} className="animate-pulse" /> On air now · try it live</a>}
       </div>
 
       <div className="flex-1" />

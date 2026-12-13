@@ -208,6 +208,7 @@ class Cockpit:
         self.demo_tasks: dict[str, dict] = {}
         self.mcp: dict[str, McpProc] = {}
         self.guard = None
+        self.public = False  # set per run: started through the tunnel by a visitor
         self.lock = asyncio.Lock()
         self.pending_confirm: asyncio.Future | None = None
         self.local_calls = 0          # counted by the LLM tap
@@ -244,7 +245,25 @@ class Cockpit:
         if p:
             await p.stop()
 
+    def _public_refusal(self, tool: str, args: dict) -> str | None:
+        """On a run started by a public visitor, the captain may only use the cockpit's own test sites:
+        no other URL, no running code in the page, no file access."""
+        if any(w in tool for w in ("evaluate", "run_code", "file_upload", "install", "pdf", "tabs")):
+            return f"STATUS: failed (cockpit: {tool} is switched off on the public demo)"
+        urls = re.findall(r"[a-z][a-z0-9+.-]*://[^\s\"']+|\b(?:www\.|localhost|\d+\.\d+\.\d+\.\d+)[^\s\"']*",
+                          json.dumps(args), re.I)
+        bad = [u for u in urls if not u.startswith(self.site_base + "/")]
+        if bad:
+            return f"STATUS: failed (cockpit: the public demo only opens its own test sites, not {bad[0][:80]})"
+        return None
+
     async def mcp_call(self, kind: str, tool: str, args: dict, by: str) -> str:
+        if self.public and by == "captain":
+            refusal = self._public_refusal(tool, args)
+            if refusal:
+                BUS.emit("mcp_call", server=kind, tool=tool, args=args, by=by)
+                BUS.emit("mcp_result", server=kind, tool=tool, text=refusal, ms=0, chars=len(refusal), by=by)
+                return refusal
         srv = await self.server(kind, self.guard if kind == "jev" else False)
         BUS.emit("mcp_call", server=kind, tool=tool, args=args, by=by)
         t0 = time.perf_counter()
@@ -304,6 +323,7 @@ class Cockpit:
         self._mcp_stats = {"calls": 0, "chars": 0}  # set-up is not part of the flight's cost
 
     async def _run(self, req: dict):
+        self.public = bool(req.get("_public"))
         mode = req.get("mode", "direct")
         if (req.get("mission") or "").startswith("demo:"):
             self.all_missions()
@@ -422,7 +442,8 @@ class Cockpit:
         BUS.emit("captain_task", text=user, tools=[t.name for t in tools], server=kind)
         last_rep: dict = {"status": "fail", "route": "none"}
         final = ""
-        for turn in range(16 if kind == "jev" else 30):
+        # public visitors get a shorter leash, so a typo (a contact that does not exist) cannot drain the free keys
+        for turn in range((8 if kind == "jev" else 16) if self.public else (16 if kind == "jev" else 30)):
             msg, usage = await cap(messages, oa_tools)
             msg = {k: v for k, v in msg.items() if v is not None and k not in ("reasoning", "reasoning_content")}
             messages.append(msg)

@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import sys
 import time
 from contextlib import asynccontextmanager
@@ -56,7 +57,7 @@ async def lifespan(app):
             await BROWSER.goto(f"{SITE_BASE}/welcome.html")
         except Exception:  # noqa: BLE001
             pass
-        BUS.emit("system", text=f"cockpit ready; engine at {JEV_ROOT}")
+        BUS.emit("system", text="cockpit ready")
     asyncio.create_task(first_page())
 
     # one 1-token probe per Groq key and model at startup catches spent daily quotas and bad keys; a quota that runs out
@@ -72,29 +73,59 @@ async def lifespan(app):
 app = FastAPI(lifespan=lifespan, title="JEV Flight Deck")
 
 
+# ---------------------------------------------------------------------------- public visitors
+# The cockpit is put on the internet through a tunnel (scripts/go_live.sh). A request that came through it carries
+# a forwarding header or a non-local Host; such a visitor may watch everything and fly the preset chores, but not
+# type free prompts, reach the local model's API, or point the browser anywhere but the cockpit's test sites.
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
+RATE: dict[str, list[float]] = {}
+RUNS_PER_10_MIN = int(os.environ.get("COCKPIT_PUBLIC_RUNS", "8"))
+
+
+def is_public(headers, host: str | None) -> bool:
+    if any(h in headers for h in ("cf-connecting-ip", "x-forwarded-for", "x-real-ip")):
+        return True
+    return (host or "").split(":")[0].lower() not in LOCAL_HOSTS
+
+
+def visitor(req: Request) -> str:
+    return req.headers.get("cf-connecting-ip") or req.headers.get("x-forwarded-for", "").split(",")[0].strip() or "?"
+
+
+@app.middleware("http")
+async def public_gate(req: Request, call_next):
+    if is_public(req.headers, req.headers.get("host")):
+        if req.url.path.startswith("/llm/") or (req.url.path == "/api/turbulence" and req.method != "GET"):
+            return JSONResponse({"detail": "not available on the public demo"}, 403)
+    resp = await call_next(req)
+    if req.url.path == "/api/health":  # the public replay site asks "is the live demo on air?"
+        resp.headers["Access-Control-Allow-Origin"] = "*"
+    return resp
+
+
 # ---------------------------------------------------------------------------- state
-async def health() -> dict:
+async def health(public: bool = False) -> dict:
     ok = False
     try:
         async with httpx.AsyncClient(timeout=1.0) as c:
             ok = (await c.get(LLAMA + "/health")).status_code == 200
     except httpx.HTTPError:
         pass
-    return {"copilot": ok, "copilot_url": LLAMA,
+    return {"copilot": ok, "copilot_url": "" if public else LLAMA,
             "providers": {k: provider_status(k) for k in PROVIDERS},
-            "engine": str(JEV_ROOT), "turbulence": TURB["kind"]}
+            "engine": "" if public else str(JEV_ROOT), "turbulence": TURB["kind"]}
 
 
-async def hello() -> dict:
-    return {"type": "hello", "missions": CP.all_missions(), "skills": CP.skills.view(), "ghosts": CP.ghosts(),
-            "health": await health(), "current": CP.current, "busy": CP.lock.locked(),
+async def hello(public: bool = False) -> dict:
+    return {"type": "hello", "public": public, "missions": CP.all_missions(), "skills": CP.skills.view(), "ghosts": CP.ghosts(),
+            "health": await health(public), "current": CP.current, "busy": CP.lock.locked(),
             "pending_guard": bool(CP.pending_confirm), "ts": round(time.time() * 1000),
             "url": (BROWSER.page.url if BROWSER.page else "")}
 
 
 @app.get("/api/state")
-async def api_state():
-    return JSONResponse(await hello())
+async def api_state(req: Request):
+    return JSONResponse(await hello(is_public(req.headers, req.headers.get("host"))))
 
 
 @app.websocket("/ws")
@@ -102,7 +133,7 @@ async def ws(sock: WebSocket):
     await sock.accept()
     q = BUS.subscribe()
     try:
-        await sock.send_text(json.dumps(await hello()))
+        await sock.send_text(json.dumps(await hello(is_public(sock.headers, sock.headers.get("host")))))
         if BUS.last_frame:
             await sock.send_text(json.dumps(BUS.last_frame))
         await BROWSER.poke()
@@ -121,6 +152,22 @@ async def api_run(req: Request):
     body = await req.json()
     if CP.lock.locked():
         raise HTTPException(409, "a mission is already flying")
+    body.pop("_public", None)
+    if is_public(req.headers, req.headers.get("host")):
+        CP.all_missions()  # refreshes CP.by_id, demo apps included
+        if body.get("mission") not in CP.by_id:
+            raise HTTPException(400, "on the public demo, pick one of the example chores")
+        vals = body.get("values") or []
+        if not isinstance(vals, list) or len(vals) > 6 or any(
+                not isinstance(v, str) or len(v) > 40 or re.search(r"://|www\.|[<>{}\n]", v) for v in vals):
+            raise HTTPException(400, "each value can be up to 40 plain characters")
+        now, who = time.time(), visitor(req)
+        RATE[who] = [t for t in RATE.get(who, []) if now - t < 600]
+        if len(RATE[who]) >= RUNS_PER_10_MIN:
+            raise HTTPException(429, "that's a lot of runs: please wait a few minutes, or watch the recorded runs")
+        RATE[who].append(now)
+        body.pop("task", None)
+        body["_public"] = True
     if body.get("mode") in ("captain", "baseline"):
         key = body.get("provider", "groq")
         if key not in PROVIDERS:
@@ -168,8 +215,8 @@ async def api_turbulence(req: Request):
 
 
 @app.get("/api/health")
-async def api_health():
-    return await health()
+async def api_health(req: Request):
+    return await health(is_public(req.headers, req.headers.get("host")))
 
 
 # ---------------------------------------------------------------------------- LLM tap

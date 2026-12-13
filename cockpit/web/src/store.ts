@@ -10,6 +10,7 @@ type Tour = { active: boolean; step: number; waiting: boolean; countdown: number
 
 type S = {
   conn: 'connecting' | 'live' | 'offline'
+  publicLive: boolean  // connected to the owner's PC through the tunnel: examples only, no free prompts
   missions: any | null
   skills: any[]
   ghosts: Record<string, any>
@@ -41,7 +42,7 @@ type S = {
 
 let toastId = 0
 export const useS = create<S>((set, get) => ({
-  conn: 'connecting', missions: null, skills: [], ghosts: {}, health: null, busy: false,
+  conn: 'connecting', publicLive: false, missions: null, skills: [], ghosts: {}, health: null, busy: false,
   live: [], frame: null, landed: [], toasts: [],
   view: 'live', replay: null, flights: [],
   mode: 'direct', provider: 'groq', app: 'messenger', mission: 'msg_listed', values: {}, guardOn: {},
@@ -153,7 +154,7 @@ function onEvent(ev: Ev) {
   const S = useS.getState()
   switch (ev.type) {
     case 'hello':
-      S.set({ lastUrl: ev.url || '', conn: 'live', missions: ev.missions, skills: ev.skills, ghosts: ev.ghosts, health: ev.health, busy: ev.busy })
+      S.set({ lastUrl: ev.url || '', conn: 'live', publicLive: !!ev.public, missions: ev.missions, skills: ev.skills, ghosts: ev.ghosts, health: ev.health, busy: ev.busy })
       pickProvider(ev.health)
       refreshFlights()
       return

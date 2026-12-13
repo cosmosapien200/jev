@@ -23,6 +23,7 @@ export default function Missions() {
   const [check, setCheck] = useState('')
   const [checkKind, setCheckKind] = useState<'text' | 'url'>('text')
   const [tab, setTab] = useState<'presets' | 'free'>('presets')
+  const publicLive = useS(s => s.publicLive)
   if (!missions) return <Panel title="Pick a chore"><div className="p-4 text-dim text-sm">Loading…</div></Panel>
   const A = missions.apps.find((a: any) => a.id === app) || missions.apps[0]
   const M = A.missions.find((m: any) => m.id === mission) || A.missions[0]
@@ -40,8 +41,8 @@ export default function Missions() {
     <Panel step={1} title="Pick a chore" accent="#4f46e5"
       lens="Practical utility: real chores (forms, messages, admin tables, shopping), not puzzles"
       bodyClass="overflow-y-auto scroll-thin px-3 pb-3 flex flex-col gap-3">
-      <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-[12.5px] font-semibold">
-        {(['presets', 'free'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`py-1.5 rounded-lg transition ${tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-dim hover:text-slate-900'}`}>{t === 'presets' ? 'Examples' : 'Your own'}</button>)}
+      <div className={`grid ${publicLive ? 'grid-cols-1' : 'grid-cols-2'} rounded-xl bg-slate-100 p-1 text-[12.5px] font-semibold`}>
+        {(publicLive ? ['presets'] as const : ['presets', 'free'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`py-1.5 rounded-lg transition ${tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-dim hover:text-slate-900'}`}>{t === 'presets' ? 'Examples' : 'Your own'}</button>)}
       </div>
       {/* apps */}
       {[false, true].map(isDemo => {

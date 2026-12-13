@@ -35,6 +35,10 @@ gh repo view "$OWNER/$NAME" >/dev/null 2>&1 || gh repo create "$OWNER/$NAME" --p
 TMP="$(mktemp -d)"
 cp -r "$DIST"/. "$TMP"/
 touch "$TMP/.nojekyll"                                    # serve files as-is
+# keep the live-demo pointer that scripts/go_live.sh maintains (this push replaces the whole branch)
+gh api "repos/$OWNER/$NAME/contents/live.json?ref=gh-pages" -q .content 2>/dev/null | base64 -d > "$TMP/live.json" 2>/dev/null \
+  || echo '{"url": null}' > "$TMP/live.json"
+[ -s "$TMP/live.json" ] || echo '{"url": null}' > "$TMP/live.json"
 # commit as the GitHub no-reply identity, so no personal email address ends up in a public repo
 (cd "$TMP" && git init -q -b gh-pages && git add -A \
   && git -c user.name="$OWNER" -c user.email="$OWNER@users.noreply.github.com" commit -qm "Flight Deck replay site $(date -u +%FT%TZ)" \

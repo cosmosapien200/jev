@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Play, Sparkles, Shield, Zap, Cpu, Info } from 'lucide-react'
+import { Play, Sparkles, Shield, Zap, Cpu, Info, Pencil } from 'lucide-react'
 import { AppIcon } from '../icons'
 import { openReplay, runMission, useS } from '../store'
 import { Btn, Panel } from '../ui'
@@ -24,6 +24,7 @@ export default function Missions() {
   const [checkKind, setCheckKind] = useState<'text' | 'url'>('text')
   const [tab, setTab] = useState<'presets' | 'free'>('presets')
   const publicLive = useS(s => s.publicLive)
+  const FREE_MAX = publicLive ? 200 : 2000
   if (!missions) return <Panel title="Pick a chore"><div className="p-4 text-dim text-sm">Loading…</div></Panel>
   const A = missions.apps.find((a: any) => a.id === app) || missions.apps[0]
   const M = A.missions.find((m: any) => m.id === mission) || A.missions[0]
@@ -41,8 +42,8 @@ export default function Missions() {
     <Panel step={1} title="Pick a chore" accent="#4f46e5"
       lens="Practical utility: real chores (forms, messages, admin tables, shopping), not puzzles"
       bodyClass="overflow-y-auto scroll-thin px-3 pb-3 flex flex-col gap-3">
-      <div className={`grid ${publicLive ? 'grid-cols-1' : 'grid-cols-2'} rounded-xl bg-slate-100 p-1 text-[12.5px] font-semibold`}>
-        {(publicLive ? ['presets'] as const : ['presets', 'free'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`py-1.5 rounded-lg transition ${tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-dim hover:text-slate-900'}`}>{t === 'presets' ? 'Examples' : 'Your own'}</button>)}
+      <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-[12.5px] font-semibold">
+        {(['presets', 'free'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`py-1.5 rounded-lg transition ${tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-dim hover:text-slate-900'}`}>{t === 'presets' ? 'Examples' : 'Your own'}</button>)}
       </div>
       {/* apps */}
       {[false, true].map(isDemo => {
@@ -84,7 +85,12 @@ export default function Missions() {
 
           {/* the chore, with editable values */}
           <motion.div layout className="sticky bottom-0 z-10 rounded-2xl border border-indigo-200 p-3 shadow-[0_-14px_30px_-6px_rgba(15,23,42,.10)]" style={{ background: '#ffffff' }}>
-            <div className="label mb-1 flex items-center gap-1.5">Your request {M.hint && <span title={M.hint} className="text-slate-400 hover:text-slate-700 cursor-help"><Info size={13} /></span>}</div>
+            <div className="label mb-1 flex items-center gap-1.5">Your request {M.hint && <span title={M.hint} className="text-slate-400 hover:text-slate-700 cursor-help"><Info size={13} /></span>}
+              <span className="flex-1" />
+              <button onClick={() => { setFree(M.tpl.replace(/\{(\d+)\}/g, (_: string, i: string) => vals[+i] ?? '')); setCheck(''); setTab('free') }}
+                title="Write the chore in your own words" className="normal-case tracking-normal flex items-center gap-1 text-[11.5px] font-semibold text-indigo-600 hover:text-indigo-800">
+                <Pencil size={12} /> Type my own</button>
+            </div>
             <div className="text-[13.5px] leading-[2.1] text-slate-900">
               {parts.map((p: string, i: number) => {
                 const m = p.match(/^\{(\d+)\}$/)
@@ -117,9 +123,12 @@ export default function Missions() {
           </motion.div>
         </>
       ) : (
-        <div className="rounded-2xl border border-cyan-200 bg-gradient-to-b from-cyan-50 to-transparent p-3 space-y-2">
-          <div className="label text-slate-700">Ask anything on {A.icon} {A.name}</div>
-          <textarea value={free} onChange={e => setFree(e.target.value)} rows={4}
+        <div className="rounded-2xl border border-indigo-200 bg-white p-3 space-y-2">
+          <div className="label text-slate-700 flex items-center gap-1.5">Your own request on {A.name}
+            <span className="flex-1" />
+            <button onClick={() => setTab('presets')} className="normal-case tracking-normal text-[11.5px] font-semibold text-indigo-600 hover:text-indigo-800">← Examples</button>
+          </div>
+          <textarea value={free} onChange={e => setFree(e.target.value.slice(0, FREE_MAX))} rows={4} maxLength={FREE_MAX} autoFocus
             placeholder={`e.g. ${A.try?.[0]?.task || 'Send the message "Ship it" to "Dan Wu"'}\nTip: put values in "quotes" so JEV can learn them as a reusable skill.`}
             className="w-full rounded-xl bg-slate-100 border border-slate-200 p-2.5 text-[13px] outline-none focus:border-cyan-300 resize-none" />
           <div className="space-y-1 text-[11.5px]">
@@ -141,7 +150,8 @@ export default function Missions() {
               ))}
             </div>
           )}
-          <div className="text-[10.5px] text-dim leading-snug">The live 4B co-pilot plans this from scratch. A success check tells JEV when it is done; without one it stops when the model says so.</div>
+          <div className="text-[10.5px] text-dim leading-snug">{offline ? 'Typing your own needs the live demo (the team PC). Here you can watch recorded runs.' :
+            'New wording is worked out by the local AI, then remembered. A success check tells JEV when it is done.'}{publicLive && ` Up to ${FREE_MAX} characters, on this test app only.`}</div>
           <Btn kind="primary" className="w-full py-2" disabled={busy || offline || !free.trim()} onClick={() => runMission({ task: free.trim(), app: A.id, ...(check.trim() ? { expect: { [checkKind]: check.trim() } } : {}) })}>
             <Sparkles size={14} /> {busy ? 'Working…' : 'Run it'}
           </Btn>

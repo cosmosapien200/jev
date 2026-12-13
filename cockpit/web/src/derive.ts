@@ -236,8 +236,10 @@ export function derive(events: Ev[], now?: number): FlightView {
         for (const s of v.segs) if (s.t1 == null) s.t1 = t
         const secs = (e.wall_ms / 1000).toFixed(1)
         if (e.status === 'done') {
-          const how = e.route === 'autopilot' ? 'from memory' : 'learned by the local AI'
-                    say('🛬', `Done in ${secs} s, ${how}.`, 'ok')
+          const how = e.route === 'autopilot' ? 'from memory'
+            : (e.local_calls || 0) > 0 ? 'learned by the local AI'
+            : (e.frontier_calls || 0) > 0 ? 'by the cloud AI' : 'with no AI'
+          say('🛬', `Done in ${secs} s, ${how}.`, 'ok')
         } else say('⚠️', `Not done: ${e.reason || e.status}`, 'error')
         break
       }

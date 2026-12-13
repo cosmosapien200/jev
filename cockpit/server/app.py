@@ -154,9 +154,21 @@ async def api_run(req: Request):
         raise HTTPException(409, "a mission is already flying")
     body.pop("_public", None)
     if is_public(req.headers, req.headers.get("host")):
-        CP.all_missions()  # refreshes CP.by_id, demo apps included
-        if body.get("mission") not in CP.by_id:
-            raise HTTPException(400, "on the public demo, pick one of the example chores")
+        apps = {x["id"] for x in CP.all_missions()["apps"]}  # also refreshes CP.by_id, demo apps included
+        if body.get("mission"):
+            if body["mission"] not in CP.by_id:
+                raise HTTPException(400, "unknown example chore")
+            body.pop("task", None)
+        else:  # typed by the visitor: one of the test apps, short, plain text (pilot.py keeps the browser on the test sites)
+            task = str(body.get("task") or "").strip()
+            exp = body.get("expect") or {}
+            if body.get("app") not in apps:
+                raise HTTPException(400, "pick one of the test apps first")
+            if not task or len(task) > 200 or re.search(r"://|www\.|localhost|\d+\.\d+\.\d+\.\d+|[<>{}]", task):
+                raise HTTPException(400, "your request can be up to 200 plain characters, with no web addresses")
+            if not isinstance(exp, dict) or any(k not in ("text", "url") or not isinstance(v, str) or len(v) > 80 for k, v in exp.items()):
+                raise HTTPException(400, "the success check can be up to 80 characters")
+            body["task"] = task
         vals = body.get("values") or []
         if not isinstance(vals, list) or len(vals) > 6 or any(
                 not isinstance(v, str) or len(v) > 40 or re.search(r"://|www\.|[<>{}\n]", v) for v in vals):
@@ -166,7 +178,6 @@ async def api_run(req: Request):
         if len(RATE[who]) >= RUNS_PER_10_MIN:
             raise HTTPException(429, "that's a lot of runs: please wait a few minutes, or watch the recorded runs")
         RATE[who].append(now)
-        body.pop("task", None)
         body["_public"] = True
     if body.get("mode") in ("captain", "baseline"):
         key = body.get("provider", "groq")

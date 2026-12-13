@@ -466,8 +466,8 @@
    ],
    "guard": false,
    "rubric": "Technical execution",
-   "title": "1 \u00b7 Learn",
-   "say": "The captain delegates one chore with a single MCP call. The 4B co-pilot plans the clicks, JEV verifies the result, and saves the path as a skill."
+   "title": "1 \u00b7 First time: JEV learns",
+   "say": "JEV has never sent a message on this site. A small AI model on this machine works out the clicks, JEV checks the message really arrived, and saves the steps as a skill."
   },
   {
    "mission": "msg_listed",
@@ -477,8 +477,8 @@
    ],
    "guard": false,
    "rubric": "Practical utility",
-   "title": "2 \u00b7 Autopilot",
-   "say": "Same kind of chore, new values. JEV recognises the template and replays the skill: the whole plan is known up front, and no model is called."
+   "title": "2 \u00b7 Second time: from memory",
+   "say": "Same kind of chore, different values. JEV recognises it and replays the saved steps: no AI at all, about one second."
   },
   {
    "mission": "msg_search",
@@ -488,8 +488,8 @@
    ],
    "guard": false,
    "rubric": "Innovation",
-   "title": "3 \u00b7 Autopilot fails, co-pilot branches",
-   "say": "Priya is not in the recent list, so the remembered path breaks at step 1. JEV hands the history to the co-pilot, which searches instead, and the new path is saved as a branch of the same skill."
+   "title": "3 \u00b7 The page is different: JEV adapts",
+   "say": "Priya isn't in the 'recent' list, so the saved steps don't fit. JEV notices, hands over to the small AI, which uses search instead, and saves this as a second way."
   },
   {
    "mission": "msg_search",
@@ -499,8 +499,8 @@
    ],
    "guard": false,
    "rubric": "Innovation",
-   "title": "4 \u00b7 The branch replays",
-   "say": "Another hidden contact. The branch learned a moment ago now replays with zero inference."
+   "title": "4 \u00b7 Now both ways are remembered",
+   "say": "Another contact who isn't in the list. The second way, learned a moment ago, now replays from memory with no AI."
   },
   {
    "mission": "user_delete",
@@ -509,16 +509,16 @@
    ],
    "guard": true,
    "rubric": "Human + AI trust",
-   "title": "5 \u00b7 Human in the loop",
-   "say": "Deleting a user is irreversible. JEV's guard holds that one click and asks you. Approve it to finish the mission."
+   "title": "5 \u00b7 You stay in control",
+   "say": "Deleting a user can't be undone, so JEV stops and asks you before that one click. Press Approve to finish."
   },
   {
    "mission": "demo:mail_archive_open",
    "values": [],
    "guard": false,
    "rubric": "Practical utility",
-   "title": "6 \u00b7 A real app, scored by ground truth",
-   "say": "Mailpost is a realistic webmail app. The co-pilot opens the Lisbon flight email and archives it. The run is scored by the app's own saved state, not by matching text on the page."
+   "title": "6 \u00b7 A realistic app, checked for real",
+   "say": "Mailpost is a realistic webmail app. JEV opens the Lisbon flight email and archives it. The result is checked against the app's own saved data, not just the screen."
   }
  ]
 }

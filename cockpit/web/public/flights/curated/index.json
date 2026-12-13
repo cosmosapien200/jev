@@ -1,6 +1,6 @@
 [
  {
-  "id": "20261213-043321-message-a-recent-contact",
+  "id": "20261213-191845-message-a-recent-contact",
   "mode": "direct",
   "title": "Message a recent contact",
   "task": "Send the message \"On my way\" to \"Bob Kumar\"",
@@ -8,10 +8,10 @@
   "site": "http://127.0.0.1:8777/sites/messenger.html",
   "status": "done",
   "route": "copilot",
-  "ms": 4069,
+  "ms": 3936,
   "local_calls": 2,
   "frontier_tokens": 0,
-  "recorded": "2026-12-13 04:33",
+  "recorded": "2026-12-13 19:18",
   "tour_step": 0,
   "mission": "msg_listed",
   "values": [
@@ -20,7 +20,7 @@
   ]
  },
  {
-  "id": "20261213-043331-message-a-recent-contact",
+  "id": "20261213-191855-message-a-recent-contact",
   "mode": "direct",
   "title": "Message a recent contact",
   "task": "Send the message \"See you at 5\" to \"Alice Chen\"",
@@ -28,10 +28,10 @@
   "site": "http://127.0.0.1:8777/sites/messenger.html",
   "status": "done",
   "route": "autopilot",
-  "ms": 773,
+  "ms": 832,
   "local_calls": 0,
   "frontier_tokens": 0,
-  "recorded": "2026-12-13 04:33",
+  "recorded": "2026-12-13 19:18",
   "tour_step": 1,
   "mission": "msg_listed",
   "values": [
@@ -40,7 +40,7 @@
   ]
  },
  {
-  "id": "20261213-043338-message-someone-not-in-the-list",
+  "id": "20261213-191902-message-someone-not-in-the-list",
   "mode": "direct",
   "title": "Message someone not in the list",
   "task": "Send the message \"Report attached\" to \"Priya Nair\"",
@@ -48,10 +48,10 @@
   "site": "http://127.0.0.1:8777/sites/messenger.html",
   "status": "done",
   "route": "autopilot\u2192copilot",
-  "ms": 7366,
+  "ms": 7349,
   "local_calls": 4,
   "frontier_tokens": 0,
-  "recorded": "2026-12-13 04:33",
+  "recorded": "2026-12-13 19:19",
   "tour_step": 2,
   "mission": "msg_search",
   "values": [
@@ -60,7 +60,7 @@
   ]
  },
  {
-  "id": "20261213-043351-message-someone-not-in-the-list",
+  "id": "20261213-191916-message-someone-not-in-the-list",
   "mode": "direct",
   "title": "Message someone not in the list",
   "task": "Send the message \"Lunch at 1?\" to \"Mona Park\"",
@@ -68,10 +68,10 @@
   "site": "http://127.0.0.1:8777/sites/messenger.html",
   "status": "done",
   "route": "autopilot",
-  "ms": 1106,
+  "ms": 1138,
   "local_calls": 0,
   "frontier_tokens": 0,
-  "recorded": "2026-12-13 04:33",
+  "recorded": "2026-12-13 19:19",
   "tour_step": 3,
   "mission": "msg_search",
   "values": [
@@ -80,7 +80,7 @@
   ]
  },
  {
-  "id": "20261213-043359-delete-a-user-guarded",
+  "id": "20261213-191923-delete-a-user-guarded",
   "mode": "direct",
   "title": "Delete a user (guarded)",
   "task": "Delete the user \"Carol Diaz\"",
@@ -88,10 +88,10 @@
   "site": "http://127.0.0.1:8777/sites/users.html",
   "status": "done",
   "route": "copilot",
-  "ms": 13863,
+  "ms": 30765,
   "local_calls": 3,
   "frontier_tokens": 0,
-  "recorded": "2026-12-13 04:34",
+  "recorded": "2026-12-13 19:19",
   "tour_step": 4,
   "mission": "user_delete",
   "values": [
@@ -99,7 +99,7 @@
   ]
  },
  {
-  "id": "20261213-043419-open-the-email-your-flight-to-lisbon-is-",
+  "id": "20261213-192000-open-the-email-your-flight-to-lisbon-is-",
   "mode": "direct",
   "title": "Open the email \"Your flight to Lisbon is confirmed\" and\u2026",
   "task": "Open the email \"Your flight to Lisbon is confirmed\" and archive it.",
@@ -107,13 +107,33 @@
   "site": "http://127.0.0.1:8777/sites/demo/mail/index.html",
   "status": "done",
   "route": "copilot",
-  "ms": 5739,
+  "ms": 5630,
   "local_calls": 3,
   "frontier_tokens": 0,
-  "recorded": "2026-12-13 04:34",
+  "recorded": "2026-12-13 19:20",
   "tour_step": 5,
   "mission": "demo:mail_archive_open",
   "values": []
+ },
+ {
+  "id": "20261213-191834-message-a-recent-contact",
+  "mode": "direct",
+  "title": "Message a recent contact",
+  "task": "Send the message \"See you soon\" to \"Dan Wu\"",
+  "app": "messenger",
+  "site": "http://127.0.0.1:8777/sites/messenger.html",
+  "status": "done",
+  "route": "autopilot",
+  "ms": 1923,
+  "local_calls": 0,
+  "frontier_tokens": 0,
+  "recorded": "2026-12-13 19:18",
+  "tour_step": null,
+  "mission": "msg_listed",
+  "values": [
+   "See you soon",
+   "Dan Wu"
+  ]
  },
  {
   "id": "20261213-043749-change-a-user-s-role",

@@ -62,7 +62,7 @@ export function derive(events: Ev[], now?: number): FlightView {
   const v: FlightView = {
     meta: null, t: 0, phase: 'idle', predicted: null, route: null, autopilot: null, plans: [], freeSteps: [], setup: null, mcp: [],
     captain: [], verify: null, guard: null, skillChanges: [], metrics: null, error: null, ring: null, url: '', segs: [],
-    domCount: 0, narrator: { icon: '🛫', text: 'Pick a chore on the left and press Run. You will watch JEV do it right here.', tone: 'idle' },
+    domCount: 0, narrator: { icon: '🛫', text: 'Pick a chore and press Run.', tone: 'idle' },
   }
   let lastDom: Ev | null = null
   let prevDom: Ev | null = null
@@ -78,17 +78,17 @@ export function derive(events: Ev[], now?: number): FlightView {
     switch (e.type) {
       case 'mission_start':
         v.meta = e; v.phase = 'boarding'
-        say('🛫', e.mode === 'direct' ? 'Handing the chore to JEV…' : e.mode === 'captain' ? `The big AI (${e.captain}) is reading the request…` : `The big AI (${e.captain}) is doing it alone, one click per call…`, e.mode === 'direct' ? 'tool' : 'captain')
+        say('🛫', e.mode === 'direct' ? 'Handing the chore to JEV…' : e.mode === 'captain' ? 'Cloud AI is reading the request…' : 'Cloud AI is doing it alone, click by click…', e.mode === 'direct' ? 'tool' : 'captain')
         break
       case 'nav': v.url = e.url; break
       case 'captain_task': v.captainTask = e.text; open('captain', t, 'thinking'); break
-      case 'captain_wait': v.captainWait = `${e.why}; retrying in ${Math.round(e.seconds)} s`; say('⏳', `The big AI's free API asked us to wait (${e.why}). Retrying…`, 'captain'); break
+      case 'captain_wait': v.captainWait = `${e.why}; retrying in ${Math.round(e.seconds)} s`; say('⏳', 'Waiting for the cloud AI’s free API…', 'captain'); break
       case 'captain_msg': {
         close('captain', t)
         v.captainWait = undefined
         v.captain.push({ turn: e.turn, t, content: e.content, toolCalls: e.tool_calls || [], promptTokens: e.prompt_tokens, completionTokens: e.completion_tokens, ms: e.ms, inputTail: e.input_tail })
         const tc = (e.tool_calls || [])[0]
-        if (tc) say('🧑‍✈️', tc.name === 'jev_task' ? 'The big AI hands the whole chore to JEV in one call.' : `The big AI uses a tool: ${tc.name}`, 'captain')
+        if (tc) say('🧑‍✈️', tc.name === 'jev_task' ? 'Cloud AI hands the chore to JEV.' : `Cloud AI uses ${tc.name}`, 'captain')
         break
       }
       case 'captain_final': v.captainFinal = e.text; break
@@ -98,7 +98,7 @@ export function derive(events: Ev[], now?: number): FlightView {
           v.setup = v.setup || { calls: 0, steps: 0 }
           v.setup.calls++
           if (e.tool === 'jev_act') v.setup.steps += (e.args?.actions || []).length
-          say('🧰', e.tool === 'jev_act' ? 'Setting the scene first (e.g. items in the cart)…' : 'Resetting the app to a fresh state…', 'tool')
+          say('🧰', e.tool === 'jev_act' ? 'Preparing the app…' : 'Resetting the app…', 'tool')
           break
         }
         v.mcp.push({ tool: e.tool, args: e.args, by: e.by, server: e.server, t })
@@ -122,9 +122,9 @@ export function derive(events: Ev[], now?: number): FlightView {
         if (e.route === 'autopilot' && e.paths?.length) {
           v.autopilot = { path: 1, steps: e.paths[0].map((s: any) => ({ op: VERB[s.op] || s.op, role: s.role, name: s.name, value: s.value, state: 'pending' as const })), failedAt: null }
           open('autopilot', t, 'replay')
-          say('⚡', `JEV has done this before. Replaying ${e.paths[0].length} saved steps, no AI needed.`, 'autopilot')
+          say('⚡', 'From memory: replaying the saved steps, no AI.', 'autopilot')
         } else {
-          say('🧠', 'New chore. A small AI model on this machine looks at the page and works out the clicks.', 'copilot')
+          say('🧠', 'New chore: the local AI is working it out.', 'copilot')
         }
         break
       }
@@ -139,13 +139,13 @@ export function derive(events: Ev[], now?: number): FlightView {
             ap.steps = ap.steps.map((s, i) => i === k ? { ...s, state: 'failed', error: 'not found on this page' } : i > k ? { ...s, state: 'notrun' } : s)
             open('copilot', t, 'call #1')
             v.plans.push({ seq: e.seq, t, pending: true, actions: [], steps: [] })
-            say('⚠️', `The page has changed: saved step ${k + 1} (“${ap.steps[k].name}”) isn't there. The small AI takes over from here.`, 'autopilot')
+            say('⚠️', 'The page is different. The local AI takes over.', 'autopilot')
             break
           }
         }
         open('copilot', t, `call #${v.plans.length + 1}`)
         v.plans.push({ seq: e.seq, t, pending: true, actions: [], steps: [] })
-        say('🧠', `The small AI is thinking… (round ${v.plans.length})`, 'copilot')
+        say('🧠', 'The local AI is thinking…', 'copilot')
         break
       }
       case 'llm_call': {
@@ -155,7 +155,7 @@ export function derive(events: Ev[], now?: number): FlightView {
         p.messages = e.messages; p.raw = e.raw; p.ok = e.ok
         try { const j = JSON.parse(e.raw); p.actions = j.actions || []; p.status = j.status } catch { /* raw text */ }
         close('copilot', t)
-        if (p.actions.length) say('🧠', `Planned ${p.actions.length} step${p.actions.length > 1 ? 's' : ''} in ${(e.ms / 1000).toFixed(1)} s. Doing them now…`, 'copilot')
+        if (p.actions.length) say('🧠', `Clicking (${p.actions.length} step${p.actions.length > 1 ? 's' : ''})…`, 'copilot')
         break
       }
       case 'dom_action': {
@@ -200,7 +200,7 @@ export function derive(events: Ev[], now?: number): FlightView {
           v.autopilot = { path: stepsAp[0]?.path || 1, steps: merged, failedAt: failedIdx >= 0 ? failedIdx : (fn ? 0 : null), failNote: fn?.text }
           if (failedIdx >= 0 || fn) {
             const bad = merged[failedIdx >= 0 ? failedIdx : 0]
-            if (!v.plans.length) say('⚠️', `The page has changed: saved step ${(failedIdx >= 0 ? failedIdx : 0) + 1} (${bad?.name || 'a button'}) isn't there.`, 'autopilot')
+            if (!v.plans.length) say('⚠️', 'The page is different from last time.', 'autopilot')
           }
         }
         if (e.status === 'needs_confirmation') v.phase = 'guard'
@@ -213,22 +213,22 @@ export function derive(events: Ev[], now?: number): FlightView {
       case 'guard':
         v.guard = { text: e.text, held: e.held || [], category: e.category || '' }; v.phase = 'guard'
         open('guard', t, 'waiting for human')
-        say('🛡', 'Paused: this click cannot be undone, so JEV asks you first.', 'guard')
+        say('🛡', 'Waiting for your OK.', 'guard')
         break
       case 'guard_decision':
         if (v.guard) { v.guard.decided = true; v.guard.approved = e.approved }
         close('guard', t)
         v.phase = 'flying'
-        say(e.approved ? '✅' : '⛔', e.approved ? 'You approved it. JEV finishes the chore.' : 'You said no. Nothing irreversible was done.', 'guard')
+        say(e.approved ? '✅' : '⛔', e.approved ? 'Approved. Finishing…' : 'Stopped. Nothing was done.', 'guard')
         break
       case 'verify':
         v.verify = { ok: e.ok, why: e.why, expect: e.expect }
-        if (e.ok) say('✓', `Checked on the page${e.expect?.text ? `: “${e.expect.text}” is showing` : ''}. It worked.`, 'ok')
+        if (e.ok) say('✓', 'Checked: it worked.', 'ok')
         break
       case 'skill_change':
         v.skillChanges.push(e as any)
-        if (e.kind === 'learned') say('💾', 'Saved as a skill. Next time this chore needs no AI at all.', 'autopilot')
-        if (e.kind === 'branched') say('⎇', 'Learned a second way to do this chore. Both are kept.', 'autopilot')
+        if (e.kind === 'learned') say('💾', 'Saved for next time.', 'autopilot')
+        if (e.kind === 'branched') say('⎇', 'Learned a second way.', 'autopilot')
         break
       case 'error': v.error = e.text; say('⚠️', e.text, 'error'); break
       case 'mission_end': {
@@ -236,9 +236,8 @@ export function derive(events: Ev[], now?: number): FlightView {
         for (const s of v.segs) if (s.t1 == null) s.t1 = t
         const secs = (e.wall_ms / 1000).toFixed(1)
         if (e.status === 'done') {
-          const how = e.route === 'autopilot' ? 'from memory, no AI calls' : e.local_calls ? `${e.local_calls} small-AI call${e.local_calls === 1 ? '' : 's'}` : 'no small-AI calls'
-          const learned = v.skillChanges.find(c => c.kind === 'learned' || c.kind === 'branched')
-          say('🛬', `Done in ${secs} s · ${how}${e.frontier_calls ? ` · ${e.frontier_calls} big-AI calls` : ''}${learned ? ' · saved for next time' : ''}.`, 'ok')
+          const how = e.route === 'autopilot' ? 'from memory' : 'learned by the local AI'
+                    say('🛬', `Done in ${secs} s, ${how}.`, 'ok')
         } else say('⚠️', `Not done: ${e.reason || e.status}`, 'error')
         break
       }

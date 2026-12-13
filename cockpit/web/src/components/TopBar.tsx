@@ -3,9 +3,9 @@ import { api, useS, type Mode } from '../store'
 import { startTour } from './Tour'
 
 const MODES: { id: Mode; label: string; sub: string; color: string }[] = [
-  { id: 'direct', label: 'JEV on its own', sub: 'The chore goes straight to JEV (small local model + memory). No big AI, no API cost, fully repeatable.', color: 'var(--color-copilot)' },
-  { id: 'captain', label: 'Big AI + JEV', sub: 'A big AI model (e.g. gpt-oss-120b) gets the task and hands the chore to JEV in one call.', color: 'var(--color-captain)' },
-  { id: 'baseline', label: 'Big AI alone', sub: 'For comparison: the same big AI with an ordinary browser tool, one call per click.', color: '#94a3b8' },
+  { id: 'direct', label: 'JEV alone', sub: 'The chore goes straight to JEV (local AI + memory). No cloud AI, no API cost.', color: 'var(--color-copilot)' },
+  { id: 'captain', label: 'Cloud AI + JEV', sub: 'A cloud AI model (e.g. gpt-oss-120b) gets the task and hands the chore to JEV in one call.', color: 'var(--color-captain)' },
+  { id: 'baseline', label: 'Cloud AI alone', sub: 'For comparison: the same cloud AI with an ordinary browser tool, one call per click.', color: '#94a3b8' },
 ]
 
 export default function TopBar() {
@@ -17,21 +17,19 @@ export default function TopBar() {
   return (
     <header className="flex items-center gap-3 px-4 h-14 shrink-0 overflow-x-auto scroll-thin">
       <div className="flex items-center gap-2.5 mr-1">
-        <div className="size-8 rounded-xl grid place-items-center bg-gradient-to-br from-amber-300 via-indigo-400 to-cyan-300 text-[#0b0e1c] font-black text-[15px] shadow-[0_0_24px_rgba(129,140,248,.45)]">J</div>
+        <div className="size-8 rounded-xl grid place-items-center bg-indigo-600 text-white font-black text-[15px] font-display">J</div>
         <div className="leading-tight">
-          <div className="font-display font-bold text-[16px] text-white whitespace-nowrap">JEV</div>
-          <div className="text-[11.5px] text-dim whitespace-nowrap hidden xl:block">AI agents that learn browser chores</div>
+          <div className="font-display font-bold text-[16px] text-slate-900 whitespace-nowrap">JEV</div>
         </div>
       </div>
 
-      <span className="text-[12px] text-dim whitespace-nowrap hidden 2xl:inline ml-2">Who does the work?</span>
-      <div className="flex items-center rounded-xl bg-black/30 border border-white/5 p-0.5" title="Who does the next chore?">
+      <div className="flex items-center rounded-xl bg-slate-100 border border-slate-200 p-0.5" title="Who does the next chore?">
         {MODES.map(m => {
           const needsKey = m.id !== 'direct' && !capReady
           return (
             <button key={m.id} title={m.sub + (needsKey ? `  (needs ${provider === 'groq' ? 'GROQ_API_KEY' : 'GEMINI_API_KEY'} on the cockpit server)` : '')}
               disabled={busy || (conn === 'live' && needsKey)} onClick={() => set({ mode: m.id })}
-              className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition flex items-center gap-1.5 disabled:opacity-35 ${mode === m.id ? 'bg-white/10 text-white' : 'text-dim hover:text-white'}`}>
+              className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition flex items-center gap-1.5 disabled:opacity-35 ${mode === m.id ? 'bg-white text-slate-900 shadow-sm' : 'text-dim hover:text-slate-900'}`}>
               <i className="size-1.5 rounded-full" style={{ background: m.color }} />{m.label}
             </button>
           )
@@ -39,14 +37,14 @@ export default function TopBar() {
       </div>
       {mode !== 'direct' && (
         <select value={provider} onChange={e => set({ provider: e.target.value })}
-          className="rounded-lg bg-black/30 border border-white/10 text-[12px] px-2 py-1 outline-none">
+          className="rounded-lg bg-slate-100 border border-slate-200 text-[12px] px-2 py-1 outline-none">
           {Object.entries(providers).map(([k, p]: any) => <option key={k} value={k} disabled={!p.ready}>{p.label}{p.ready ? '' : ` (${p.note || 'unavailable'})`}</option>)}
         </select>
       )}
 
       <div className="flex items-center gap-3 ml-2 text-[11px]">
         <Light ok={conn === 'live'} label={conn === 'live' ? 'Live' : conn === 'offline' ? 'Recordings' : 'Connecting'} />
-        {conn === 'live' && <Light ok={!!health?.copilot} label={health?.copilot ? 'Small AI ready' : 'Small AI offline'} />}
+        {conn === 'live' && <Light ok={!!health?.copilot} label={health?.copilot ? 'Local AI ready' : 'Local AI offline'} />}
       </div>
 
       <div className="flex-1" />
@@ -54,29 +52,29 @@ export default function TopBar() {
       {conn === 'live' && (
         <button title="Turbulence: change the test page from outside (cookie banner or renamed buttons) to see JEV adapt"
           onClick={async () => { const next = turbulence ? null : 'banner'; await api('api/turbulence', { kind: next }); set({ turbulence: next }) }}
-          className={`whitespace-nowrap flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] border transition ${turbulence ? 'border-sky-300/50 bg-sky-300/15 text-sky-200' : 'border-white/5 text-dim hover:text-white'}`}>
-          <Wind size={13} /> <span className={turbulence ? '' : 'hidden 2xl:inline'}>{turbulence ? 'Turbulence on' : 'Turbulence'}</span>
+          className={`whitespace-nowrap flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] border transition ${turbulence ? 'border-sky-300 bg-sky-50 text-sky-700' : 'border-slate-200 text-dim hover:text-slate-900'}`}>
+          <Wind size={13} />{turbulence ? ' Page changed' : ''}
         </button>
       )}
       <button onClick={() => startTour()} disabled={busy && !tour.active}
-        className="whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13px] font-bold text-[#1b1200] bg-gradient-to-r from-amber-300 to-amber-400 shadow-[0_0_24px_rgba(251,191,36,.35)] hover:brightness-110 disabled:opacity-40">
-        <PlayCircle size={16} /> 2-minute tour
+        className="whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm disabled:opacity-40">
+        <PlayCircle size={16} /> Take the tour
       </button>
       <IconBtn active={panel === 'hangar'} onClick={() => set({ panel: panel === 'hangar' ? null : 'hangar' })} icon={<Warehouse size={14} />} label="Memory" compact badge={nSkills ? String(nSkills) : undefined} />
       <IconBtn active={panel === 'logbook'} onClick={() => set({ panel: panel === 'logbook' ? null : 'logbook' })} icon={<BookOpen size={14} />} label="Past runs" compact badge={flights.length ? String(flights.length) : undefined} />
-      <IconBtn active={lens} onClick={() => set({ lens: !lens, panel: !lens ? 'score' : (panel === 'score' ? null : panel) })} icon={<Scale size={14} />} label="For judges" />
+      <IconBtn active={lens} onClick={() => set({ lens: !lens, panel: !lens ? 'score' : (panel === 'score' ? null : panel) })} icon={<Scale size={14} />} label="For judges" compact />
       <IconBtn active={panel === 'about'} onClick={() => set({ panel: panel === 'about' ? null : 'about' })} icon={<Info size={14} />} label="" />
     </header>
   )
 }
 
 function Light({ ok, label }: { ok: boolean; label: string }) {
-  return <span title={label} className="flex items-center gap-1.5 text-dim whitespace-nowrap"><i className={`size-2 rounded-full ${ok ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-white/20'}`} /><span className="hidden xl:inline">{label}</span></span>
+  return <span title={label} className="flex items-center gap-1.5 text-dim whitespace-nowrap"><i className={`size-2 rounded-full ${ok ? 'bg-emerald-400 ' : 'bg-slate-300'}`} /></span>
 }
 
 function IconBtn({ icon, label, active, onClick, badge, compact }: { icon: React.ReactNode; label: string; active?: boolean; onClick: () => void; badge?: string; compact?: boolean }) {
   return (
-    <button title={label || 'About'} onClick={onClick} className={`whitespace-nowrap relative flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[12px] font-semibold border transition ${active ? 'bg-white/10 border-white/20 text-white' : 'border-white/5 text-dim hover:text-white hover:bg-white/5'}`}>
+    <button title={label || 'About'} onClick={onClick} className={`whitespace-nowrap relative flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[12px] font-semibold border transition ${active ? 'bg-slate-100 border-slate-300 text-slate-900' : 'border-slate-200 text-dim hover:text-slate-900 hover:bg-slate-50'}`}>
       {icon}<span className={compact ? 'hidden xl:inline' : ''}>{label}</span>
       {badge && <span className="num rounded-full bg-amber-300 text-[#1b1200] text-[9.5px] px-1.5 font-bold">{badge}</span>}
     </button>

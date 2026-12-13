@@ -116,3 +116,12 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
 - Request card is pinned at the bottom of panel ① so Run is always visible; opening a recording fills in its own request.
 - Display font Space Grotesk for headings; larger base type; no all-caps labels.
 - Checked live: the 6-step tour (approve), a guarded delete (deny), the recordings site, the Technical view, phone size.
+
+## Light, minimal theme (owner's request: no black background, less text, simple icons)
+- Off-white page (#F5F6F8), white cards with hairline borders, dark text, one colour per role, no glows/gradients;
+  indigo primary buttons. Colour classes were converted by a script (dark tints → light tints, pale text → readable shades).
+- Line icons (lucide) replace emoji: one icon per idea (cloud AI, local AI, memory, check, guard, saved…) and per app.
+- Two consistent names: **Cloud AI** (the big model) and **Local AI** (the small one). Modes: JEV alone / Cloud AI + JEV / Cloud AI alone.
+- Text cut down: welcome = one headline + one line + 4 icons + 3 numbers + 1 button; story lines are a few words each;
+  hints moved into ⓘ tooltips; results bar has 4 numbers; narrator lines are short.
+- Checked: welcome, a live run, the full 6-step tour (approve), judges panel, memory panel, Technical view, replay, phone.

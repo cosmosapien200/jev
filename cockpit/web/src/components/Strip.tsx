@@ -32,7 +32,7 @@ export default function Strip() {
         {lanes.map(l => (
           <div key={l} className="flex items-center h-[15px] my-[3px]">
             <div className="w-[78px] shrink-0 text-[10.5px] font-semibold flex items-center gap-1" style={{ color: ROLE[l].color }}>{ROLE[l].icon} {l === 'tool' ? 'MCP' : ROLE[l].label}</div>
-            <div className="relative flex-1 h-full rounded bg-white/[0.03]">
+            <div className="relative flex-1 h-full rounded bg-slate-50">
               {v.segs.filter(s => s.lane === l).map((s, i) => {
                 const t1 = s.t1 ?? T
                 return <div key={i} title={`${s.label} · ${((t1 - s.t0) / 1000).toFixed(2)} s`}

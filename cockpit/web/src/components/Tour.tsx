@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Pause, Play, SkipForward, X } from 'lucide-react'
 import { api, openReplay, useS } from '../store'
 
-const RUBRIC_C: Record<string, string> = { 'Technical execution': '#60a5fa', 'Practical utility': '#34d399', 'Innovation': '#f472b6', 'Presentation': '#fbbf24', 'Human + AI trust': '#fb7185' }
+const RUBRIC_C: Record<string, string> = { 'Technical execution': '#2563eb', 'Practical utility': '#059669', 'Innovation': '#db2777', 'Presentation': '#d97706', 'Human + AI trust': '#e11d48' }
 
 export async function startTour() {
   const S = useS.getState()
@@ -65,29 +65,29 @@ export function TourBar() {
     <AnimatePresence>
       {tour.active && st && (
         <motion.div initial={{ y: -16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }}
-          className="mx-3 mb-2 rounded-2xl border border-amber-300/40 bg-gradient-to-r from-amber-300/15 via-amber-300/[0.06] to-transparent px-4 py-2.5 flex items-center gap-4 glow-auto">
+          className="mx-3 mb-2 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-amber-50 to-transparent px-4 py-2.5 flex items-center gap-4 glow-auto">
           <div className="flex items-center gap-1.5 shrink-0">
             {steps.map((s: any, i: number) => (
-              <div key={i} title={s.title} className={`h-1.5 rounded-full transition-all ${i < tour.step ? 'w-5 bg-amber-300' : i === tour.step ? 'w-9 bg-amber-300 shadow-[0_0_10px_#fbbf24]' : 'w-5 bg-white/15'}`} />
+              <div key={i} title={s.title} className={`h-1.5 rounded-full transition-all ${i < tour.step ? 'w-5 bg-amber-300' : i === tour.step ? 'w-9 bg-amber-300 shadow-[0_0_10px_#fbbf24]' : 'w-5 bg-slate-100'}`} />
             ))}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-[13.5px] text-amber-200">{st.title}</span>
-              <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5" style={{ background: RUBRIC_C[st.rubric] || '#a5b4fc', color: '#0b0e1c' }}>⚖ {st.rubric}</span>
+              <span className="font-bold text-[13.5px] text-amber-700">{st.title}</span>
+              <span className="text-[10.5px] font-bold rounded-full px-2 py-0.5" style={{ background: RUBRIC_C[st.rubric] || '#4f46e5', color: '#ffffff' }}>⚖ {st.rubric}</span>
             </div>
-            <div className="text-[12.5px] text-white/90 leading-snug mt-0.5">{st.say}</div>
+            <div className="text-[12.5px] text-slate-900 leading-snug mt-0.5">{st.say}</div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
-            {tour.waiting && tour.countdown != null && <span className="num text-[11.5px] text-amber-200 mr-1">next in {tour.countdown}s</span>}
-            {tour.waiting && last && <span className="text-[12px] font-bold text-emerald-300 mr-1">Tour complete ✓</span>}
+            {tour.waiting && tour.countdown != null && <span className="num text-[11.5px] text-amber-700 mr-1">next in {tour.countdown}s</span>}
+            {tour.waiting && last && <span className="text-[12px] font-bold text-emerald-700 mr-1">Tour complete ✓</span>}
             {tour.waiting && !last && (
               <>
-                <button onClick={() => set(s => ({ tour: { ...s.tour, paused: !s.tour.paused } }))} className="rounded-lg p-1.5 hover:bg-white/10 text-amber-100" title={tour.paused ? 'resume' : 'pause'}>{tour.paused ? <Play size={14} /> : <Pause size={14} />}</button>
-                <button disabled={busy} onClick={() => runStep(tour.step + 1)} className="rounded-lg p-1.5 hover:bg-white/10 text-amber-100" title="next step"><SkipForward size={14} /></button>
+                <button onClick={() => set(s => ({ tour: { ...s.tour, paused: !s.tour.paused } }))} className="rounded-lg p-1.5 hover:bg-slate-100 text-amber-700" title={tour.paused ? 'resume' : 'pause'}>{tour.paused ? <Play size={14} /> : <Pause size={14} />}</button>
+                <button disabled={busy} onClick={() => runStep(tour.step + 1)} className="rounded-lg p-1.5 hover:bg-slate-100 text-amber-700" title="next step"><SkipForward size={14} /></button>
               </>
             )}
-            <button onClick={() => set(s => ({ tour: { ...s.tour, active: false } }))} className="rounded-lg p-1.5 hover:bg-white/10 text-dim" title="exit tour"><X size={14} /></button>
+            <button onClick={() => set(s => ({ tour: { ...s.tour, active: false } }))} className="rounded-lg p-1.5 hover:bg-slate-100 text-dim" title="exit tour"><X size={14} /></button>
           </div>
         </motion.div>
       )}

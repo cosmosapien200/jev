@@ -182,6 +182,15 @@ def main():
         print(f"  {fid}  step={items[-1]['tour_step']}  {(OUT / f'{fid}.jsonl').stat().st_size / 1e6:.1f} MB")
     items.sort(key=lambda i: (i["tour_step"] is None, i["tour_step"] if i["tour_step"] is not None else 0))
     (OUT / "index.json").write_text(json.dumps(items, indent=1))
+    # the realistic demo apps (Mailpost, Basketly, Huddle…) come from jev/bench/demo_tasks.py, not missions.json:
+    # add them too, listing only the chores that have a recording here, so every chore on the public site plays
+    sys.path[:0] = [str(JEV_ROOT), str(COCKPIT / "server")]
+    import demo_apps  # noqa: E402  (cockpit/server/demo_apps.py, read-only import of jev's demo tasks)
+    recorded = {i["mission"] for i in items}
+    for app in demo_apps.load()[0]:
+        app["missions"] = [m for m in app["missions"] if m["id"] in recorded]
+        if app["missions"]:
+            missions["apps"].append(app)
     (OUT / "missions.json").write_text(json.dumps(missions, indent=1))
     ghosts = COCKPIT / "state" / "ghosts.json"
     g = json.loads(ghosts.read_text()) if ghosts.exists() else {}

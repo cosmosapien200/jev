@@ -126,3 +126,4 @@ Everything here is in `jev-demo/cockpit/` on branch `demo`; nothing in the base 
   hints moved into ⓘ tooltips; results bar has 4 numbers; narrator lines are short.
 - Checked: welcome, a live run, the full 6-step tour (approve), judges panel, memory panel, Technical view, replay, phone.
 - **19:25 · Public site updated (owner approved)** with the light design: https://cosmosapien200.github.io/jev-flight-deck/ (secret scan passed, no-reply commit). Note: republishing re-picks the newest recordings, so links to single recordings change; the site link does not.
+- **19:27 · Fix:** the public site's mission list was missing the realistic apps (curate only copied missions.json), so shared links to Mailpost/Basketly/Huddle runs showed an unrelated request. curate.py now adds those apps, listing only chores with a recording. Republished (owner approved).

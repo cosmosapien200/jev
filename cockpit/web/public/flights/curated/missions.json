@@ -455,6 +455,146 @@
      }
     }
    ]
+  },
+  {
+   "id": "demo_mail",
+   "name": "Mailpost",
+   "icon": "\u2709\ufe0f",
+   "blurb": "A webmail client: folders, labels, bulk actions, compose and reply.",
+   "page": "demo/mail/index.html",
+   "demo": true,
+   "missions": [
+    {
+     "id": "demo:mail_archive_open",
+     "title": "Open the email \"Your flight to Lisbon is confirmed\" and\u2026",
+     "tpl": "Open the email \"Your flight to Lisbon is confirmed\" and archive it.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "mail_archive_open",
+     "read": false
+    },
+    {
+     "id": "demo:mail_read_invoice",
+     "title": "How much is due on invoice #4821? Answer with the amount.",
+     "tpl": "How much is due on invoice #4821? Answer with the amount.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "mail_read_invoice",
+     "read": true
+    },
+    {
+     "id": "demo:mail_read_search",
+     "title": "Search the mail for the Globex contract renewal and report\u2026",
+     "tpl": "Search the mail for the Globex contract renewal and report the renewal deadline.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "mail_read_search",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "demo_shop",
+   "name": "Basketly",
+   "icon": "\ud83e\uddfa",
+   "blurb": "A store with cart, coupons, addresses and checkout (test card only).",
+   "page": "demo/shop/index.html",
+   "demo": true,
+   "missions": [
+    {
+     "id": "demo:shop_wishlist_to_cart",
+     "title": "Move the item in the wishlist into the cart (add it to the\u2026",
+     "tpl": "Move the item in the wishlist into the cart (add it to the cart).",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "shop_wishlist_to_cart",
+     "read": false
+    },
+    {
+     "id": "demo:shop_cart_remove",
+     "title": "Remove the desk lamp from the cart and keep everything else.",
+     "tpl": "Remove the desk lamp from the cart and keep everything else.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Starts with set-up steps (e.g. items in the cart). Scored by the app's own saved state (ground truth).",
+     "demo": "shop_cart_remove",
+     "read": false
+    },
+    {
+     "id": "demo:shop_add_address",
+     "title": "Save a new address labelled \"Mom\" for Anita Sharma, 9 Lake\u2026",
+     "tpl": "Save a new address labelled \"Mom\" for Anita Sharma, 9 Lake Road, Riverton, 51001.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "shop_add_address",
+     "read": false
+    },
+    {
+     "id": "demo:shop_read_total",
+     "title": "What would the order total be for the cart with the SAVE10\u2026",
+     "tpl": "What would the order total be for the cart with the SAVE10 coupon? Apply it and tell me.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Starts with set-up steps (e.g. items in the cart). Scored by the app's own saved state (ground truth).",
+     "demo": "shop_read_total",
+     "read": true
+    }
+   ]
+  },
+  {
+   "id": "demo_chat",
+   "name": "Huddle",
+   "icon": "\ud83d\udcac",
+   "blurb": "A team chat: channels, threads, reactions, private channels.",
+   "page": "demo/chat/index.html",
+   "demo": true,
+   "missions": [
+    {
+     "id": "demo:chat_thread_reply",
+     "title": "In #engineering, reply in the thread under Dan's staging\u2026",
+     "tpl": "In #engineering, reply in the thread under Dan's staging deploy message: \"I can take the PDF timeout.\"",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Scored by the app's own saved state (ground truth).",
+     "demo": "chat_thread_reply",
+     "read": false
+    },
+    {
+     "id": "demo:chat_read_launch",
+     "title": "What launch date was locked in the private launch channel?",
+     "tpl": "What launch date was locked in the private launch channel?",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "chat_read_launch",
+     "read": true
+    },
+    {
+     "id": "demo:chat_read_oncall",
+     "title": "Who is on call Thursday to Sunday next week? Check the\u2026",
+     "tpl": "Who is on call Thursday to Sunday next week? Check the pinned messages in #engineering.",
+     "values": [],
+     "expect": {},
+     "guard": false,
+     "hint": "Read task: scored by whether the answer is on the final page. Scored by the app's own saved state (ground truth).",
+     "demo": "chat_read_oncall",
+     "read": true
+    }
+   ]
   }
  ],
  "tour": [

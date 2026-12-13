@@ -34,6 +34,7 @@ function useOnAir(offline: boolean) {
 export default function TopBar() {
   const { mode, set, health, provider, skills, flights, lens, panel, conn, busy, turbulence, tour } = useS()
   const onAir = useOnAir(conn === 'offline')
+  const publicLive = useS(s => s.publicLive)
   const providers = health?.providers || {}
   const capReady = providers[provider]?.ready
   const nSkills = skills.length
@@ -76,7 +77,7 @@ export default function TopBar() {
 
       <div className="flex-1" />
 
-      {conn === 'live' && (
+      {conn === 'live' && !publicLive && (
         <button title="Turbulence: change the test page from outside (cookie banner or renamed buttons) to see JEV adapt"
           onClick={async () => { const next = turbulence ? null : 'banner'; await api('api/turbulence', { kind: next }); set({ turbulence: next }) }}
           className={`whitespace-nowrap flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] border transition ${turbulence ? 'border-sky-300 bg-sky-50 text-sky-700' : 'border-slate-200 text-dim hover:text-slate-900'}`}>
